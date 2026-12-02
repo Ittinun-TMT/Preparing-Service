@@ -424,6 +424,8 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;m
 
 @media (max-width:760px){.sec-h{flex-wrap:wrap}.sec-h .sp{margin-left:0}}
 
+.items select.warn{background:#FFF8EC;border-color:#F6D7A8}
+
 </style>
 </head>
 <body>
@@ -493,7 +495,7 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;m
               <div class="date-chips"><span class="chip" data-dd="0">วันนี้</span><span class="chip" data-dd="1">พรุ่งนี้</span><span class="chip" data-dd="2">+2 วัน</span><span class="chip" data-dd="3">+3 วัน</span></div>
               <div class="switch" id="qaSwitch" style="margin-top:14px"><div class="tg"></div><div><b>ต้องให้ QA คัดสภาพก่อน</b><span>งานจะไปคิว QA ก่อน แล้วจึงส่งต่อ WH อัตโนมัติ</span></div></div>
             </div>
-            <div class="fld"><label style="display:flex;align-items:center">Remark SV (O) — ใช้กับทุกรายการ <button class="btn sm ghost sp-auto" id="btnLastRemark" style="display:none;padding:2px 8px">↺ ใช้ Remark ล่าสุดของลูกค้านี้</button></label>
+            <div class="fld"><label style="display:flex;align-items:center">Remark SV (O) — ใช้กับทุกรายการ</label>
               <textarea class="in" id="hRemark" placeholder="ความต้องการของลูกค้า เช่น 1.เน้นเหล็กไทย 2.เรียบสวย ไม่เป็นสนิม"></textarea>
               <div class="chips" id="rmChips"></div>
             </div>
@@ -537,7 +539,7 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;m
             <li>ใน SAP เลือกแถวรายการ (หรือทั้งตาราง) → <span class="kbd">Ctrl</span>+<span class="kbd">C</span></li>
             <li>กลับมาที่หน้านี้ → <span class="kbd">Ctrl</span>+<span class="kbd">V</span> → ตรวจคอลัมน์ → <span class="kbd">Enter</span></li>
             <li>ถ้าคัดลอกทีละค่า ก็วางต่อกันได้เลย ถ้าระบบจับผิดกด <b>"เปลี่ยน"</b></li>
-            <li>รายละเอียด / Sloc / Item Cat. / ชนิดผลิตภัณฑ์ เติมเองจาก Material</li>
+            <li>รายละเอียด / Sloc / ชนิดผลิตภัณฑ์ เติมเองจากชีท Materials · <b>Item Cat.</b> เลือกจาก dropdown ในตาราง</li>
             <li>กด <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> เพื่อส่งใบสั่งงาน</li>
           </ol>
         </div>
@@ -603,7 +605,7 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;m
 /* =====================================================================
  *  ตั้งค่า — ใส่ URL ของ Google Apps Script Web App (ลงท้ายด้วย /exec)
  * ===================================================================== */
-const API_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxuEYXfLdnzV0QnoWgdDtKQDixyK5cuA7GI2JBaHCLpwXiDgSnGpC6WAQgdppQr2Fv_/exec';
 
 /* ================= utils ================= */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -650,10 +652,10 @@ $('#sync').onclick=()=>refresh(false);
 /* ================= master ================= */
 let D={cust:{},mat:{}},DESCSET=new Set(),NAME2CODE={};
 function setMaster(m){D=m||{cust:{},mat:{}};DESCSET=new Set(Object.values(D.mat).map(x=>x[0]));NAME2CODE={};Object.entries(D.cust).forEach(([c,v])=>{if(!NAME2CODE[v[0]])NAME2CODE[v[0]]=c});
-  $('#dlCust').innerHTML=Object.entries(D.cust).map(([c,v])=>`<option value="${esc(c)}">${esc(v[0])}</option>`).join('')}
+  $('#dlCust').innerHTML=Object.entries(D.cust).map(([c,v])=>`<option value="${esc(c)}">${esc(v[0])}${v[1]?' · '+esc(v[1]):''}</option>`).join('')}
 const SLOC_TYPE={'2E03':'เหล็กแผ่น','2A08':'เหล็กแผ่น','2L04':'เหล็กรูปพรรณ','2O01':'เหล็กท่อ ตัวซี','2011':'เหล็กท่อ ตัวซี','2021':'เหล็กท่อ ตัวซี','2031':'เหล็กท่อ ตัวซี','2P01':'เหล็กท่อ ตัวซี','2K04':'เหล็กแบน'};
 const TYPES=['เหล็กแผ่น','เหล็กรูปพรรณ','เหล็กท่อ ตัวซี','เหล็กแบน'];
-function deriveType(l){const m=D.mat[l.material];if(m&&m[3])return m[3];if(SLOC_TYPE[l.sloc])return SLOC_TYPE[l.sloc];
+function deriveType(l){const m=D.mat[l.material];if(m&&m[2])return m[2];if(SLOC_TYPE[l.sloc])return SLOC_TYPE[l.sloc];
   const p=(l.material||'').toUpperCase();if(p.startsWith('2F'))return 'เหล็กแบน';if(p.startsWith('2'))return 'เหล็กแผ่น';if(p.startsWith('1'))return 'เหล็กรูปพรรณ';if(p.startsWith('3'))return 'เหล็กท่อ ตัวซี';return ''}
 const RM_CHIPS=['เน้นเหล็กไทย','เรียบสวย ไม่เป็นสนิม','ระดับสนิมสเกลไม่เกิน 1.5','ใบเซอร์ค่าเคมีครบทุกช่อง','ห้ามพ่น / ห้ามติดสติ๊กเกอร์บนผิว','แพ็คละไม่เกิน 2 ตัน','ชั่งเตรียม','เตรียมแล้วโอนเข้า SO','QA คัดสภาพ'];
 
@@ -736,6 +738,7 @@ function setLF(l,k,v){
     case 'item':{const n=toNum(v);l.item=isNaN(n)?'':String(n);l.itemAuto=!l.item;break}
     case 'qty':{const n=toNum(v);l.qty=isNaN(n)?v:String(n);break}
     case 'material':l.material=v.toUpperCase();fillMaster(l);break;
+    case 'itemCat':l.itemCat=v.toUpperCase();break;
     case 'sloc':l.sloc=v.toUpperCase();delete l.auto.sloc;if(!l.typeOwn)l.type=deriveType(l);break;
     case 'type':l.type=v;l.typeOwn=!!v;break;
     case 'remark':l.remark=v;l.remarkOwn=v!=='';break;
@@ -743,9 +746,9 @@ function setLF(l,k,v){
     default:l[k]=v;delete l.auto[k];
   }}
 function fillMaster(l){const m=D.mat[l.material];l.auto=l.auto||{};
-  if(m){if(!l.desc){l.desc=m[0];l.auto.desc=1}if(!l.sloc){l.sloc=m[1];l.auto.sloc=1}if(!l.itemCat){l.itemCat=m[2];l.auto.itemCat=1}}
+  if(m){if(!l.desc){l.desc=m[0];l.auto.desc=1}if(!l.sloc){l.sloc=m[1];l.auto.sloc=1}}
   if(!l.typeOwn){l.type=deriveType(l);l.auto.type=1}}
-function setCust(code){code=String(code).trim();H.custCode=code;const c=D.cust[code];if(c){H.custName=c[0];if(c[2]>=.5&&!H.qa){setQA(true);toast(`ลูกค้านี้ส่ง QA คัดสภาพ ${Math.round(c[2]*100)}% ของงานที่ผ่านมา — เปิด QA ให้แล้ว (ปิดได้)`)}}}
+function setCust(code){code=String(code).trim();H.custCode=code;const c=D.cust[code];if(c)H.custName=c[0]}
 function setQA(on){H.qa=on;L.forEach(l=>l.qa=on)}
 function lineErrs(l){const e=[];if(!l.material)e.push('material');const q=toNum(l.qty);if(!(q>0))e.push('qty');if(!soOf(l))e.push('so');return e}
 function lineWarn(l){const w=[];if(!l.sloc)w.push('sloc');if(!l.desc)w.push('desc');return w}
@@ -880,6 +883,7 @@ const GF=[['so','SO',120],['item','Item',62],['material','Material',180],['desc'
 $('#itemsHead').innerHTML='<th>#</th>'+GF.map(([k,l,w])=>`<th style="min-width:${w}px">${l}</th>`).join('')+'<th></th>';
 function cellHTML(l,k){const er=lineErrs(l),wr=lineWarn(l);
   const cls=er.includes(k)?'err':wr.includes(k)?'warn':(l.auto&&l.auto[k])?'auto':'';
+  if(k==='itemCat'){const opts=[...(CFG.itemCats||['TAC','KTAC','TAN'])];if(l.itemCat&&!opts.includes(l.itemCat))opts.push(l.itemCat);return `<select data-f="itemCat" class="${l.itemCat?'':'warn'}">${['',...opts].map(t=>`<option ${l.itemCat===t?'selected':''} value="${esc(t)}">${esc(t||'— เลือก —')}</option>`).join('')}</select>`}
   if(k==='type')return `<select data-f="type">${['',...TYPES].map(t=>`<option ${l.type===t?'selected':''} value="${t}">${t||'—'}</option>`).join('')}</select>`;
   if(k==='qa')return `<span class="tg ${l.qa?'on':''}" data-f="qa" title="ต้อง QA คัดสภาพ"></span>`;
   const ph=k==='so'?(H.so||'ใส่ SO'):k==='remark'?(H.remark?'ใช้ Remark ทั้งใบ':''):k==='material'?'วาง/พิมพ์รหัส':'';
@@ -900,9 +904,9 @@ function renderHeader(){const a=document.activeElement;
   [['hCust','custCode'],['hCustName','custName'],['hSO','so'],['hShip','shipDate'],['hRemark','remark']].forEach(([id,k])=>{const el=$('#'+id);if(el!==a)el.value=H[k]||''});
   $('#qaSwitch').classList.toggle('on',!!H.qa);
   const c=D.cust[H.custCode],hint=$('#custHint');
-  if(H.custCode&&c){hint.innerHTML=`<span class="tag ok">พบลูกค้าในระบบ</span>${c[2]>0?`<span class="hint">ประวัติส่ง QA ${Math.round(c[2]*100)}%</span>`:''}`;$('#btnLastRemark').style.display=c[1]?'':'none'}
-  else if(H.custCode){hint.innerHTML=`<span class="tag wh">ลูกค้าใหม่ — กรุณากรอกชื่อ (ระบบจะจำไว้ให้ครั้งหน้า)</span>`;$('#btnLastRemark').style.display='none'}
-  else{hint.innerHTML='';$('#btnLastRemark').style.display='none'}
+  if(H.custCode&&c)hint.innerHTML=`<span class="tag ok">พบในชีท Customers</span>${c[1]?`<span class="me-chip" style="padding:2px 10px">Group <b>${esc(c[1])}</b></span>`:''}`;
+  else if(H.custCode)hint.innerHTML=`<span class="tag wh">ไม่พบรหัสนี้ในชีท Customers — กรอกชื่อลูกค้าเอง</span>`;
+  else hint.innerHTML='';
   $$('.date-chips .chip').forEach(ch=>ch.classList.toggle('on',H.shipDate===addDays(+ch.dataset.dd)))}
 function renderSide(){const mine=R.filter(r=>r.creatorEmp===ME.emp).sort((a,b)=>String(b.docNo).localeCompare(String(a.docNo)));
   $('#recentSV').innerHTML=mine.length?mine.slice(0,12).map(x=>`<div class="it" data-doc="${x.docNo}" style="cursor:pointer"><div class="d"><div><b>${x.docNo}</b> · ${esc(x.material)}</div><div class="hint">${esc(short(x.custName,30))}</div></div>${stTag(x.status)}</div>`).join(''):'<div class="hint">ยังไม่มี</div>';
@@ -920,7 +924,6 @@ $('#hShip').addEventListener('input',e=>{H.shipDate=e.target.value;renderHeader(
 $('#hRemark').addEventListener('input',e=>{H.remark=e.target.value;renderItemsKeepFocus()});
 $$('.date-chips .chip').forEach(ch=>ch.onclick=()=>{H.shipDate=addDays(+ch.dataset.dd);renderHeader();renderSum()});
 $('#rmChips').onclick=e=>{const c=e.target.closest('[data-rm]');if(!c)return;const lines=H.remark.split('\n').filter(x=>x.trim());lines.push(`${lines.length+1}.${c.dataset.rm}`);H.remark=lines.join('\n');renderHeader();renderItemsKeepFocus()};
-$('#btnLastRemark').onclick=()=>{const c=D.cust[H.custCode];if(c&&c[1]){H.remark=c[1];renderHeader();renderItemsKeepFocus();toast('ดึง Remark ล่าสุดของลูกค้านี้แล้ว — แก้ไขต่อได้')}};
 $('#qaSwitch').onclick=()=>{setQA(!H.qa);renderSV()};
 $('#btnClear').onclick=()=>{if(L.length&&!confirm('ล้างข้อมูลใบนี้ทั้งหมด?'))return;H=freshH();L=[];PV=null;renderPreview();renderSV()};
 $('#btnAddRow').onclick=()=>{const l=newLine();renderItems();const el=$(`tr[data-id="${l.id}"] input[data-f="material"]`);el&&el.focus()};
@@ -943,6 +946,7 @@ tbody.addEventListener('click',e=>{const tr=e.target.closest('tr');const l=tr&&L
 function refreshRow(tr,l){GF.forEach(([k])=>{if(k==='qa')return;const el=tr.querySelector(`[data-f="${k}"]`);if(!el||el===document.activeElement)return;
   const er=lineErrs(l),wr=lineWarn(l);
   if(k==='type'){el.value=l.type;return}
+  if(k==='itemCat'){el.value=l.itemCat;el.className=l.itemCat?'':'warn';return}
   el.value=k==='remark'&&!l.remarkOwn?'':(l[k]??'');el.className=er.includes(k)?'err':wr.includes(k)?'warn':(l.auto&&l.auto[k])?'auto':''})}
 tbody.addEventListener('paste',e=>{const el=e.target;if(!el.dataset||!el.dataset.f)return;const text=(e.clipboardData||window.clipboardData).getData('text');
   if(!/[\t\n]/.test(text.trim()))return;e.preventDefault();
@@ -973,8 +977,6 @@ async function submit(){if(!has('create'))return;
   const j=await busy($('#btnSubmit'),()=>api('create',{header:{custCode:H.custCode,custName:H.custName,so:H.so,shipDate:H.shipDate,remark:H.remark},lines}));
   if(!j)return;
   merge(j.records);
-  // จำลูกค้า/Material ใหม่ในเครื่องทันที
-  j.records.forEach(r=>{if(r.custCode&&!D.cust[r.custCode])D.cust[r.custCode]=[r.custName,r.remark,0];if(r.material&&!D.mat[r.material]&&r.desc)D.mat[r.material]=[r.desc,r.sloc,r.itemCat,r.type]});
   H=freshH();L=[];LS.del('svwh_draft_'+ME.emp);renderSV();renderCounts();showDone(j.records)}
 function showDone(out){const qa=out.filter(r=>r.qaReq==='YES').length;
   $('#modal').className='modal';
