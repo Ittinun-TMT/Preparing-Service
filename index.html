@@ -675,7 +675,7 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;m
         <div id="preview"></div>
 
         <div class="card items-card fx" style="--i:2" id="itemsCard">
-          <div class="card-h"><span class="st">3</span><div><h3>รายการที่จะสั่งงาน</h3><p>แก้ไขในตารางได้ · วางหลายช่องได้เหมือน Excel · ช่องสีฟ้าเติมจากชีท Materials</p></div>
+          <div class="card-h"><span class="st">3</span><div><h3>รายการที่จะสั่งงาน</h3><p>แก้ไขในตารางได้ · วางหลายช่องได้เหมือน Excel · ช่องสีฟ้าเติมจากชีท Materials (Description / Sloc / Group Sale / Group Product / Product Type)</p></div>
             <div class="sp row"><button class="btn sm" id="btnAddRow"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>เพิ่มแถว</button></div></div>
           <div class="gridwrap"><table class="items"><thead><tr id="itemsHead"></tr></thead><tbody id="itemsBody"></tbody></table></div>
           <div class="sumbar" id="sumbar"></div>
@@ -689,7 +689,7 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;m
             <div class="qa-filters">
               <div class="seg" id="qaTabs"><button data-t="wait" class="on">รอตรวจ <b id="qaN1"></b></button><button data-t="done">ตรวจแล้ววันนี้ <b id="qaN2"></b></button></div>
               <input class="in" id="qaSearch" placeholder="ค้นหา SO / ลูกค้า / Material">
-              <select class="in" id="qaType"><option value="">ทุกชนิดผลิตภัณฑ์</option></select>
+              <select class="in" id="qaType"><option value="">ทุก Product Type</option></select>
             </div>
             <div class="jl" id="qaList"></div>
           </div>
@@ -743,7 +743,7 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;m
 <div class="drawer" id="drawer"><div class="dr-h"><h3 id="drTitle"></h3><button class="btn sm ghost sp" id="drX">✕</button></div><div class="dr-b" id="drBody"></div></div>
 <div class="modal" id="modal"></div>
 <div class="toasts" id="toasts"></div>
-<datalist id="dlCust"></datalist><datalist id="dlCustName"></datalist><datalist id="dlDep"></datalist>
+<datalist id="dlCust"></datalist><datalist id="dlCustName"></datalist><datalist id="dlType"></datalist><datalist id="dlGS"></datalist><datalist id="dlGP"></datalist><datalist id="dlDep"></datalist>
 
 <script>
 /* =====================================================================
@@ -824,25 +824,25 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 let D={cust:{},mat:{}},DESCSET=new Set(),NAME2CODE={},MATKEYS=[];
 /** ข้อมูลจากชีท Customers / Materials
  *  D.cust[code] = [ชื่อ, [[แผนก, Sales Team], ...]]   (รหัสซ้ำได้หลายทีม)
- *  D.mat[code]  = [Description, Sloc, Product Type, Weight Spec, Group Product] */
+ *  D.mat[code]  = [Description, Sloc, Product Type, Group Sale, Group Product] */
 function setMaster(m){m=m||{};D={cust:{},mat:{}};
   if(Array.isArray(m.cust)){m.cust.forEach(([c,n,d,t])=>{const x=D.cust[c]||(D.cust[c]=[n,[]]);if(!x[0]&&n)x[0]=n;if(d||t)x[1].push([d,t])});
-    (m.mat||[]).forEach(([c,d,s,t,w,g])=>{D.mat[c]=[d,s,t,w,g]})}
+    (m.mat||[]).forEach(([c,d,s,t,gs,gp])=>{D.mat[c]=[d,s,t,(m.v>=3?gs:''),gp]})}
   else{Object.entries(m.cust||{}).forEach(([c,v])=>D.cust[c]=[v[0],v[1]?[[v[1],'']]:[]]);Object.entries(m.mat||{}).forEach(([c,v])=>D.mat[c]=[v[0],v[1],v[2],'',''])}
   DESCSET=new Set(Object.values(D.mat).map(x=>x[0]));NAME2CODE={};Object.entries(D.cust).forEach(([c,v])=>{if(v[0]&&!NAME2CODE[v[0]])NAME2CODE[v[0]]=c});MATKEYS=Object.keys(D.mat);
-  TYPES=[...new Set([...Object.values(D.mat).map(x=>x[2]).filter(Boolean),...TYPES_BASE])].sort((a,b)=>a.localeCompare(b,'th'));
+  const uniq=i=>[...new Set(Object.values(D.mat).map(x=>x[i]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th'));
+  TYPES=uniq(2);$('#dlType').innerHTML=TYPES.map(v=>`<option value="${esc(v)}">`).join('');$('#dlGS').innerHTML=uniq(3).map(v=>`<option value="${esc(v)}">`).join('');$('#dlGP').innerHTML=uniq(4).map(v=>`<option value="${esc(v)}">`).join('');
   $('#dlCustName').innerHTML=Object.entries(D.cust).map(([c,v])=>v[0]?`<option value="${esc(v[0])}">${esc(c)}</option>`:'').join('');
   $('#dlCust').innerHTML=Object.entries(D.cust).map(([c,v])=>`<option value="${esc(c)}">${esc(v[0])}${v[1].length?' · '+esc(v[1].map(g=>g.filter(Boolean).join('/')).join(', ')):''}</option>`).join('')}
 /** กลุ่มของลูกค้า — ถ้ามีหลายทีม เลือกทีมเดียวกับผู้ใช้ก่อน */
 function custGroups(code){const c=D.cust[code];if(!c)return [];const g=c[1].slice();if(ME)g.sort((a,b)=>(b[1]===ME.dep)-(a[1]===ME.dep));return g}
 const SLOC_TYPE={'2E03':'เหล็กแผ่น','2A08':'เหล็กแผ่น','2L04':'เหล็กรูปพรรณ','2O01':'เหล็กท่อ ตัวซี','2011':'เหล็กท่อ ตัวซี','2021':'เหล็กท่อ ตัวซี','2031':'เหล็กท่อ ตัวซี','2P01':'เหล็กท่อ ตัวซี','2K04':'เหล็กแบน'};
-const TYPES_BASE=['เหล็กแผ่น','เหล็กรูปพรรณ','เหล็กท่อ ตัวซี','เหล็กแบน'];let TYPES=TYPES_BASE.slice();
-function deriveType(l){const m=D.mat[l.material];if(m&&m[2])return m[2];if(SLOC_TYPE[l.sloc])return SLOC_TYPE[l.sloc];
-  const p=(l.material||'').toUpperCase();if(p.startsWith('2F'))return 'เหล็กแบน';if(p.startsWith('2'))return 'เหล็กแผ่น';if(p.startsWith('1'))return 'เหล็กรูปพรรณ';if(p.startsWith('3'))return 'เหล็กท่อ ตัวซี';return ''}
+let TYPES=[];
+function deriveType(l){const m=D.mat[l.material];return m&&m[2]?m[2]:''}
 const RM_CHIPS=['เน้นเหล็กไทย','เรียบสวย ไม่เป็นสนิม','ระดับสนิมสเกลไม่เกิน 1.5','ใบเซอร์ค่าเคมีครบทุกช่อง','ห้ามพ่น / ห้ามติดสติ๊กเกอร์บนผิว','แพ็คละไม่เกิน 2 ตัน','ชั่งเตรียม','เตรียมแล้วโอนเข้า SO'];
 
 /* ================= status / perms ================= */
-const COLS=[['เลขที่เอกสาร','docNo'],['สถานะ','status'],['Sale Order','so'],['SO Item','item'],['Sold-to pt','custCode'],['ชื่อลูกค้า','custName'],['Material','material'],['Material Description','desc'],['จำนวน (PC.)','qty'],['เกรด','grade'],['Batch','batch'],['Sloc','sloc'],['Item Cat.','itemCat'],['ชนิดผลิตภัณฑ์','type'],['วันที่ขึ้นของ','shipDate'],['Remark SV','remark'],['ต้อง QA','qaReq'],['ผู้จัดทำ','creator'],['ทีม','team'],['เวลาสั่งงาน','svTime'],['Remark QA','qaRemark'],['ผู้ตรวจ QA','qaBy'],['เวลาตรวจ QA','qaTime'],['ผู้จัดเตรียม WH','whPrep'],['ผู้ตรวจสอบ WH','whCheck'],['หมายเหตุ WH','whRemark'],['เวลาเตรียมเสร็จ WH','whTime'],['ผู้ยกเลิก','cancelBy'],['เหตุผลยกเลิก','cancelReason'],['เวลายกเลิก','cancelTime']];
+const COLS=[['เลขที่เอกสาร','docNo'],['สถานะ','status'],['Sale Order','so'],['SO Item','item'],['Sold-to pt','custCode'],['ชื่อลูกค้า','custName'],['Material','material'],['Material Description','desc'],['จำนวน (PC.)','qty'],['เกรด','grade'],['Batch','batch'],['Sloc','sloc'],['Item Cat.','itemCat'],['Group Sale','gsale'],['Group Product','gprod'],['Product Type','type'],['วันที่ขึ้นของ','shipDate'],['Remark SV','remark'],['ต้อง QA','qaReq'],['ผู้จัดทำ','creator'],['ทีม','team'],['เวลาสั่งงาน','svTime'],['Remark QA','qaRemark'],['ผู้ตรวจ QA','qaBy'],['เวลาตรวจ QA','qaTime'],['ผู้จัดเตรียม WH','whPrep'],['ผู้ตรวจสอบ WH','whCheck'],['หมายเหตุ WH','whRemark'],['เวลาเตรียมเสร็จ WH','whTime'],['ผู้ยกเลิก','cancelBy'],['เหตุผลยกเลิก','cancelReason'],['เวลายกเลิก','cancelTime']];
 const ST={'รอ QA':['รอ QA คัดสภาพ','qa'],'รอเตรียม':['รอ WH จัดเตรียม','wh'],'กำลังเตรียม':['กำลังจัดเตรียม','prog'],'Complete':['Complete','ok'],'No pass':['No pass','bad'],'No stock':['No stock','bad'],'SV Cancel':['SV Cancel','muted']};
 const OPEN=['รอ QA','รอเตรียม','กำลังเตรียม'];
 const stTag=s=>{const x=ST[s]||[s||'-','muted'];return `<span class="tag ${x[1]}">${esc(x[0])}</span>`};
@@ -923,7 +923,7 @@ function loadDraft(){const d=LS.get('svwh_draft_'+ME.emp,null);if(d&&d.H){H=d.H;
 let dT;function saveDraft(){if(!ME)return;clearTimeout(dT);dT=setTimeout(()=>LS.set('svwh_draft_'+ME.emp,{H,L}),200)}
 const soOf=l=>l.so||H.so;
 function nextItem(l){const so=soOf(l);let mx=0;L.forEach(x=>{if(x!==l&&soOf(x)===so)mx=Math.max(mx,+x.item||0)});return String(mx+10)}
-function newLine(f={}){const l={id:++uid,so:'',custCode:'',custName:'',item:'',itemAuto:true,material:'',desc:'',qty:'',grade:'',batch:'',sloc:'',itemCat:'',type:'',typeOwn:false,remark:'',remarkOwn:false,qa:H.qa,auto:{},isNew:true};
+function newLine(f={}){const l={id:++uid,so:'',custCode:'',custName:'',item:'',itemAuto:true,material:'',desc:'',qty:'',grade:'',batch:'',sloc:'',itemCat:'',gsale:'',gprod:'',type:'',remark:'',remarkOwn:false,qa:H.qa,auto:{},isNew:true};
   L.push(l);Object.entries(f).forEach(([k,v])=>setLF(l,k,v));if(!l.so&&H.so)l.so=H.so;if(l.itemAuto)l.item=nextItem(l);return l}
 function setLF(l,k,v){
   if(k==='qa'){l.qa=v===true||v==='YES'||v==='true';return}
@@ -933,8 +933,7 @@ function setLF(l,k,v){
     case 'qty':{const n=toNum(v);l.qty=isNaN(n)?v:String(n);break}
     case 'material':l.material=fixMat(v.toUpperCase());fillMaster(l);break;
     case 'itemCat':l.itemCat=v.toUpperCase();break;
-    case 'sloc':l.sloc=fixSloc(v.toUpperCase());delete l.auto.sloc;if(!l.typeOwn)l.type=deriveType(l);break;
-    case 'type':l.type=v;l.typeOwn=!!v;break;
+    case 'sloc':l.sloc=fixSloc(v.toUpperCase());delete l.auto.sloc;break;
     case 'remark':l.remark=v;l.remarkOwn=v!=='';break;
     case 'custCode':l.custCode=v;if(D.cust[v]&&!l.custName)l.custName=D.cust[v][0];break;
     default:l[k]=v;delete l.auto[k];
@@ -943,16 +942,17 @@ function knownSloc(){const k=new Set(Object.keys(SLOC_TYPE));Object.values(D.mat
 /** แก้ Sloc ที่อ่านจากรูปเพี้ยน เช่น 2001→2O01, 2503→2E03 (เทียบกับ Sloc ที่รู้จัก) */
 function fixSloc(s){const K=knownSloc();if(!/^\d{4}$/.test(s)||K.has(s))return s;const A={'0':'O','5':'ES','8':'B','6':'G','1':'IL','3':'E','2':'Z'};
   const c=(A[s[1]]||'').split('').map(ch=>s[0]+ch+s.slice(2)).filter(x=>K.has(x));return c.length===1?c[0]:s}
+/** เติมจากชีท Materials — ทับเฉพาะช่องที่ว่าง หรือช่องที่ระบบเคยเติมให้ (สีฟ้า) */
 function fillMaster(l){const m=D.mat[l.material];l.auto=l.auto||{};
-  if(m){if(!l.desc){l.desc=m[0];l.auto.desc=1}if(!l.sloc&&m[1]){l.sloc=m[1];l.auto.sloc=1}}
-  if(!l.typeOwn){l.type=deriveType(l);l.auto.type=1}}
+  const put=(k,v)=>{if(v&&(!l[k]||l.auto[k])){l[k]=v;l.auto[k]=1}else if(!v&&l.auto[k]){l[k]='';delete l.auto[k]}};
+  put('desc',m&&m[0]);put('sloc',m&&m[1]);put('type',m&&m[2]);put('gsale',m&&m[3]);put('gprod',m&&m[4])}
 function setCust(code){code=String(code).trim();H.custCode=code;const c=D.cust[code];if(c)H.custName=c[0]}
 function setQA(on){H.qa=on;L.forEach(l=>l.qa=on)}
 function lineErrs(l){const e=[];if(!l.material)e.push('material');const q=toNum(l.qty);if(!(q>0))e.push('qty');if(!soOf(l))e.push('so');return e}
 function lineWarn(l){const w=[];if(!l.sloc)w.push('sloc');if(!l.desc)w.push('desc');if(!l.itemCat)w.push('itemCat');return w}
 
 /* ================= classify / parse ================= */
-const FL={custCode:'รหัสลูกค้า',custName:'ชื่อลูกค้า',so:'Sale Order',item:'SO Item',material:'Material',desc:'Description',qty:'จำนวน',grade:'เกรด',batch:'Batch',sloc:'Sloc',itemCat:'Item Cat.',type:'ชนิดผลิตภัณฑ์',shipDate:'วันที่ขึ้นของ',remark:'Remark SV'};
+const FL={custCode:'รหัสลูกค้า',custName:'ชื่อลูกค้า',so:'Sale Order',item:'SO Item',material:'Material',desc:'Description',qty:'จำนวน',grade:'เกรด',batch:'Batch',sloc:'Sloc',itemCat:'Item Cat.',gsale:'Group Sale',gprod:'Group Product',type:'Product Type',shipDate:'วันที่ขึ้นของ',remark:'Remark SV'};
 const ALIAS={custName:['sold-to party name','name of sold-to party','ชื่อลูกค้า','customer name','name 1','name1','name'],
   custCode:['sold-to pt','sold-to pt.','sold-to party','sold to party','sold-to','soldto','customer','รหัสลูกค้า','sold-to pa'],
   so:['sale order','sales order','sales document','sales doc.','sales doc','so','so no','so no.','เลขที่ so','sd document','sales docu.','document'],
@@ -960,7 +960,7 @@ const ALIAS={custName:['sold-to party name','name of sold-to party','ชื่�
   desc:['material description','description','short text','รายละเอียด','ชื่อสินค้า','item description','material desc.','description of material'],
   qty:['จำนวน (pc.)','จำนวน','order quantity','qty','quantity','order qty','confirmed qty','cumul.order qty','pc.','ord. qty','order qty.'],
   grade:['เกรด','grade'],batch:['batch'],sloc:['sloc','storage location','stor. loc.','s.loc','sloc.','stor.loc.','stor. location'],
-  itemCat:['item cat.','item category','itca','item cat','itcat','item ca','itm cat.'],type:['ชนิดผลิตภัณฑ์','ชนิด'],
+  itemCat:['item cat.','item category','itca','item cat','itcat','item ca','itm cat.'],type:['product type','ชนิดผลิตภัณฑ์','ชนิด'],gsale:['group sale'],gprod:['group product'],
   shipDate:['วันที่ขึ้นของ','delivery date','deliv. date','req. deliv.date','req.dlv.date','วันส่งของ','req.deliv.date'],
   remark:['remark sv','remark','หมายเหตุ']};
 const normH=h=>String(h||'').toLowerCase().replace(/\s+/g,' ').trim();
@@ -1103,7 +1103,7 @@ function importPV(){if(!PV)return;let n=0;
     if(f.custName&&!H.custName)H.custName=f.custName;
     if(f.remark&&!H.remark)H.remark=f.remark;
     const lf={};if(f.so)lf.so=f.so;['custCode','custName'].forEach(k=>{if(f[k]&&f[k]!==H[k])lf[k]=f[k]});
-    ['item','material','desc','qty','grade','batch','sloc','itemCat','type'].forEach(k=>{if(f[k])lf[k]=f[k]});
+    ['item','material','desc','qty','grade','batch','sloc','itemCat','gsale','gprod','type'].forEach(k=>{if(f[k])lf[k]=f[k]});
     if(f.remark&&f.remark!==H.remark)lf.remark=f.remark;
     if(!lf.material&&!lf.desc&&!lf.qty)return;
     newLine(lf);n++});
@@ -1208,23 +1208,23 @@ function fixOcr(s){s=String(s).replace(/[|¦]/g,' ').replace(/[“”"']/g,'').r
   return s}
 
 /* ================= SV render ================= */
-const GF=[['so','SO',120],['item','Item',62],['material','Material',190],['desc','Material Description',280],['qty','จำนวน (PC.)',90],['grade','เกรด',76],['batch','Batch',96],['sloc','Sloc',74],['itemCat','Item Cat.',100],['type','ชนิดผลิตภัณฑ์',132],['qa','QA',54],['remark','Remark เฉพาะรายการ',230]];
+const GF=[['so','SO',120],['item','Item',62],['material','Material',190],['desc','Material Description',280],['qty','จำนวน (PC.)',90],['grade','เกรด',76],['batch','Batch',96],['sloc','Sloc',74],['itemCat','Item Cat.',100],['gsale','Group Sale',110],['gprod','Group Product',120],['type','Product Type',130],['qa','QA',54],['remark','Remark เฉพาะรายการ',230]];
 $('#itemsHead').innerHTML='<th>#</th>'+GF.map(([k,l,w])=>`<th style="min-width:${w}px">${l}</th>`).join('')+'<th></th>';
 function cellHTML(l,k){const er=lineErrs(l),wr=lineWarn(l);
   const cls=er.includes(k)?'err':wr.includes(k)?'warn':(l.auto&&l.auto[k])?'auto':'';
   if(k==='itemCat'){const o=[...(CFG.itemCats||['TAC','KTAC','TAN'])];if(l.itemCat&&!o.includes(l.itemCat))o.push(l.itemCat);return `<select data-f="itemCat" class="${l.itemCat?'':'warn'}">${['',...o].map(t=>`<option ${l.itemCat===t?'selected':''} value="${esc(t)}">${esc(t||'— เลือก —')}</option>`).join('')}</select>`}
-  if(k==='type')return `<select data-f="type">${['',...TYPES].map(t=>`<option ${l.type===t?'selected':''} value="${t}">${t||'—'}</option>`).join('')}</select>`;
   if(k==='qa')return `<span class="tg ${l.qa?'on':''}" data-f="qa" title="ต้อง QA คัดสภาพ"></span>`;
   const ph=k==='so'?'ใส่ SO':k==='remark'?(H.remark?'ใช้ Remark ทั้งใบ':''):k==='material'?'วาง/พิมพ์รหัส':'';
   const val=k==='remark'&&!l.remarkOwn?'':l[k];
-  return `<input data-f="${k}" class="${cls}" value="${esc(val)}" placeholder="${esc(short(ph,26))}" ${k==='qty'||k==='item'?'inputmode="decimal" style="text-align:right"':''}>`}
+  const dl={type:'dlType',gsale:'dlGS',gprod:'dlGP'}[k];
+  return `<input data-f="${k}" ${dl?`list="${dl}"`:''} class="${cls}" value="${esc(val)}" placeholder="${esc(short(ph,26))}" ${k==='qty'||k==='item'?'inputmode="decimal" style="text-align:right"':''}>`}
 function rowHTML(l,i){return `<tr data-id="${l.id}" class="${l.isNew?'new':''}"><td class="idx">${i+1}</td>${GF.map(([k])=>`<td class="${k==='qa'?'qa-c':''}">${cellHTML(l,k)}</td>`).join('')}<td><button class="del" data-del title="ลบแถว">${ic('trash')}</button></td></tr>`}
 function renderItems(){const tb=$('#itemsBody');
   tb.innerHTML=L.length?L.map(rowHTML).join(''):`<tr><td colspan="${GF.length+2}"><div class="empty">${ic('empty')}<div>ยังไม่มีรายการ — วางข้อมูลจาก SAP ที่ขั้นตอน 2 หรือกด "เพิ่มแถว"</div></div></td></tr>`;
   L.forEach(l=>l.isNew=false);renderSum()}
 function renderSum(){const n=L.length,qa=L.filter(l=>l.qa).length,bad=L.filter(l=>lineErrs(l).length).length,noCat=L.filter(l=>!l.itemCat).length,qty=L.reduce((s,l)=>s+(toNum(l.qty)||0),0);
-  const sos=new Set(L.map(soOf).filter(Boolean)).size,wt=L.reduce((s,l)=>{const m=D.mat[l.material],w=m?toNum(m[3]):NaN;return s+(isNaN(w)?0:w*(toNum(l.qty)||0))},0);
-  $('#sumbar').innerHTML=n?`<span class="s"><b>${n}</b>รายการ</span><span class="s"><b>${sos}</b>SO</span><span class="s"><b>${fmtN(qty)}</b>PC.</span>${wt?`<span class="s" title="คำนวณจาก Weight Spec ในชีท Materials × จำนวน">≈ <b>${fmtN(Math.round(wt))}</b>kg</span>`:''}<span class="s"><b style="color:var(--qa)">${qa}</b>ไป QA ก่อน</span><span class="s"><b style="color:var(--o5)">${n-qa}</b>ไป WH โดยตรง</span>${bad?`<span class="s" style="color:var(--bad)"><b style="color:var(--bad)">${bad}</b>รายการข้อมูลไม่ครบ (ช่องสีแดง)</span>`:''}${noCat?`<span class="s" style="color:#B7791F"><b style="color:#B7791F">${noCat}</b>ยังไม่เลือก Item Cat.</span>`:''}`:'<span class="hint">ยังไม่มีรายการ</span>';
+  const sos=new Set(L.map(soOf).filter(Boolean)).size;
+  $('#sumbar').innerHTML=n?`<span class="s"><b>${n}</b>รายการ</span><span class="s"><b>${sos}</b>SO</span><span class="s"><b>${fmtN(qty)}</b>PC.</span><span class="s"><b style="color:var(--qa)">${qa}</b>ไป QA ก่อน</span><span class="s"><b style="color:var(--o5)">${n-qa}</b>ไป WH โดยตรง</span>${bad?`<span class="s" style="color:var(--bad)"><b style="color:var(--bad)">${bad}</b>รายการข้อมูลไม่ครบ (ช่องสีแดง)</span>`:''}${noCat?`<span class="s" style="color:#B7791F"><b style="color:#B7791F">${noCat}</b>ยังไม่เลือก Item Cat.</span>`:''}`:'<span class="hint">ยังไม่มีรายการ</span>';
   renderDock();saveDraft();renderCounts()}
 function renderDock(){const n=L.length,bad=L.filter(l=>lineErrs(l).length).length;
   const miss=[];if(!H||!H.custCode)miss.push('Sold-to pt');if(H&&!H.custName)miss.push('ชื่อลูกค้า');if(H&&!H.shipDate)miss.push('วันที่ขึ้นของ');if(bad)miss.push(`${bad} รายการไม่ครบ`);
@@ -1271,13 +1271,12 @@ tbody.addEventListener('click',e=>{const tr=e.target.closest('tr');const l=tr&&L
   if(e.target.dataset.f==='qa'){l.qa=!l.qa;e.target.classList.toggle('on',l.qa);renderSum()}});
 function refreshRow(tr,l){GF.forEach(([k])=>{if(k==='qa')return;const el=tr.querySelector(`[data-f="${k}"]`);if(!el||el===document.activeElement)return;
   const er=lineErrs(l),wr=lineWarn(l);
-  if(k==='type'){el.value=l.type;return}
   if(k==='itemCat'){el.value=l.itemCat;el.className=l.itemCat?'':'warn';return}
   el.value=k==='remark'&&!l.remarkOwn?'':(l[k]??'');el.className=er.includes(k)?'err':wr.includes(k)?'warn':(l.auto&&l.auto[k])?'auto':''})}
 tbody.addEventListener('paste',e=>{const el=e.target;if(!el.dataset||!el.dataset.f)return;const text=(e.clipboardData||window.clipboardData).getData('text');
   if(!/[\t\n]/.test(text.trim()))return;e.preventDefault();
   const rows=parseTSV(text.replace(/\r/g,'').replace(/\n+$/,''));const tr=el.closest('tr');const ri=L.findIndex(x=>x.id==tr.dataset.id);const c0=GF.findIndex(g=>g[0]===el.dataset.f);
-  rows.forEach((r,dr)=>{let l=L[ri+dr];if(!l)l=newLine();r.forEach((v,dc)=>{const g=GF[c0+dc];if(!g||(g[0]==='type'&&!TYPES.includes(v)))return;if(g[0]==='material')l.material='';setLF(l,g[0],v)});l.isNew=true});
+  rows.forEach((r,dr)=>{let l=L[ri+dr];if(!l)l=newLine();r.forEach((v,dc)=>{const g=GF[c0+dc];if(!g)return;if(g[0]==='material')l.material='';setLF(l,g[0],v)});l.isNew=true});
   renderItems();toast(`วางลงตาราง ${rows.length} แถว ✓`,'okk')});
 // paste zone: text + image
 const pb=$('#pasteBox'),pz=$('#pz');
@@ -1318,7 +1317,7 @@ async function submit(){if(!has('create')||$('#ld').classList.contains('on'))ret
   if(miss.length){toast('ยังส่งไม่ได้ — กรุณาตรวจ: '+miss.join(', '),'bad');const c=!H.shipDate||!H.custCode||!H.custName?$('#hdrCard'):$('#itemsCard');shakeEl(c);c.scrollIntoView({behavior:'smooth',block:'center'});
     if(!H.shipDate)$('#hShip').classList.add('err');if(!H.custCode)$('#hCust').classList.add('err');if(!H.custName)$('#hCustName').classList.add('err');setTimeout(()=>$$('.in.err').forEach(x=>x.classList.remove('err')),2500);return}
   const noCat=L.filter(l=>!l.itemCat).length;if(noCat&&!confirm(`มี ${noCat} รายการที่ยังไม่ได้เลือก Item Cat. — ส่งต่อเลยหรือไม่?`))return;
-  const lines=L.map(l=>({so:soOf(l),custCode:l.custCode,custName:l.custName,item:l.item,material:l.material,desc:l.desc,qty:toNum(l.qty),grade:l.grade,batch:l.batch,sloc:l.sloc,itemCat:l.itemCat,type:l.type,remark:l.remarkOwn?l.remark:'',qa:!!l.qa}));
+  const lines=L.map(l=>({so:soOf(l),custCode:l.custCode,custName:l.custName,item:l.item,material:l.material,desc:l.desc,qty:toNum(l.qty),grade:l.grade,batch:l.batch,sloc:l.sloc,itemCat:l.itemCat,gsale:l.gsale,gprod:l.gprod,type:l.type,remark:l.remarkOwn?l.remark:'',qa:!!l.qa}));
   const j=await task('กำลังส่งใบสั่งงาน',['ตรวจความครบถ้วน','บันทึกลง Google Sheet','ออกเลขที่เอกสาร'],async ld=>{ld.step(1,`${lines.length} รายการ`);const r=await api('create',{header:{custCode:H.custCode,custName:H.custName,so:H.so,shipDate:H.shipDate,remark:H.remark},lines});ld.step(2);return r},r=>`ออกเลขที่เอกสาร ${r.records.length} ใบแล้ว`);
   if(!j)return;
   merge(j.records);H=freshH();L=[];LS.del('svwh_draft_'+ME.emp);renderSV();renderCounts();showDone(j.records)}
@@ -1387,7 +1386,7 @@ function renderQA(fromSync){
   const all=R.filter(r=>r.status==='รอ QA'),recs=all.filter(r=>matchQ(r,q)&&(!ty||r.type===ty)),gs=groupBy(recs);
   const done=R.filter(r=>r.qaTime&&r.qaTime.startsWith(todayISO())).sort((a,b)=>b.qaTime.localeCompare(a.qaTime));
   $('#qaN1').textContent=all.length;$('#qaN2').textContent=done.length;
-  const cur=$('#qaType').value;$('#qaType').innerHTML='<option value="">ทุกชนิดผลิตภัณฑ์</option>'+[...new Set(all.map(r=>r.type).filter(Boolean))].sort().map(t=>`<option ${t===cur?'selected':''}>${esc(t)}</option>`).join('');
+  const cur=$('#qaType').value;$('#qaType').innerHTML='<option value="">ทุก Product Type</option>'+[...new Set(all.map(r=>r.type).filter(Boolean))].sort().map(t=>`<option ${t===cur?'selected':''}>${esc(t)}</option>`).join('');
   $$('#qaTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===QTAB));
   if(QTAB==='done'){
     $('#qaList').innerHTML=done.length?done.filter(r=>matchQ(r,q)).map((r,i)=>`<div class="job-li ani" style="--i:${i}" data-doc="${r.docNo}"><div class="l1"><span class="so">${r.docNo}</span>${stTag(r.status)}${canUndo(r)?`<button class="btn xs ghost sp" data-undo="${r.docNo}" title="ย้อนกลับไปรอ QA">↺ ย้อน</button>`:''}</div><div class="cu">${esc(r.material)} · ${esc(r.qaRemark||'-')}</div><div class="cu">${esc(short(r.custName,40))} · ${fmtDT(r.qaTime).slice(9)} · ${esc(r.qaBy||'')}</div></div>`).join(''):'<div class="empty">ยังไม่มีงานที่ตรวจวันนี้</div>';
@@ -1404,7 +1403,7 @@ function renderQADetail(g,keep){const box=$('#qaDetail');
      <div class="sp row"><span class="hint">กด <span class="kbd">Enter</span> ในช่อง = ผ่าน</span></div></div>
    ${one&&rs[0]?`<div class="req"><small>ความต้องการลูกค้า (Remark SV)</small>${esc(rs[0])}</div>`:''}
    <div class="qi-list">${g.map((x,i)=>`<div class="qi ${keep?'':'fx'}" style="--i:${i}" data-doc="${x.docNo}">
-     <div class="mt"><div><code>${esc(x.material)}</code> ${esc(x.desc)}</div><div class="sub"><span>Item ${esc(x.item)}</span>·<span>Sloc ${esc(x.sloc)}</span>${x.itemCat?`·<span>${esc(x.itemCat)}</span>`:''}${x.batch?`·<span>Batch ${esc(x.batch)}</span>`:''}${x.grade?`·<span>${esc(x.grade)}</span>`:''}·<span>${esc(x.type)}</span>·<span class="mut">#${x.docNo}</span></div>${one?'':`<div class="rq-mini">${esc(x.remark)}</div>`}</div>
+     <div class="mt"><div><code>${esc(x.material)}</code> ${esc(x.desc)}</div><div class="sub"><span>Item ${esc(x.item)}</span>·<span>Sloc ${esc(x.sloc)}</span>${x.itemCat?`·<span>${esc(x.itemCat)}</span>`:''}${x.batch?`·<span>Batch ${esc(x.batch)}</span>`:''}${x.grade?`·<span>${esc(x.grade)}</span>`:''}${x.gprod?`·<span>${esc(x.gprod)}</span>`:''}${x.type?`·<span>${esc(x.type)}</span>`:''}·<span class="mut">#${x.docNo}</span></div>${one?'':`<div class="rq-mini">${esc(x.remark)}</div>`}</div>
      <div class="qty">${fmtN(x.qty)}<small>PC.</small></div>
      <input class="in" data-rm placeholder="เลข Coil/Heat + สภาพ เช่น 031D132585 เรียบสวย" value="${esc(QAD[x.docNo]||'')}">
      <div class="acts"><button class="btn sm ok" data-act="pass">✓ ผ่าน</button><button class="btn sm bad" data-act="fail">✕ ไม่ผ่าน</button></div></div>`).join('')}</div>
@@ -1476,7 +1475,7 @@ function openDetail(doc){const r=rec(doc);if(!r)return;DRDOC=doc;$('#drTitle').t
   else if(r.status!=='No pass'){tl+=n(r.startTime||r.whTime?'d':r.status==='รอเตรียม'?'c':'','WH จัดเตรียม',r.whPrep?`ผู้จัดเตรียม: ${esc(r.whPrep)}${r.startTime?' · เริ่ม '+fmtDT(r.startTime):''}`:'รอ WH (ส่วน WH จะเปิดในเฟสถัดไป)');
     tl+=n(fin?(bad?'x':'d'):r.status==='กำลังเตรียม'?'c':'','ปิดงาน: '+(fin?r.status:'—'),r.whTime?`${fmtDT(r.whTime)}${r.whCheck?' · ตรวจโดย '+esc(r.whCheck):''}${r.whRemark?'\n'+esc(r.whRemark):''}`:'')}
   $('#drBody').innerHTML=`<div class="row" style="margin-bottom:16px">${stTag(r.status)}<span class="hint">ทีม ${esc(r.team||'-')}</span></div>
-   <dl class="kv"><dt>ลูกค้า</dt><dd>${esc(r.custName)} (${esc(r.custCode)})</dd><dt>SO / Item</dt><dd>${esc(r.so)} / ${esc(r.item)}</dd><dt>Material</dt><dd><code>${esc(r.material)}</code><br>${esc(r.desc)}</dd><dt>จำนวน</dt><dd>${fmtN(r.qty)} PC.</dd><dt>เกรด / Batch</dt><dd>${esc(r.grade||'-')} / ${esc(r.batch||'-')}</dd><dt>Sloc / Item Cat.</dt><dd>${esc(r.sloc||'-')} / ${esc(r.itemCat||'-')}</dd><dt>ชนิดผลิตภัณฑ์</dt><dd>${esc(r.type||'-')}</dd><dt>วันที่ขึ้นของ</dt><dd>${fmtD(r.shipDate)}</dd><dt>Remark SV</dt><dd>${esc(r.remark||'-')}</dd></dl>
+   <dl class="kv"><dt>ลูกค้า</dt><dd>${esc(r.custName)} (${esc(r.custCode)})</dd><dt>SO / Item</dt><dd>${esc(r.so)} / ${esc(r.item)}</dd><dt>Material</dt><dd><code>${esc(r.material)}</code><br>${esc(r.desc)}</dd><dt>จำนวน</dt><dd>${fmtN(r.qty)} PC.</dd><dt>เกรด / Batch</dt><dd>${esc(r.grade||'-')} / ${esc(r.batch||'-')}</dd><dt>Sloc / Item Cat.</dt><dd>${esc(r.sloc||'-')} / ${esc(r.itemCat||'-')}</dd><dt>Group Sale</dt><dd>${esc(r.gsale||'-')}</dd><dt>Group Product</dt><dd>${esc(r.gprod||'-')}</dd><dt>Product Type</dt><dd>${esc(r.type||'-')}</dd><dt>วันที่ขึ้นของ</dt><dd>${fmtD(r.shipDate)}</dd><dt>Remark SV</dt><dd>${esc(r.remark||'-')}</dd></dl>
    <h4 style="color:var(--n8);margin:0 0 12px">ไทม์ไลน์</h4><div class="tl">${tl}</div>
    <div class="row" style="margin-top:24px">${canCancel(r)?`<button class="btn bad" id="drCancel">SV Cancel — ยกเลิกรายการนี้</button>`:''}${canUndo(r)?`<button class="btn" id="drUndo">↺ ย้อนผล QA</button>`:''}</div>`;
   const c=$('#drCancel');if(c)c.onclick=()=>cancelDocs([r.docNo]);
@@ -1538,7 +1537,7 @@ function toast(html,type=''){const old=$$('#toasts .toast:not(.out)');if(old.len
   const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)};t.querySelector('.x').onclick=kill;setTimeout(kill,type==='bad'?6500:3800);return t}
 function toastChooser(v,f){$$('.toast.ch').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast ch'+(f?'':' bad');
   t.innerHTML=`<div style="flex:1">${f?`วาง <b>"${esc(short(v,28))}"</b> → <b style="color:var(--o3)">${FL[f]}</b> ✓ <button class="lnk" data-ch>เปลี่ยน</button>`:`ไม่แน่ใจว่า <b>"${esc(short(v,28))}"</b> คือช่องไหน — เลือกให้หน่อย`}
-    <div class="chooser" style="${f?'display:none':''}">${Object.entries(FL).filter(([k])=>k!=='type').map(([k,l])=>`<button data-f="${k}">${l}</button>`).join('')}</div></div><button class="x">✕</button>`;
+    <div class="chooser" style="${f?'display:none':''}">${Object.entries(FL).filter(([k])=>!['type','gsale','gprod'].includes(k)).map(([k,l])=>`<button data-f="${k}">${l}</button>`).join('')}</div></div><button class="x">✕</button>`;
   $('#toasts').appendChild(t);let tm;const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)};const arm=()=>{clearTimeout(tm);tm=setTimeout(kill,f?5000:12000)};arm();
   t.onmouseenter=()=>clearTimeout(tm);t.onmouseleave=arm;t.querySelector('.x').onclick=kill;
   const ch=t.querySelector('[data-ch]');if(ch)ch.onclick=()=>{t.querySelector('.chooser').style.display='flex';ch.remove()};
