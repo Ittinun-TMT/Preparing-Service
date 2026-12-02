@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ระบบใบสั่งงาน Service → QA → Warehouse</title>
+<title>ระบบใบสั่งงาน SV → WH</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23F37021'/%3E%3Cpath d='M9 7h9M9 12h9M9 17h9M5 7h.01M5 12h.01M5 17h.01' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -241,7 +241,7 @@ body.mini .me{justify-content:center;padding:6px}
 @media(max-width:1380px){.sv-top{grid-template-columns:1fr}}
 .who-chip{display:inline-flex;align-items:center;gap:8px;background:var(--n05);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:12.5px;color:var(--muted)}
 .who-chip b{color:var(--n7)}
-.hdr-grid{display:grid;grid-template-columns:130px minmax(0,1fr) 150px;gap:12px}
+.hdr-grid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px}
 .hdr-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin-top:12px}
 .cust-hint{min-height:24px;margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .date-chips{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
@@ -547,6 +547,14 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;m
 
 .main{overflow-x:hidden}
 
+.stdbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:12px;padding:9px 11px;border-radius:12px;background:var(--n05);border:1px solid var(--line)}
+.stdbar em{font-style:normal;font-size:11.5px;display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:1px 7px;white-space:nowrap}
+.stdbar em b{font-weight:500;color:var(--n5);font-size:11px}
+.stdbar em.need{border-color:#FFC9A3;background:var(--o1);color:#A64A0E}
+.stdbar em.need b{color:var(--o5)}
+.stdbar i{font-style:normal;color:var(--muted2);font-size:11px}
+.tips div span b{color:inherit}
+
 </style>
 </head>
 <body>
@@ -627,8 +635,7 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;m
             <div class="card-b">
               <div class="hdr-grid">
                 <div class="fld"><label>Sold-to pt <span class="rq">*</span></label><input class="in" id="hCust" list="dlCust" placeholder="1000xxxx" autocomplete="off"></div>
-                <div class="fld"><label>ชื่อลูกค้า</label><input class="in" id="hCustName" placeholder="ขึ้นอัตโนมัติจากชีท Customers"></div>
-                <div class="fld"><label>Sale Order</label><input class="in" id="hSO" placeholder="1300xxxxxx" autocomplete="off"></div>
+                <div class="fld"><label>ชื่อลูกค้า <span class="rq">*</span></label><input class="in" id="hCustName" placeholder="ขึ้นอัตโนมัติจากชีท Customers"></div>
               </div>
               <div class="cust-hint" id="custHint"></div>
               <div class="hdr-grid2">
@@ -660,6 +667,7 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;m
                   <button class="btn ghost" id="btnDemo"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>ลองข้อมูลตัวอย่าง</button>
                 </div>
               </div>
+              <div class="stdbar" id="stdBar"></div>
               <div class="one"><input class="in" id="oneIn" placeholder="หรือพิมพ์/วางทีละค่าแล้วกด Enter เช่น 2HSSF1408-030-0070, 30, 1300886344"><button class="btn navy" id="oneBtn">ใส่</button></div>
             </div>
           </div>
@@ -905,7 +913,7 @@ let dT;function saveDraft(){if(!ME)return;clearTimeout(dT);dT=setTimeout(()=>LS.
 const soOf=l=>l.so||H.so;
 function nextItem(l){const so=soOf(l);let mx=0;L.forEach(x=>{if(x!==l&&soOf(x)===so)mx=Math.max(mx,+x.item||0)});return String(mx+10)}
 function newLine(f={}){const l={id:++uid,so:'',custCode:'',custName:'',item:'',itemAuto:true,material:'',desc:'',qty:'',grade:'',batch:'',sloc:'',itemCat:'',type:'',typeOwn:false,remark:'',remarkOwn:false,qa:H.qa,auto:{},isNew:true};
-  L.push(l);Object.entries(f).forEach(([k,v])=>setLF(l,k,v));if(l.itemAuto)l.item=nextItem(l);return l}
+  L.push(l);Object.entries(f).forEach(([k,v])=>setLF(l,k,v));if(!l.so&&H.so)l.so=H.so;if(l.itemAuto)l.item=nextItem(l);return l}
 function setLF(l,k,v){
   if(k==='qa'){l.qa=v===true||v==='YES'||v==='true';return}
   v=v==null?'':String(v).trim();l.auto=l.auto||{};
@@ -920,7 +928,10 @@ function setLF(l,k,v){
     case 'custCode':l.custCode=v;if(D.cust[v]&&!l.custName)l.custName=D.cust[v][0];break;
     default:l[k]=v;delete l.auto[k];
   }}
-function fixSloc(s){if(SLOC_TYPE[s])return s;const t=s.replace(/^(\d)0/,'$1O');return SLOC_TYPE[t]?t:s}
+function knownSloc(){const k=new Set(Object.keys(SLOC_TYPE));Object.values(D.mat).forEach(m=>{if(m[1])k.add(m[1])});return k}
+/** แก้ Sloc ที่อ่านจากรูปเพี้ยน เช่น 2001→2O01, 2503→2E03 (เทียบกับ Sloc ที่รู้จัก) */
+function fixSloc(s){const K=knownSloc();if(!/^\d{4}$/.test(s)||K.has(s))return s;const A={'0':'O','5':'ES','8':'B','6':'G','1':'IL','3':'E','2':'Z'};
+  const c=(A[s[1]]||'').split('').map(ch=>s[0]+ch+s.slice(2)).filter(x=>K.has(x));return c.length===1?c[0]:s}
 function fillMaster(l){const m=D.mat[l.material];l.auto=l.auto||{};
   if(m){if(!l.desc){l.desc=m[0];l.auto.desc=1}if(!l.sloc&&m[1]){l.sloc=m[1];l.auto.sloc=1}}
   if(!l.typeOwn){l.type=deriveType(l);l.auto.type=1}}
@@ -986,13 +997,32 @@ function contentMap(rows,ncol){const map=[];
   const isItemCol=i=>{const v=rows.map(r=>r[i]).filter(x=>x&&/^\d+$/.test(x));return v.length>0&&v.every(x=>+x>0&&+x%10===0&&+x<=99990)};
   if(!map.includes('item')&&plain.length>=2){let it=plain.find(i=>map[i-1]==='so'&&isItemCol(i));if(it===undefined)it=plain.find(isItemCol);if(it!==undefined)map[it]='item'}
   return map.map(t=>t==='text'||t==='unit'?null:fieldOf(t))}
-/** จับคอลัมน์: ใช้หัวตารางก่อน (ถ้ามี) ส่วนที่หัวอ่านไม่ออก ใช้รูปแบบข้อมูลในคอลัมน์ */
-function inferMap(rows){const ncol=Math.max(...rows.map(r=>r.length));let hIdx=-1,hdr=null;
-  for(let h=0;h<Math.min(3,rows.length);h++){const m=rows[h].map(headerField);if(m.filter(Boolean).length>=2){hIdx=h;hdr=m;break}}
-  const body=hIdx>=0?rows.slice(hIdx+1):rows,cm=contentMap(body,ncol);
-  const map=Array.from({length:ncol},(_,i)=>(hdr&&hdr[i])||null),used=new Set(map.filter(Boolean));
-  cm.forEach((f,i)=>{if(!map[i]&&f&&!used.has(f)){map[i]=f;used.add(f)}});
-  return {map:dedupe(map),body,header:hIdx>=0?rows[hIdx]:null}}
+/* ===== ลำดับคอลัมน์มาตรฐาน (ซ้าย → ขวา) — ไม่ต้องมีหัวคอลัมน์ ===== */
+const STD_DEFAULT=['custName','custCode','so','item','material','desc','qty','grade','batch','sloc','itemCat'];
+const STD_LABEL={custName:'Sold-to party name',custCode:'Sold-to pt',so:'Sale Order',item:'SO Item',material:'Material',desc:'Material Description',qty:'จำนวน (PC.)',grade:'เกรด',batch:'Batch',sloc:'Sloc',itemCat:'Item Cat.'};
+const STD_NEED={so:1,material:1,qty:1};
+const stdCols=()=>{const c=(CFG.importCols||[]).filter(k=>STD_LABEL[k]);return c.length>=3?c:STD_DEFAULT};
+const AGREE={custName:['custName','text','desc','remark'],custCode:['custCode'],so:['so'],item:['item','num'],material:['material'],desc:['desc','custName','text','remark'],qty:['num','item'],grade:['grade','batch','empty'],batch:['batch','grade','empty','text'],sloc:['sloc'],itemCat:['itemCat','empty']};
+const stdMap=(ncol,k)=>{const S=stdCols();return Array.from({length:ncol},(_,i)=>S[k+i]||null)};
+/** หาว่าคอลัมน์แรกของข้อมูลตรงกับคอลัมน์ที่เท่าไรของลำดับมาตรฐาน */
+function bestStd(rows,ncol){const S=stdCols();let best=null;
+  for(let k=0;k<S.length;k++){const mi=S.indexOf('material')-k;if(mi<0||mi>=ncol)continue;
+    let sc=0,n=0,mat=0;
+    for(let i=0;i<ncol&&k+i<S.length;i++){const f=S[k+i],ok=AGREE[f]||[f];let a=0;rows.forEach(r=>{if(ok.includes(classify(r[i])))a++});const fr=rows.length?a/rows.length:0;sc+=fr;n++;if(i===mi)mat=fr}
+    if(mat<.6)continue;const score=n?sc/n:0;if(!best||score>best.score)best={k,score}}
+  return best}
+/** จับคอลัมน์: 1) หัวตาราง (ถ้าอ่านได้) 2) ลำดับมาตรฐาน 3) เดาจากรูปแบบข้อมูล */
+function inferMap(rows){const ncol=Math.max(...rows.map(r=>r.length));
+  for(let h=0;h<Math.min(3,rows.length);h++){const m=rows[h].map(headerField);
+    if(m.filter(Boolean).length>=2){const body=rows.slice(h+1),cm=contentMap(body,ncol);
+      const map=Array.from({length:ncol},(_,i)=>m[i]||null),used=new Set(map.filter(Boolean));
+      cm.forEach((f,i)=>{if(!map[i]&&f&&!used.has(f)){map[i]=f;used.add(f)}});
+      return {map:dedupe(map),body,header:rows[h],mode:'header',ncol}}}
+  const data=rows.filter(r=>r.some(v=>classify(v)==='material')),body=data.length?data:rows;
+  const b=bestStd(body,ncol);
+  if(b&&b.score>=.5)return {map:stdMap(ncol,b.k),body,header:null,mode:'std',k:b.k,ncol};
+  return {map:dedupe(contentMap(body,ncol)),body,header:null,mode:'guess',ncol}}
+function setPV(inf,extra){PV=Object.assign({rows:inf.body,map:inf.map,header:inf.header,mode:inf.mode,k:inf.k,ncol:inf.ncol},extra||{});renderPreview()}
 function dedupe(m){const seen=new Set();return m.map(t=>{if(!t||seen.has(t))return null;seen.add(t);return t})}
 /** แก้รหัส Material ที่อ่านจากรูปผิดเล็กน้อย (O↔0, I↔1) และจับคู่กับชีท Materials ถ้าต่างกัน 1 ตัวอักษร */
 function fixMat(v){if(!v||D.mat[v])return v;
@@ -1025,8 +1055,7 @@ function handlePaste(text){
   }
   const rows=splitText(t);
   if(rows.length===1&&rows[0].length===1){smartOne(rows[0][0]);return}
-  const inf=inferMap(rows);
-  PV={rows:inf.body,map:inf.map,header:inf.header};renderPreview()}
+  setPV(inferMap(rows))}
 function smartOne(v){const t=classify(v);const f=fieldOf(t)||(t==='item'?'item':null);
   const snap=JSON.stringify({H,L});
   if(!f){lastOne={v,snap};toastChooser(v,null);return}
@@ -1034,7 +1063,7 @@ function smartOne(v){const t=classify(v);const f=fieldOf(t)||(t==='item'?'item':
 function assignTo(f,v){v=String(v).trim();
   if(f==='custCode'){setCust(v);return}
   if(f==='custName'){H.custName=v;if(!H.custCode&&NAME2CODE[v])setCust(NAME2CODE[v]);return}
-  if(f==='so'){if(!L.length||!H.so)H.so=v;else if(H.so!==v)pendingSO=v;return}
+  if(f==='so'){H.so=v;const last=L[L.length-1];if(last&&!last.so)last.so=v;return}
   if(f==='shipDate'){H.shipDate=parseDate(v)||v;return}
   if(f==='remark'){H.remark=H.remark?H.remark+'\n'+v:v;return}
   let l=L[L.length-1];
@@ -1046,7 +1075,10 @@ function flashPZ(){const p=$('#pz');p.classList.remove('flash');void p.offsetWid
 function renderPreview(){const box=$('#preview');if(!PV){box.innerHTML='';return}
   const opts=f=>`<option value="">— ไม่ใช้ —</option>`+Object.entries(FL).map(([k,lab])=>`<option value="${k}" ${f===k?'selected':''}>${lab}</option>`).join('');
   const n=PV.rows.length,ok=PV.map.includes('material');
-  box.innerHTML=`<div class="pv"><div class="pv-h">${PV.img?'🖼️ อ่านจากรูปแล้ว':'📋 ระบบจับคอลัมน์ให้แล้ว'} — ตรวจ/เปลี่ยนหัวคอลัมน์ได้ก่อนนำเข้า<span class="sp">พบ ${n} แถว${PV.header?' · มีหัวตาราง':''}${PV.conf!=null?` · ความมั่นใจ ${PV.conf}%`:''}</span></div>
+  const S=stdCols(),mode={header:['ok','จับจากหัวคอลัมน์'],std:['ok','ตามลำดับมาตรฐาน'],guess:['wh','ไม่ตรงลำดับมาตรฐาน — ระบบเดาให้ โปรดตรวจ']}[PV.mode||'guess'];
+  box.innerHTML=`<div class="pv"><div class="pv-h">${PV.img?'🖼️ อ่านจากรูปแล้ว':'📋 ระบบจับคอลัมน์ให้แล้ว'}<span class="tag ${mode[0]}">${mode[1]}</span>
+     <label class="row" style="gap:6px;font-size:12.5px;color:#BFD0E6">คอลัมน์แรกคือ <select id="pvFirst" style="border-radius:7px;border:0;padding:3px 6px;font-size:12.5px"><option value="">— เลือก —</option>${S.map((k,i)=>`<option value="${i}" ${PV.mode==='std'&&PV.k===i?'selected':''}>${i+1}. ${STD_LABEL[k]}</option>`).join('')}</select></label>
+     <span class="sp">พบ ${n} แถว${PV.conf!=null?` · ความมั่นใจ ${PV.conf}%`:''}</span></div>
    <div class="pv-body ${PV.img?'img':''}"><div class="pv-s"><table><thead><tr>${PV.map.map((f,i)=>`<th><select data-c="${i}" class="${f?'m':''}">${opts(f)}</select>${PV.header?`<span class="orig">${esc(PV.header[i]||'')}</span>`:''}</th>`).join('')}</tr></thead>
    <tbody>${PV.rows.slice(0,30).map(r=>`<tr>${PV.map.map((f,i)=>`<td class="${f?'':'x'}" title="${esc(r[i]||'')}">${esc(r[i]||'')}</td>`).join('')}</tr>`).join('')}${n>30?`<tr><td colspan="${PV.map.length}" class="mut">… อีก ${n-30} แถว</td></tr>`:''}</tbody></table></div>
    ${PV.img?`<div class="pv-img"><small>ภาพต้นฉบับ — เทียบตัวเลขก่อนนำเข้า</small><img src="${PV.img}" alt=""></div>`:''}</div>
@@ -1058,9 +1090,8 @@ function importPV(){if(!PV)return;let n=0;
     if(f.shipDate){const d=parseDate(f.shipDate);if(d&&!H.shipDate)H.shipDate=d}
     if(f.custCode&&!H.custCode)setCust(f.custCode);
     if(f.custName&&!H.custName)H.custName=f.custName;
-    if(f.so&&!H.so)H.so=f.so;
     if(f.remark&&!H.remark)H.remark=f.remark;
-    const lf={};['so','custCode','custName'].forEach(k=>{if(f[k]&&f[k]!==H[k])lf[k]=f[k]});
+    const lf={};if(f.so)lf.so=f.so;['custCode','custName'].forEach(k=>{if(f[k]&&f[k]!==H[k])lf[k]=f[k]});
     ['item','material','desc','qty','grade','batch','sloc','itemCat','type'].forEach(k=>{if(f[k])lf[k]=f[k]});
     if(f.remark&&f.remark!==H.remark)lf.remark=f.remark;
     if(!lf.material&&!lf.desc&&!lf.qty)return;
@@ -1138,7 +1169,7 @@ async function ocrFile(file){
     if(!rows.length||Math.max(...rows.map(r=>r.length))<2)throw new Error('อ่านเป็นตารางไม่ได้ — กด "รูปแบบที่รองรับ" เพื่อดูวิธีจับภาพที่อ่านได้ดี');
     const inf=inferMap(rows);
     await LD.ok(`อ่านได้ ${inf.body.length} แถว`);
-    PV={rows:inf.body,map:inf.map,header:inf.header,img:img.thumb,conf};renderPreview();
+    setPV(inf,{img:img.thumb,conf});
   }catch(e){LD.hide();toast(esc(e.message||String(e)),'bad');if(/load|โหลด/i.test(e.message||''))OCRW=null}}
 /** แปลงผล OCR (ตำแหน่งคำ) → ตารางแถว/คอลัมน์ */
 function ocrToRows(data){
@@ -1173,7 +1204,7 @@ function cellHTML(l,k){const er=lineErrs(l),wr=lineWarn(l);
   if(k==='itemCat'){const o=[...(CFG.itemCats||['TAC','KTAC','TAN'])];if(l.itemCat&&!o.includes(l.itemCat))o.push(l.itemCat);return `<select data-f="itemCat" class="${l.itemCat?'':'warn'}">${['',...o].map(t=>`<option ${l.itemCat===t?'selected':''} value="${esc(t)}">${esc(t||'— เลือก —')}</option>`).join('')}</select>`}
   if(k==='type')return `<select data-f="type">${['',...TYPES].map(t=>`<option ${l.type===t?'selected':''} value="${t}">${t||'—'}</option>`).join('')}</select>`;
   if(k==='qa')return `<span class="tg ${l.qa?'on':''}" data-f="qa" title="ต้อง QA คัดสภาพ"></span>`;
-  const ph=k==='so'?(H.so||'ใส่ SO'):k==='remark'?(H.remark?'ใช้ Remark ทั้งใบ':''):k==='material'?'วาง/พิมพ์รหัส':'';
+  const ph=k==='so'?'ใส่ SO':k==='remark'?(H.remark?'ใช้ Remark ทั้งใบ':''):k==='material'?'วาง/พิมพ์รหัส':'';
   const val=k==='remark'&&!l.remarkOwn?'':l[k];
   return `<input data-f="${k}" class="${cls}" value="${esc(val)}" placeholder="${esc(short(ph,26))}" ${k==='qty'||k==='item'?'inputmode="decimal" style="text-align:right"':''}>`}
 function rowHTML(l,i){return `<tr data-id="${l.id}" class="${l.isNew?'new':''}"><td class="idx">${i+1}</td>${GF.map(([k])=>`<td class="${k==='qa'?'qa-c':''}">${cellHTML(l,k)}</td>`).join('')}<td><button class="del" data-del title="ลบแถว">${ic('trash')}</button></td></tr>`}
@@ -1185,24 +1216,24 @@ function renderSum(){const n=L.length,qa=L.filter(l=>l.qa).length,bad=L.filter(l
   $('#sumbar').innerHTML=n?`<span class="s"><b>${n}</b>รายการ</span><span class="s"><b>${sos}</b>SO</span><span class="s"><b>${fmtN(qty)}</b>PC.</span><span class="s"><b style="color:var(--qa)">${qa}</b>ไป QA ก่อน</span><span class="s"><b style="color:var(--o5)">${n-qa}</b>ไป WH โดยตรง</span>${bad?`<span class="s" style="color:var(--bad)"><b style="color:var(--bad)">${bad}</b>รายการข้อมูลไม่ครบ (ช่องสีแดง)</span>`:''}${noCat?`<span class="s" style="color:#B7791F"><b style="color:#B7791F">${noCat}</b>ยังไม่เลือก Item Cat.</span>`:''}`:'<span class="hint">ยังไม่มีรายการ</span>';
   renderDock();saveDraft();renderCounts()}
 function renderDock(){const n=L.length,bad=L.filter(l=>lineErrs(l).length).length;
-  const miss=[];if(!H||(!H.custCode&&!H.custName))miss.push('ลูกค้า');if(H&&!H.shipDate)miss.push('วันที่ขึ้นของ');if(bad)miss.push(`${bad} รายการไม่ครบ`);
+  const miss=[];if(!H||!H.custCode)miss.push('Sold-to pt');if(H&&!H.custName)miss.push('ชื่อลูกค้า');if(H&&!H.shipDate)miss.push('วันที่ขึ้นของ');if(bad)miss.push(`${bad} รายการไม่ครบ`);
   $('#dock').classList.toggle('on',!!ME&&curView==='sv'&&n>0);$('#dockN').textContent=n;
   if(n)$('#dockMsg').innerHTML=`ลูกค้า <b>${esc(short(H.custName||H.custCode||'-',30))}</b> · ขึ้นของ <b>${H.shipDate?fmtD(H.shipDate):'-'}</b><br>`+(miss.length?`<span class="e">ยังขาด: ${miss.join(', ')}</span>`:'<span class="okt">พร้อมส่ง ✓ · กด Ctrl+Enter ได้</span>')}
 function renderHeader(){const a=document.activeElement;
-  [['hCust','custCode'],['hCustName','custName'],['hSO','so'],['hShip','shipDate'],['hRemark','remark']].forEach(([id,k])=>{const el=$('#'+id);if(el!==a)el.value=H[k]||''});
+  [['hCust','custCode'],['hCustName','custName'],['hShip','shipDate'],['hRemark','remark']].forEach(([id,k])=>{const el=$('#'+id);if(el!==a)el.value=H[k]||''});
   $('#qaSwitch').classList.toggle('on',!!H.qa);
   const c=D.cust[H.custCode],hint=$('#custHint');
   if(H.custCode&&c)hint.innerHTML=`<span class="tag ok">พบในชีท Customers</span>${c[1]?`<span class="who-chip">Group <b>${esc(c[1])}</b></span>`:''}`;
   else if(H.custCode)hint.innerHTML=`<span class="tag wh">ไม่พบรหัสนี้ในชีท Customers — กรอกชื่อลูกค้าเอง</span>`;
   else hint.innerHTML='<span class="hint">พิมพ์รหัส หรือเลือกจากรายชื่อ — ชื่อลูกค้าจะขึ้นเอง</span>';
   $$('.date-chips .chip').forEach(ch=>ch.classList.toggle('on',H.shipDate===addDays(+ch.dataset.dd)))}
-function renderSV(){if(!ME)return;renderHeader();renderItems()}
+function renderStdBar(){const S=stdCols();$('#stdBar').innerHTML=`<span class="hint" style="margin-right:2px">ลำดับคอลัมน์ (ซ้าย→ขวา):</span>`+S.map((k,i)=>`<em class="${STD_NEED[k]?'need':''}"><b>${i+1}</b>${STD_LABEL[k]}</em>`).join('<i>›</i>')}
+function renderSV(){if(!ME)return;renderHeader();renderItems();renderStdBar()}
 
 /* ---- SV events ---- */
 $('#rmChips').innerHTML=RM_CHIPS.map(c=>`<span class="chip" data-rm="${esc(c)}">+ ${esc(c)}</span>`).join('');
 $('#hCust').addEventListener('input',e=>{const v=e.target.value.trim();H.custCode=v;if(D.cust[v])setCust(v);renderHeader();renderSum()});
 $('#hCustName').addEventListener('input',e=>{H.custName=e.target.value;renderSum()});
-$('#hSO').addEventListener('input',e=>{H.so=e.target.value.trim();renderItemsKeepFocus()});
 $('#hShip').addEventListener('input',e=>{H.shipDate=e.target.value;renderHeader();renderSum()});
 $('#hRemark').addEventListener('input',e=>{H.remark=e.target.value;renderItemsKeepFocus()});
 $$('.date-chips .chip').forEach(ch=>ch.onclick=()=>{H.shipDate=addDays(+ch.dataset.dd);renderHeader();renderSum()});
@@ -1259,18 +1290,19 @@ $('#btnClip').onclick=async()=>{try{
       return toast('Clipboard ว่าง','bad')}
     const t=await navigator.clipboard.readText();if(!t.trim())return toast('Clipboard ว่าง','bad');handlePaste(t)}
   catch(err){toast('เบราว์เซอร์ไม่อนุญาตให้อ่าน Clipboard — คลิกที่กรอบส้มแล้วกด Ctrl+V แทน','bad');pb.focus()}};
-$('#btnDemo').onclick=()=>{handlePaste('Sales Document\tItem\tMaterial\tDescription\tOrder Quantity\tSLoc\tItCa\n1300886344\t10\t2HSSF1408-030-0070\tเหล็กแผ่นดำ 3.00 X 1219 X 2438mm SS400\t30\t2E03\tTAC\n1300886344\t20\t2HSSF1408-040-0093\tเหล็กแผ่นดำ 4.00 X 1219 X 2438mm SS400\t10\t2E03\tTAC\n1300886344\t30\t1AK112-130-02148\tเหล็กฉากSS400 130 x 130 x 9.00mm x 12.0M\t9\t2L04\tTAN');toast('นี่คือตัวอย่าง — ตรวจคอลัมน์แล้วกด "นำเข้า" เพื่อดูการทำงาน (ยังไม่ส่งจริง)')};
-$('#preview').addEventListener('change',e=>{const s=e.target.closest('select[data-c]');if(!s||!PV)return;const c=+s.dataset.c,v=s.value||null;if(v)PV.map=PV.map.map((m,i)=>i!==c&&m===v?null:m);PV.map[c]=v;renderPreview()});
+$('#btnDemo').onclick=()=>{handlePaste('บริษัท สตีลแมกส์ อินเตอร์เนชั่นแนล จำกัด\t10000149\t1300886344\t10\t2HSSF1408-030-0070\tเหล็กแผ่นดำ 3.00 X 1219 X 2438mm SS400\t30\t\t\t2E03\tTAC\nบริษัท สตีลแมกส์ อินเตอร์เนชั่นแนล จำกัด\t10000149\t1300886344\t20\t2HSSF1408-040-0093\tเหล็กแผ่นดำ 4.00 X 1219 X 2438mm SS400\t10\t\t\t2E03\tTAC\nบริษัท สตีลแมกส์ อินเตอร์เนชั่นแนล จำกัด\t10000149\t1300886344\t30\t1AK112-130-02148\tเหล็กฉากSS400 130 x 130 x 9.00mm x 12.0M\t9\tSS400\tAKSS400\t2L04\tTAN');toast('ตัวอย่างข้อมูลเรียงตามลำดับมาตรฐาน (ไม่มีหัวคอลัมน์) — กด "นำเข้า" เพื่อดูการทำงาน (ยังไม่ส่งจริง)')};
+$('#preview').addEventListener('change',e=>{if(e.target.id==='pvFirst'&&PV){const k=e.target.value;if(k!==''){PV.k=+k;PV.mode='std';PV.map=stdMap(PV.ncol||PV.map.length,+k);renderPreview()}return}
+  const s=e.target.closest('select[data-c]');if(!s||!PV)return;const c=+s.dataset.c,v=s.value||null;if(v)PV.map=PV.map.map((m,i)=>i!==c&&m===v?null:m);PV.map[c]=v;PV.mode=PV.mode==='std'?'std':PV.mode;renderPreview()});
 $('#preview').addEventListener('click',e=>{if(e.target.closest('#pvGo'))importPV();if(e.target.closest('#pvX')){PV=null;renderPreview()}});
 $('#preview').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='SELECT'){e.preventDefault();importPV()}});
 $('#btnSubmit').onclick=submit;
 document.addEventListener('keydown',e=>{if(ME&&curView==='sv'&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();submit()}if(e.key==='Escape'){closeOverlays();document.body.classList.remove('navopen')}});
 
 async function submit(){if(!has('create')||$('#ld').classList.contains('on'))return;
-  const miss=[];if(!H.custCode&&!H.custName)miss.push('ลูกค้า');if(!H.shipDate)miss.push('วันที่ขึ้นของ');if(!L.length)miss.push('รายการ');
+  const miss=[];if(!H.custCode)miss.push('Sold-to pt');if(!H.custName)miss.push('ชื่อลูกค้า');if(!H.shipDate)miss.push('วันที่ขึ้นของ');if(!L.length)miss.push('รายการ');
   const bad=L.filter(l=>lineErrs(l).length);if(bad.length)miss.push(`${bad.length} รายการที่ช่องสีแดง`);
-  if(miss.length){toast('ยังส่งไม่ได้ — กรุณาตรวจ: '+miss.join(', '),'bad');const c=!H.shipDate||(!H.custCode&&!H.custName)?$('#hdrCard'):$('#itemsCard');shakeEl(c);c.scrollIntoView({behavior:'smooth',block:'center'});
-    if(!H.shipDate)$('#hShip').classList.add('err');if(!H.custCode&&!H.custName)$('#hCust').classList.add('err');setTimeout(()=>$$('.in.err').forEach(x=>x.classList.remove('err')),2500);return}
+  if(miss.length){toast('ยังส่งไม่ได้ — กรุณาตรวจ: '+miss.join(', '),'bad');const c=!H.shipDate||!H.custCode||!H.custName?$('#hdrCard'):$('#itemsCard');shakeEl(c);c.scrollIntoView({behavior:'smooth',block:'center'});
+    if(!H.shipDate)$('#hShip').classList.add('err');if(!H.custCode)$('#hCust').classList.add('err');if(!H.custName)$('#hCustName').classList.add('err');setTimeout(()=>$$('.in.err').forEach(x=>x.classList.remove('err')),2500);return}
   const noCat=L.filter(l=>!l.itemCat).length;if(noCat&&!confirm(`มี ${noCat} รายการที่ยังไม่ได้เลือก Item Cat. — ส่งต่อเลยหรือไม่?`))return;
   const lines=L.map(l=>({so:soOf(l),custCode:l.custCode,custName:l.custName,item:l.item,material:l.material,desc:l.desc,qty:toNum(l.qty),grade:l.grade,batch:l.batch,sloc:l.sloc,itemCat:l.itemCat,type:l.type,remark:l.remarkOwn?l.remark:'',qa:!!l.qa}));
   const j=await task('กำลังส่งใบสั่งงาน',['ตรวจความครบถ้วน','บันทึกลง Google Sheet','ออกเลขที่เอกสาร'],async ld=>{ld.step(1,`${lines.length} รายการ`);const r=await api('create',{header:{custCode:H.custCode,custName:H.custName,so:H.so,shipDate:H.shipDate,remark:H.remark},lines});ld.step(2);return r},r=>`ออกเลขที่เอกสาร ${r.records.length} ใบแล้ว`);
@@ -1290,25 +1322,22 @@ function confetti(){const c=document.createElement('div');c.className='confetti'
 /* ================= guide ================= */
 function openGuide(tab){$('#modal').className='modal wide';
   $('#modal').innerHTML=`<div class="gd-h"><div class="mark"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></div><div><h3>รูปแบบข้อมูลที่รองรับ</h3><p>ทำตามนี้ ระบบจะจับข้อมูลได้ถูกต้องและเร็วที่สุด</p></div><button class="btn sm ghost sp" style="color:#fff" id="gdX">✕</button></div>
-  <div class="gd-tabs"><button data-g="cols">1. คอลัมน์ที่ต้องมี</button><button data-g="copy">2. คัดลอกจาก SAP</button><button data-g="img">3. ใช้รูปภาพ</button></div>
+  <div class="gd-tabs"><button data-g="cols">1. ลำดับคอลัมน์</button><button data-g="copy">2. คัดลอกจาก SAP</button><button data-g="img">3. ใช้รูปภาพ</button></div>
   <div class="gd-b">
    <div class="gd-pane" data-g="cols">
-     <p>ติด<b>หัวคอลัมน์</b>มาด้วยทุกครั้ง ระบบจะรู้ทันทีว่าคอลัมน์ไหนคืออะไร · ลำดับคอลัมน์สลับกันได้ · คอลัมน์อื่นที่ไม่เกี่ยวข้องติดมาได้ ระบบข้ามให้เอง</p>
-     <div class="colreq">
-       <div class="need"><b>Material</b>รหัสสินค้า เช่น 2HSSF1408-030-0070</div>
-       <div class="need"><b>จำนวน</b>Order Quantity เช่น 30</div>
-       <div class="need"><b>Sale Order</b>ใส่ในตาราง หรือใส่ครั้งเดียวที่หัวใบ</div>
-       <div><b>SO Item</b>ถ้าไม่มี ระบบรันให้ 10, 20, 30…</div>
-       <div><b>Description / Sloc / ชนิดผลิตภัณฑ์</b>ถ้าไม่มี ดึงจากชีท Materials</div>
-       <div><b>Item Cat.</b>TAC / KTAC / TAN — ถ้าไม่มี เลือกจาก dropdown</div>
-       <div><b>เกรด / Batch</b>ใส่ถ้ามี</div>
-       <div><b>Sold-to pt</b>ใส่ที่หัวใบครั้งเดียว</div>
+     <p><b>ไม่ต้องมีหัวคอลัมน์</b> — ระบบจับข้อมูลตาม<b>ตำแหน่งคอลัมน์จากซ้ายไปขวา</b> ตามลำดับมาตรฐานนี้ (ลำดับเดียวกับชีทเดิมของทีม)</p>
+     <div class="ex"><table><thead><tr>${stdCols().map((k,i)=>`<th class="${STD_NEED[k]?'need':''}">${i+1}. ${STD_LABEL[k]}<small>${STD_NEED[k]?'จำเป็น':'เว้นว่างได้'}</small></th>`).join('')}</tr></thead><tbody>
+       <tr>${stdCols().map(k=>`<td>${({custName:'บริษัท สตีลแมกส์ฯ',custCode:'10000149',so:'1300886344',item:'10',material:'2HSSF1408-030-0070',desc:'เหล็กแผ่นดำ 3.00 X 1219…',qty:'30',grade:'',batch:'',sloc:'2E03',itemCat:'TAC'})[k]||'<span class=\"mut\">(ว่าง)</span>'}</td>`).join('')}</tr>
+       <tr>${stdCols().map(k=>`<td>${({custName:'บริษัท สตีลแมกส์ฯ',custCode:'10000149',so:'1300886344',item:'20',material:'1AK112-130-02148',desc:'เหล็กฉากSS400 130 x 130…',qty:'9',grade:'SS400',batch:'AKSS400',sloc:'2L04',itemCat:'TAN'})[k]}</td>`).join('')}</tr></tbody></table></div>
+     <div class="tips">
+       <div class="good">✅ <span><b>เริ่มที่คอลัมน์ไหนก็ได้</b> แต่ต้องเรียงต่อกันตามลำดับ เช่น คัดลอกตั้งแต่ <b>Sale Order</b> ถึง <b>Item Cat.</b> (ระบบหาจุดเริ่มเอง หรือเลือก "คอลัมน์แรกคือ" ในหน้าตรวจ)</span></div>
+       <div class="good">✅ <span>คอลัมน์ที่ไม่มีข้อมูล (เช่น เกรด, Batch) <b>เว้นว่างไว้</b> แต่ต้องคงคอลัมน์ไว้</span></div>
+       <div class="no">❌ <span><b>ห้ามสลับ</b> หรือ <b>ลบ</b> คอลัมน์ตรงกลาง — ตำแหน่งจะเลื่อน ข้อมูลจะเข้าช่องผิด</span></div>
+       <div class="no">❌ <span>คอลัมน์เกินท้าย (หลัง Item Cat.) ระบบไม่สนใจ — วางมาได้ ไม่ต้องลบ</span></div>
      </div>
-     <div class="hint">ตัวอย่างหน้าตาที่ดีที่สุด (สีส้ม = จำเป็น):</div>
-     <div class="ex"><table><thead><tr><th class="need">Sales Document<small>Sale Order</small></th><th>Item</th><th class="need">Material</th><th>Description</th><th class="need">Order Quantity<small>จำนวน</small></th><th>SLoc</th><th>ItCa</th></tr></thead><tbody>
-       <tr><td>1300886344</td><td>10</td><td>2HSSF1408-030-0070</td><td>เหล็กแผ่นดำ 3.00 X 1219 X 2438mm</td><td>30</td><td>2E03</td><td>TAC</td></tr>
-       <tr><td>1300886344</td><td>20</td><td>2HSSF1408-040-0093</td><td>เหล็กแผ่นดำ 4.00 X 1219 X 2438mm</td><td>10</td><td>2E03</td><td>TAC</td></tr></tbody></table></div>
-     <div class="row"><button class="btn sm" id="gdCopyHdr">📋 คัดลอกหัวตารางนี้ (ไว้ใช้ใน Excel)</button><button class="btn sm pri" id="gdDemo">ลองนำเข้าตัวอย่างนี้</button></div>
+     <h4 style="margin:18px 0 6px;color:var(--n8)">ตั้งค่า SAP ให้เรียงแบบนี้ทุกครั้ง (ทำครั้งเดียว)</h4>
+     <ol style="margin:0;padding-left:20px;font-size:13.5px;display:grid;gap:4px"><li>ในหน้ารายงาน/ALV ของ SAP กด <b>Change Layout</b> (ปุ่มรูปตาราง หรือ <span class="kbd">Ctrl</span>+<span class="kbd">F8</span>)</li><li>เลือกคอลัมน์และเรียงลำดับตามตารางด้านบน</li><li><b>Save Layout</b> ตั้งชื่อ เช่น <code>/SV_WH</code> แล้วติ๊ก Default setting — ครั้งต่อไปเลือกทั้งตาราง <span class="kbd">Ctrl</span>+<span class="kbd">C</span> มาวางได้เลย</li></ol>
+     <div class="row" style="margin-top:14px"><button class="btn sm" id="gdCopyHdr">📋 คัดลอกหัวตารางแม่แบบ (ไว้ทำ Excel)</button><button class="btn sm pri" id="gdDemo">ลองนำเข้าตัวอย่าง</button></div>
    </div>
    <div class="gd-pane" data-g="copy">
      <div class="how">
@@ -1316,21 +1345,21 @@ function openGuide(tab){$('#modal').className='modal wide';
        <div><h4>📄 หน้าจอแบบรายการ / รายงาน</h4><ol><li>คลิกในหน้ารายการ แล้วกด <span class="kbd">Ctrl</span>+<span class="kbd">Y</span></li><li>ลากคลุมตั้งแต่หัวคอลัมน์ถึงแถวสุดท้าย</li><li><span class="kbd">Ctrl</span>+<span class="kbd">C</span> → กลับมากด <span class="kbd">Ctrl</span>+<span class="kbd">V</span></li></ol></div>
        <div><h4>✏️ คัดลอกทีละค่า</h4><ol><li>ดับเบิลคลิกค่าใน SAP → <span class="kbd">Ctrl</span>+<span class="kbd">C</span></li><li>กด <span class="kbd">Ctrl</span>+<span class="kbd">V</span> ที่หน้านี้ได้เลย</li><li>ลำดับแนะนำ: รหัสลูกค้า → SO → Material → จำนวน → Material ถัดไป…</li></ol></div>
      </div>
-     <div class="tips"><div class="good">✅ ส่งออกเป็น Excel จาก SAP แล้วคัดลอกจาก Excel ก็ได้ ผลลัพธ์แม่นที่สุด</div><div class="good">✅ วางหลายใบ (หลาย SO) พร้อมกันได้ ถ้ามีคอลัมน์ Sales Document</div><div class="no">❌ ไม่ต้องลบคอลัมน์ที่ไม่เกี่ยวข้อง ระบบข้ามให้เอง</div><div class="no">❌ ถ้าระบบจับคอลัมน์ผิด เปลี่ยนได้จาก dropdown หัวตารางในหน้าตรวจ</div></div>
+     <div class="tips"><div class="good">✅ ส่งออกเป็น Excel จาก SAP แล้วคัดลอกจาก Excel ก็ได้ ผลลัพธ์แม่นที่สุด</div><div class="good">✅ วางหลายใบ (หลาย SO) พร้อมกันได้ ถ้ามีคอลัมน์ Sales Document</div><div class="no">❌ ต้องเรียงคอลัมน์ตามลำดับมาตรฐาน (แท็บ 1) — ไม่จำเป็นต้องมีหัวคอลัมน์</div><div class="no">❌ ถ้าระบบจับคอลัมน์ผิด เปลี่ยนได้จาก dropdown หัวตารางในหน้าตรวจ</div></div>
    </div>
    <div class="gd-pane" data-g="img">
      <p>เมื่อคัดลอกเป็นข้อความไม่ได้ ใช้รูปแทนได้ — ระบบอ่านรูปในเครื่องของคุณ (ครั้งแรกจะดาวน์โหลดข้อมูลภาษาประมาณ 10–20 วินาที)</p>
      <div class="how">
-       <div><h4>📸 จับภาพหน้าจอ</h4><ol><li>กด <span class="kbd">Win</span>+<span class="kbd">Shift</span>+<span class="kbd">S</span></li><li>ลากกรอบเฉพาะตาราง <b>รวมหัวคอลัมน์</b></li><li>กลับมาหน้านี้ กด <span class="kbd">Ctrl</span>+<span class="kbd">V</span></li></ol></div>
+       <div><h4>📸 จับภาพหน้าจอ</h4><ol><li>กด <span class="kbd">Win</span>+<span class="kbd">Shift</span>+<span class="kbd">S</span></li><li>ลากกรอบเฉพาะตาราง (คอลัมน์<b>เรียงตามลำดับมาตรฐาน</b> · หัวคอลัมน์ไม่ต้องมีก็ได้)</li><li>กลับมาหน้านี้ กด <span class="kbd">Ctrl</span>+<span class="kbd">V</span></li></ol></div>
        <div><h4>🖼️ จากไฟล์รูป</h4><ol><li>กด "อ่านจากไฟล์รูป" แล้วเลือกไฟล์</li><li>หรือลากไฟล์รูปมาวางในกรอบส้ม</li><li>รองรับ PNG / JPG</li></ol></div>
        <div><h4>🔍 ตรวจก่อนนำเข้า</h4><ol><li>ระบบแสดงภาพต้นฉบับเทียบกับตาราง</li><li>ตรวจตัวเลข 0/O และ 1/l</li><li>Material ที่ใกล้เคียงชีท Materials ระบบแก้ให้เอง</li></ol></div>
      </div>
-     <div class="tips"><div class="good">✅ ซูม SAP 100% ขึ้นไป ตัวหนังสือคมชัด</div><div class="no">❌ รูปเบลอ / ถ่ายจากมือถือเอียง ๆ / มีแสงสะท้อน</div><div class="good">✅ ครอปเฉพาะตาราง ไม่เกิน ~30 แถวต่อรูป</div><div class="no">❌ มีหน้าต่างอื่นหรือเมาส์บังตาราง</div><div class="good">✅ ติดหัวคอลัมน์ (Sales Document, Material, Order Quantity)</div><div class="no">❌ พื้นหลังสีเข้ม หรือแถวที่ถูกไฮไลต์สีทึบ</div></div>
+     <div class="tips"><div class="good">✅ ซูม SAP 100% ขึ้นไป ตัวหนังสือคมชัด</div><div class="no">❌ รูปเบลอ / ถ่ายจากมือถือเอียง ๆ / มีแสงสะท้อน</div><div class="good">✅ ครอปเฉพาะตาราง ไม่เกิน ~30 แถวต่อรูป</div><div class="no">❌ มีหน้าต่างอื่นหรือเมาส์บังตาราง</div><div class="good">✅ คอลัมน์เรียงตามลำดับมาตรฐาน ซ้าย→ขวา</div><div class="no">❌ พื้นหลังสีเข้ม หรือแถวที่ถูกไฮไลต์สีทึบ</div></div>
    </div>
   </div>`;
   openModal();const sw=g=>{$$('#modal [data-g]').forEach(x=>x.classList.toggle('on',x.dataset.g===g))};sw(tab||'cols');
   $$('.gd-tabs button').forEach(b=>b.onclick=()=>sw(b.dataset.g));$('#gdX').onclick=closeOverlays;
-  $('#gdCopyHdr').onclick=()=>copyText('Sales Document\tItem\tMaterial\tDescription\tOrder Quantity\tSLoc\tItCa','คัดลอกหัวตารางแล้ว — วางใน Excel ได้เลย');
+  $('#gdCopyHdr').onclick=()=>copyText(stdCols().map(k=>STD_LABEL[k]).join('\t'),'คัดลอกหัวตารางแม่แบบแล้ว — วางใน Excel แถวแรก ข้อมูลเรียงตามนี้');
   $('#gdDemo').onclick=()=>{closeOverlays();$('#btnDemo').click()}}
 $('#btnGuide').onclick=()=>openGuide('cols');
 
