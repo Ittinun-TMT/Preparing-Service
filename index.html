@@ -1451,6 +1451,17 @@ body.phone .wd-steps{margin-left:14px;margin-right:14px}
   body.phone .modal.whm{top:18px;bottom:18px;height:auto;border-radius:30px}
   body.phone .modal.pme{bottom:18px;border-radius:24px}}
 .wh-sel:not(.on){transform:translate(-50%,240px);pointer-events:none}
+/* Barcode SO + Item */
+.wd-bc{display:flex;align-items:center;gap:14px;margin:10px 22px 0;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:zoom-in;transition:box-shadow .2s}
+.wd-bc:hover{box-shadow:var(--sh2)}
+.wd-bc .bcw{flex:0 1 300px;min-width:180px;height:64px}.wd-bc .bc{width:100%;height:100%;display:block}
+.wd-bc .bct{flex:1;min-width:0;display:flex;flex-direction:column}.wd-bc .bct small{font-size:11.5px;color:var(--muted)}.wd-bc .bct b{font-size:18px;letter-spacing:1px;color:var(--n8);font-variant-numeric:tabular-nums;font-weight:600}.wd-bc .bct span{font-size:12px;color:var(--muted)}
+.bcz{background:rgba(255,255,255,.97);cursor:pointer}
+.bcz-b{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(92vw,720px)}
+.bcz-b .bc{width:100%;height:min(28vh,200px)}.bcz-b b{font-size:clamp(22px,5vw,34px);letter-spacing:3px;color:#000;font-variant-numeric:tabular-nums}.bcz-b small{font-size:14px;color:#555}
+.bcz button{background:rgba(0,0,0,.08);color:#000}
+@media(max-width:600px){.wd-bc{margin-left:14px;margin-right:14px;flex-wrap:wrap}.wd-bc .bcw{flex-basis:100%}}
+body.phone .wd-bc{margin-left:14px;margin-right:14px;flex-wrap:wrap}body.phone .wd-bc .bcw{flex-basis:100%}
 
 </style>
 </head>
@@ -2589,7 +2600,7 @@ let PREFS={me:{},team:{}};
 const chipSrc=()=>PREFS.me&&PREFS.me.rmChips?'me':PREFS.team&&PREFS.team.rmChips?'team':'def';
 const chipList=s=>{s=s||chipSrc();const v=s==='me'?PREFS.me.rmChips:s==='team'?PREFS.team.rmChips:null;return (v||RM_CHIPS.map(t=>({t,on:true}))).map(x=>({t:x.t,on:x.on!==false}))};
 const rmChips=()=>chipList().filter(x=>x.on).map(x=>x.t);
-const canTeamPref=()=>!!ME&&['SV_SUP','ADMIN'].includes(ME.role)&&!!ME.dep;
+const canTeamPref=()=>!!ME&&['SV_SUP','SV_LEAD','ADMIN'].includes(ME.role)&&!!ME.dep;
 function renderChips(){$('#rmChips').innerHTML=rmChips().map(c=>`<span class="chip" data-rm="${esc(c)}">+ ${esc(c)}</span>`).join('')+
   `<button type="button" class="chip chip-edit" id="rmEdit" title="แก้ไขปุ่มด่วน — ของฉัน / ของทีม">${ic('edit')}แก้ไข</button>`}
 renderChips();
@@ -2598,7 +2609,7 @@ function openChipEditor(){const src=chipSrc();let scope=src==='team'&&canTeamPre
   const draw=()=>{const ro=scope==='team'&&!canTeamPref(),srcTxt={me:'ชุดของฉัน',team:`ชุดของทีม ${esc(ME.dep||'')}`,def:'ค่าเริ่มต้นของระบบ'}[chipSrc()];
     $('#modal').innerHTML=`<h3>ปุ่ม Remark ด่วน</h3><p class="hint" style="margin:2px 0 12px">ตอนนี้คุณใช้: <b>${srcTxt}</b> · ชุดของฉันจะใช้ก่อนชุดของทีม</p>
      <div class="cx-tabs"><button type="button" class="${scope==='me'?'on':''}" data-sc="me">👤 ของฉัน${PREFS.me.rmChips?' <i>ตั้งแล้ว</i>':''}</button><button type="button" class="${scope==='team'?'on':''}" data-sc="team">👥 ทีม ${esc(ME.dep||'-')}${PREFS.team.rmChips?' <i>ตั้งแล้ว</i>':''}${canTeamPref()?'':' 🔒'}</button></div>
-     ${ro?'<div class="cx-ro">🔒 ดูได้อย่างเดียว — เฉพาะหัวหน้าทีม (SV_SUP) / ผู้ดูแลระบบที่แก้ชุดของทีมได้</div>':''}
+     ${ro?'<div class="cx-ro">🔒 ดูได้อย่างเดียว — เฉพาะหัวหน้าทีม (SV_SUP / SV_LEAD) / ผู้ดูแลระบบที่แก้ชุดของทีมได้</div>':''}
      <div class="cx-l" id="cxL">${work.map((x,i)=>`<div class="cx-i ${x.on?'':'off'}" data-i="${i}" draggable="${!ro}"><span class="hd" title="ลากเพื่อเรียง">⋮⋮</span>
        <label class="ck" title="แสดง / ซ่อน"><input type="checkbox" data-k="on" ${x.on?'checked':''} ${ro?'disabled':''}><i></i></label>
        <input class="in" data-k="t" value="${esc(x.t)}" maxlength="80" ${ro?'disabled':''}>
@@ -2973,6 +2984,15 @@ function renderWHFac(){if(isSecRole()){const b=$('#whFac');b.hidden=false;const 
 const uniq=a=>[...new Set(a.filter(Boolean))];
 const whStat=g=>{const w=g.filter(x=>x.status==='รอเตรียม'),p=g.filter(x=>x.status==='กำลังเตรียม'),c=g.filter(x=>x.status==='Complete').length,ns=g.filter(x=>x.status==='No stock').length;
   return {w,p,c,ns,fin:c+ns,pr:Math.round((c+ns)/g.length*100),pc:g.reduce((s,x)=>s+(+x.qty||0),0)}};
+/* ---- Barcode Code 128 (สร้างเองในเครื่อง ไม่ต้องต่อเน็ต) — ข้อความ = SO + Item 6 หลัก (เหมือน AppSheet: [Sale Order] & RIGHT("000000" & [SO Item], 6)) ---- */
+const C128='212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+function c128vals(t){t=String(t);const v=[];if(/^\d+$/.test(t)&&t.length%2===0&&t.length>=4){v.push(105);for(let i=0;i<t.length;i+=2)v.push(+t.slice(i,i+2))}
+  else{v.push(104);for(const ch of t){const c=ch.charCodeAt(0);if(c<32||c>126)continue;v.push(c-32)}}
+  let s=v[0];for(let i=1;i<v.length;i++)s+=v[i]*i;v.push(s%103,106);return v}
+function code128svg(t,h){const ws=c128vals(t).map(x=>C128[x]).join('');let x=10,bars='';
+  for(let i=0;i<ws.length;i++){const w=+ws[i];if(i%2===0)bars+=`<rect x="${x}" y="0" width="${w}" height="${h||60}"/>`;x+=w}
+  return `<svg class="bc" viewBox="0 0 ${x+10} ${h||60}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(t)}"><rect width="${x+10}" height="${h||60}" fill="#fff"/><g fill="#000">${bars}</g></svg>`}
+const soBar=r=>String(r.so||'').trim()+String('000000'+String(r.item||'').trim()).slice(-6);
 /* ---- รายการตามเลขที่เอกสาร ---- */
 let WSEL=new Set(),WDOC=null,WLIST=[],WD={},IMGC={},WSTART=null;   // WD = ข้อมูลที่กรอกแต่ยังไม่บันทึก · IMGC = รูปที่โหลดแล้ว
 const WH_ST={wait:'รอเตรียม',prog:'กำลังเตรียม'};
@@ -3033,6 +3053,7 @@ function renderDoc(keep){const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeO
      <button class="whm-x" data-a="close" title="ปิด (Esc)">✕</button></div>
    <div class="whm-b">
     <div class="wd-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span><b>${fmtN(r.qty)}<small> PC.</small></b></div>
+    ${r.so?`<div class="wd-bc" data-a="bczoom" title="แตะเพื่อขยายให้สแกนง่าย"><div class="bcw">${code128svg(soBar(r),64)}</div><div class="bct"><small>Barcode · SO + Item</small><b>${esc(soBar(r))}</b><span>SO ${esc(r.so)} · Item ${esc(String('000000'+(r.item||'')).slice(-6))}</span></div><button type="button" class="ech" data-a="bcdl" title="ดาวน์โหลดรูป Barcode">⤓</button></div>`:''}
     <div class="whm-info wd-info">
       <div><small>Sloc · โรงงาน</small><b>${esc(r.sloc||'-')} · ${esc(facOf(r)||'ไม่ระบุ')}</b><span>${esc(divOf(r)||'')}</span></div>
       <div><small>Item Cat. · เกรด · Batch</small><b>${esc(r.itemCat||'-')} · ${esc(r.grade||'-')}</b><span>Batch ${esc(r.batch||'-')}</span></div>
@@ -3074,6 +3095,11 @@ async function addImg(doc,no,file){if(!file||!/^image\//.test(file.type))return 
   const r=rec(doc);if(!r)return;topline(true);
   try{const x=await compressImg(file);const d=WD[doc]||(WD[doc]={f:{},im:{}});d.im[no]={data:x.data,kb:x.kb};renderDoc(true);toast(`แนบรูป ${no} แล้ว (${x.kb} KB) — กด 💾 บันทึก หรือ ✓ เตรียมเสร็จ`,'okk')}
   catch(e){toast('อ่านรูปไม่ได้: '+esc(e.message||e),'bad')}finally{topline(false)}}
+/** Barcode เป็นรูป PNG (ดาวน์โหลด / ใช้ที่อื่น) */
+function bcPng(t,cb){const svg=code128svg(t,120).replace('class="bc" ','').replace('preserveAspectRatio="none" ',''),img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas'),sc=3,w=img.width||parseFloat(svg.match(/viewBox="0 0 ([\d.]+)/)[1]);c.width=w*sc;c.height=(120+34)*sc;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    x.drawImage(img,0,0,w*sc,120*sc);x.fillStyle='#000';x.font=`${16*sc}px Kanit, sans-serif`;x.textAlign='center';x.fillText(t,c.width/2,(120+24)*sc);cb(c.toDataURL('image/png'))};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 function dlData(data,name){const a=document.createElement('a');a.href=data;a.download=name;document.body.appendChild(a);a.click();a.remove()}
 function zoomImg(src){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${src}"><button>✕</button>`;z.onclick=()=>z.remove();document.body.appendChild(z)}
 /** บันทึก (finish = '' / 'done' / 'nostock') */
@@ -3171,6 +3197,8 @@ $('#modal').addEventListener('click',async e=>{if(!inWD())return;const t=e.targe
   if(a==='people')return openStart([WDOC],true);
   if(a==='print')return printPick([rec(WDOC)]);
   if(a==='undo')return whUndo(WDOC,b);
+  if(a==='bczoom'||a==='bcdl'){const r=rec(WDOC),t=soBar(r);if(a==='bcdl')return bcPng(t,png=>dlData(png,`barcode_${t}.png`));
+    const z=document.createElement('div');z.className='zoom bcz';z.innerHTML=`<div class="bcz-b">${code128svg(t,120)}<b>${esc(t)}</b><small>SO ${esc(r.so)} · Item ${esc(r.item||'')} · #${esc(r.docNo)}</small></div><button>✕</button>`;z.onclick=()=>z.remove();document.body.appendChild(z);return}
   if(a==='qtyeq'){wdSet(WDOC,'whQty',String(rec(WDOC).qty));return renderDoc(true)}
   if(a==='unlock'){const d=WD[WDOC]||(WD[WDOC]={f:{},im:{}});d.edit=true;return renderDoc(true)}
   if(a==='dlall'){docImgs(WDOC).forEach((x,i)=>{if(x)setTimeout(()=>dlData(x.data,`${WDOC}_รูป${x.no}.jpg`),i*400)});return}
@@ -3413,8 +3441,8 @@ $('#btnTSV').onclick=()=>{const c=v=>/[\t\n"]/.test(v)?'"'+v.replace(/"/g,'""')+
 
 /* ================= Users (Admin) ================= */
 let USERS=[];
-const PERM_ROWS=[['สร้างใบสั่งงาน (Service)',{SV:'y',SV_SUP:'y',ADMIN:'y'}],['ยกเลิกใบสั่งงาน (SV Cancel)',{SV:'ของตัวเอง',SV_SUP:'ทีมตัวเอง (Dep. Service = ทุกทีม)',ADMIN:'ทุกทีม'}],['ตรวจ QA ผ่าน / ไม่ผ่าน',{QA:'y',QA_LEAD:'y'}],['ย้อนผล QA',{QA_LEAD:'y'}],['ดูหน้าติดตามงาน + Export',{SV:'y',SV_SUP:'y',ADMIN:'y',QA:'y',QA_LEAD:'y',WH:'y',WH_OP:'y',WH_SUP:'y',WH_LEAD:'y'}],['จัดการผู้ใช้ (เพิ่ม / เปลี่ยนบทบาท / ปิดใช้งาน)',{ADMIN:'y'}],['ดูหน้า Warehouse',{WH:'ส่วนงานตัวเอง',WH_OP:'ส่วนงานตัวเอง · หน้าจอมือถือ',WH_SUP:'ทุกโรงงาน',WH_LEAD:'ทุกโรงงาน',ADMIN:'ทุกโรงงาน'}],['เริ่มเตรียม / บันทึกผล + รูป / No stock (WH)',{WH:'y',WH_OP:'y',WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}],['มอบหมายงาน + ย้อนสถานะ WH',{WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}]];
-const ROLE_ORDER=['ADMIN','SV_SUP','SV','QA_LEAD','QA','WH_LEAD','WH_SUP','WH','WH_OP'];
+const PERM_ROWS=[['สร้างใบสั่งงาน (Service)',{SV:'y',SV_SUP:'y',SV_LEAD:'y',ADMIN:'y'}],['ยกเลิกใบสั่งงาน (SV Cancel)',{SV:'ของตัวเอง',SV_SUP:'ทีมตัวเอง (Dep. Service = ทุกทีม)',SV_LEAD:'ทุกทีม',ADMIN:'ทุกทีม'}],['ตรวจ QA ผ่าน / ไม่ผ่าน',{QA:'y',QA_LEAD:'y'}],['ย้อนผล QA',{QA_LEAD:'y'}],['ดูหน้าติดตามงาน + Export',{SV:'y',SV_SUP:'y',SV_LEAD:'ทุกทีม',ADMIN:'y',QA:'y',QA_LEAD:'y',WH:'y',WH_OP:'y',WH_SUP:'y',WH_LEAD:'y'}],['จัดการผู้ใช้ (เพิ่ม / เปลี่ยนบทบาท / ปิดใช้งาน)',{ADMIN:'y'}],['ดูหน้า Warehouse',{WH:'ส่วนงานตัวเอง',WH_OP:'ส่วนงานตัวเอง · หน้าจอมือถือ',WH_SUP:'ทุกโรงงาน',WH_LEAD:'ทุกโรงงาน',ADMIN:'ทุกโรงงาน'}],['เริ่มเตรียม / บันทึกผล + รูป / No stock (WH)',{WH:'y',WH_OP:'y',WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}],['มอบหมายงาน + ย้อนสถานะ WH',{WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}]];
+const ROLE_ORDER=['ADMIN','SV_LEAD','SV_SUP','SV','QA_LEAD','QA','WH_LEAD','WH_SUP','WH','WH_OP'];
 function renderRoleTbl(){const rl=k=>(ROLES[k]||{}).label||k;
   $('#roleTbl').innerHTML=`<table class="rt"><thead><tr><th>สิทธิ์</th>${ROLE_ORDER.map(k=>`<th>${esc(rl(k))}<div class="hint" style="font-weight:300">${k}</div></th>`).join('')}</tr></thead><tbody>${PERM_ROWS.map(([t,m])=>`<tr><td>${t}</td>${ROLE_ORDER.map(k=>{const v=m[k];return `<td>${v==='y'?'<span class="y">✓</span>':v?`<span class="p">${v}</span>`:'<span class="n">—</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table>`}
 async function loadUsers(){if(!has('users'))return;topline(true);try{const j=await api('users');USERS=j.users;ROLES=j.roles||ROLES;renderUsers()}catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad')}finally{topline(false)}}
