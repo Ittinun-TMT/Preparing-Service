@@ -1524,7 +1524,7 @@ body.phone .wd-bc{margin-left:14px;margin-right:14px;flex-wrap:wrap}body.phone .
 .pd-f{flex:none;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-shadow:0 -8px 20px rgba(10,30,60,.06)}
 .pd-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pd-acts .btn{justify-content:center;padding:11px}
 .pd-main{width:100%;justify-content:center;padding:14px;font-size:16px;border-radius:14px}
-.pd-dirty{font-size:12px;color:var(--o5);text-align:center}
+.pd-dirty{font-size:12px;color:var(--o5);text-align:center}.pd-dirty.ed{color:var(--n7,#0B2244)}.pd-fin+.pd-main{margin-top:8px}
 .pd-fin{text-align:center;font-size:14px;color:var(--n7);padding:6px}
 body.phone .modal.pdm .whm-x{display:none}
 
@@ -1850,7 +1850,7 @@ function topline(on){const t=$('#topline');if(on){t.className='topline';void t.o
 /* ================= API ================= */
 let TOKEN=LS.get('svwh_tok',''),ME=null,CFG={refreshSec:45,listDays:30,itemCats:['TAC','KTAC','TAN']},R=[],ROLES={},lastSync=0,syncing=false,DV='';
 /** หน้าเว็บนี้ต้องใช้ Code.gs เวอร์ชันนี้ขึ้นไป — ถ้าเซิร์ฟเวอร์เก่ากว่า แจ้งให้ Deploy ใหม่ */
-const NEED_GS='1.8.1';
+const NEED_GS='1.8.2';
 function verCheck(v){if(!v)return;const n=x=>String(x).split('.').map(Number),a=n(v),b=n(NEED_GS);for(let i=0;i<3;i++){if((a[i]||0)>(b[i]||0))return;if((a[i]||0)<(b[i]||0)){setTimeout(()=>toast(`⚠️ Code.gs บนเซิร์ฟเวอร์ยังเป็นเวอร์ชัน ${esc(v)} — ต้องเป็น ${NEED_GS} ขึ้นไป · แจ้งผู้ดูแลให้ Deploy → New version`,'bad'),800);return}}}
 /** เรียก API · ถ้าเซิร์ฟเวอร์กำลังบันทึกงานของคนอื่น (BUSY) ลองใหม่ให้เองสูงสุด 3 ครั้ง */
 async function api(action,data={},onBytes){for(let i=0;;i++){try{return await api1(action,data,onBytes)}catch(e){if(e.code!=='BUSY'||i>=3)throw e;topline(true);await new Promise(r=>setTimeout(r,700+i*900+Math.random()*600))}}}
@@ -3064,7 +3064,8 @@ function code128svg(t,h){const ws=c128vals(t).map(x=>C128[x]).join('');let x=10,
   return `<svg class="bc" viewBox="0 0 ${x+10} ${h||60}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(t)}"><rect width="${x+10}" height="${h||60}" fill="#fff"/><g fill="#000">${bars}</g></svg>`}
 const soBar=r=>String(r.so||'').trim()+String('000000'+String(r.item||'').trim()).slice(-6);
 /* ---- รายการตามเลขที่เอกสาร ---- */
-let WSEL=new Set(),WDOC=null,WLIST=[],WD={},IMGC={},WSTART=null;   // WD = ข้อมูลที่กรอกแต่ยังไม่บันทึก · IMGC = รูปที่โหลดแล้ว
+let WSEL=new Set(),WDOC=null,WLIST=[],WD={},IMGC={},WSTART=null,WEDIT=new Set();   // WEDIT = เอกสารที่เตรียมเสร็จแล้วและกดแก้ไขอยู่
+   // WD = ข้อมูลที่กรอกแต่ยังไม่บันทึก · IMGC = รูปที่โหลดแล้ว
 const WH_ST={wait:'รอเตรียม',prog:'กำลังเตรียม'};
 const whTabOk=r=>WTAB==='done'?whDoneToday(r):r.status===WH_ST[WTAB];
 function whList(){const q=$('#whSearch').value.trim().toLowerCase(),d=$('#whDue').value;
@@ -3100,8 +3101,8 @@ $('#whSel').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if
     it=>whCall(b,'whAssign',{docNos:ds,emp:it.v},j=>it.v?`มอบหมาย ${j.records.length} รายการให้ <b>${esc(it.t)}</b> แล้ว`:'ยกเลิกการมอบหมายแล้ว'),220)}});
 
 /* ---- หน้าต่างเอกสาร ---- */
-function openDoc(doc){const r=rec(doc);if(!r)return;closePop();WDOC=doc;WHCTX=r;WSTART=null;$('#modal').className='modal whm wd'+(isPhone()?' pdm':'');renderDoc();openModal();loadImgs(doc)}
-async function loadImgs(doc,force){const r=rec(doc);if(!r||(!force&&(IMGC[doc]||!imgN(r))))return;
+function openDoc(doc){const r=rec(doc);if(!r)return;closePop();if(!WD[doc])WEDIT.delete(doc);WDOC=doc;WHCTX=r;WSTART=null;$('#modal').className='modal whm wd'+(isPhone()?' pdm':'');renderDoc();openModal();loadImgs(doc)}
+async function loadImgs(doc,force){const r=rec(doc);if(!r||(!force&&((IMGC[doc]&&IMGC[doc].length>=imgN(r))||!imgN(r))))return;   // ได้รูปไม่ครบ (เช่นเซิร์ฟเวอร์เก่า) → โหลดใหม่ทุกครั้งที่เปิด
   try{const j=await api('whImgs',{docNos:[doc]});IMGC[doc]=(j.imgs&&j.imgs[doc])||[];if(WDOC===doc&&$('#modal').classList.contains('wd'))renderDoc(true);if(DRDOC===doc)drImgs(doc)}catch(e){if(e.code!=='AUTH')toast('โหลดรูปไม่ได้: '+esc(e.message),'bad')}}
 /** รูปที่แสดง = รูปที่บันทึกแล้ว + ที่เพิ่ง/ลบ (ยังไม่บันทึก) */
 function docImgs(doc){const sv={};(IMGC[doc]||[]).forEach(x=>sv[x.no]=x);const im=(WD[doc]&&WD[doc].im)||{};
@@ -3111,7 +3112,7 @@ function wdSet(doc,k,v){const d=WD[doc]||(WD[doc]={f:{},im:{}});d.f[k]=v;wdClean
 function wdClean(doc){const d=WD[doc],r=rec(doc);if(!d||!r)return;Object.keys(d.f).forEach(k=>{if(String(d.f[k]??'')===String(r[k]??''))delete d.f[k]});if(!Object.keys(d.f).length&&!Object.keys(d.im).length)delete WD[doc]}
 function renderDoc(keep){const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeOverlays();return}if(WSTART)return renderStart();if(isPhone())return renderDocPhone(keep);
   const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.wf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.whm-b',box)?$('.whm-b',box).scrollTop:0;
-  const st=r.status,w=st==='รอเตรียม',p=st==='กำลังเตรียม',dn=!w&&!p,ed=canWH()&&(p||(dn&&canWHSup()&&WD[doc]&&WD[doc].edit)),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],
+  const st=r.status,w=st==='รอเตรียม',p=st==='กำลังเตรียม',dn=!w&&!p,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],
     i=WLIST.indexOf(doc),loading=imgN(r)&&!IMGC[doc];
   const inp=(k,ph,extra)=>`<input class="in" data-wf="${k}" value="${esc(wdF(doc,k))}" placeholder="${esc(ph)}" ${ed?'':'disabled'} ${extra||''}>`;
   const slot=no=>{const x=ims[no-1];if(loading&&!x&&no<=imgN(r))return `<div class="ph-s ld"><span class="spin"></span><small>กำลังโหลดรูป…</small></div>`;
@@ -3137,7 +3138,7 @@ function renderDoc(keep){const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeO
       <div class="pp"><i>⏱</i><div><small>${dn?'เสร็จเมื่อ':'เริ่มเตรียม'}</small><b>${fmtDT(dn?r.whTime:r.startTime)}</b></div></div>${canWH()&&p?`<button class="btn sm ghost" data-a="people">✎ แก้ไขชื่อ</button>`:''}</div>
     ${(()=>{const fl=['whQty','whHeat','whLoc'].some(k=>String(wdF(doc,k)||'').trim()),S=[['เริ่มเตรียม',1],['กรอกข้อมูล',fl],['แนบรูป',n>0],[st==='No stock'?'No stock':'เสร็จ',dn]];
       return `<div class="wd-steps">${S.map(([t,ok],i)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,i).every(x=>x[1])?'cur':''} ${st==='No stock'&&i===3?'x':''}"><b>${ok?'✓':i+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>`})()}
-    <div class="wd-sec"><h4>บันทึกการจัดเตรียม ${dn?`<span class="tag ${st==='Complete'?'ok':'bad'}">${esc(st)}</span>`:''}${dn&&canWHSup()&&!ed?`<button class="lnk" data-a="unlock">✎ แก้ไขข้อมูล (หัวหน้า)</button>`:''}</h4>
+    <div class="wd-sec"><h4>บันทึกการจัดเตรียม ${dn?`<span class="tag ${st==='Complete'?'ok':'bad'}">${esc(st)}</span>`:''}${dn&&canWH()&&!ed?`<button class="lnk" data-a="unlock">✎ แก้ไขข้อมูล</button>`:''}${dn&&ed?'<span class="tag wh">กำลังแก้ไข</span>':''}</h4>
       <div class="wd-g">
         <div class="ef"><label>จำนวนจ่ายจริง (PC.)</label><div class="wq-in">${inp('whQty',fmtN(r.qty),'inputmode="decimal"')}${ed?`<button type="button" class="ech" data-a="qtyeq">= ${fmtN(r.qty)}</button>`:''}</div></div>
         <div class="ef"><label>Coil / Heat No.</label>${inp('whHeat','เช่น H2412-0091, C-55021')}</div>
@@ -3151,14 +3152,15 @@ function renderDoc(keep){const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeO
    <div class="whm-f">${canWHSup()&&!w?`<button class="btn ghost" data-a="undo">↺ ย้อนสถานะ</button>`:''}
      <span class="sp"></span>${dirty?'<span class="hint wd-dirty">● มีข้อมูลที่ยังไม่บันทึก</span>':''}
      ${canWH()&&w?`<button class="btn pri" data-a="start">▶ เริ่มเตรียมงาน</button>`:''}
-     ${ed?`<button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button>`:''}
+     ${dn&&canWH()&&!ed?`<button class="btn pri" data-a="unlock">✎ แก้ไข</button>`:''}
+     ${dn&&ed?`<button class="btn ghost" data-a="wcancel">ยกเลิกแก้ไข</button><button class="btn ok" data-a="save" ${dirty?'':'disabled'}>💾 บันทึกการแก้ไข</button>`:ed?`<button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button>`:''}
      ${ed&&p?`<button class="btn bad" data-a="nostock">✕ No stock</button><button class="btn ok" data-a="done" ${n?'':'title="แนบรูปอย่างน้อย 1 รูปก่อน"'}>✓ เตรียมเสร็จ</button>`:''}</div>`;
   if(sc)$('.whm-b',box).scrollTop=sc;
   if(fk){const el=$(`#modal [data-wf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
 /** หน้าเอกสารแบบแอปมือถือ (WH_OP) */
 function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
   const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.wf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.pd-b',box)?$('.pd-b',box).scrollTop:0;
-  const st=r.status,w=st==='รอเตรียม',p=st==='กำลังเตรียม',dn=!w&&!p,ed=canWH()&&p,ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],i=WLIST.indexOf(doc),loading=imgN(r)&&!IMGC[doc];
+  const st=r.status,w=st==='รอเตรียม',p=st==='กำลังเตรียม',dn=!w&&!p,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],i=WLIST.indexOf(doc),loading=imgN(r)&&!IMGC[doc];
   const q=wdF(doc,'whQty'),fl=['whQty','whHeat','whLoc'].some(k=>String(wdF(doc,k)||'').trim());
   const S=[['เริ่ม',!w],['กรอกข้อมูล',fl],['แนบรูป',n>0],[st==='No stock'?'No stock':'เสร็จ',dn]];
   const slot=no=>{const x=ims[no-1];if(loading&&!x&&no<=imgN(r))return `<div class="pp-s ld"><span class="spin"></span><small>กำลังโหลด…</small></div>`;
@@ -3181,7 +3183,7 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
     ${r.remark?`<div class="pd-rm"><small>💬 ความต้องการลูกค้า</small>${esc(r.remark)}</div>`:''}${r.qaRemark?`<div class="pd-qa">QA: ${esc(r.qaRemark)}</div>`:''}
     <div class="pd-stp">${S.map(([t,ok],k)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,k).every(x=>x[1])?'cur':''} ${st==='No stock'&&k===3?'x':''}"><b>${ok?'✓':k+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>
     ${w?`<div class="pd-wait">📌 ${r.whPrep?`มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>เริ่มเตรียมงาน</b> ด้านล่าง แล้วพิมพ์ชื่อผู้จัดเตรียม<br><small>คนที่กดเริ่มงาน (คุณ) เป็นผู้ตรวจสอบ</small></div>`:`
-    <div class="pd-ppl"><div><i>👷</i><span><small>ผู้จัดเตรียม</small><b>${esc(r.prepBy||'-')}</b></span>${ed?'<button type="button" data-a="people">แก้</button>':''}</div><div><i>🔍</i><span><small>ผู้ตรวจสอบ</small><b>${esc(r.checkBy||'-')}</b></span></div></div>
+    <div class="pd-ppl"><div><i>👷</i><span><small>ผู้จัดเตรียม</small><b>${esc(r.prepBy||'-')}</b></span>${ed&&p?'<button type="button" data-a="people">แก้</button>':''}</div><div><i>🔍</i><span><small>ผู้ตรวจสอบ</small><b>${esc(r.checkBy||'-')}</b></span></div></div>
     <div class="pd-card"><h4>บันทึกการจัดเตรียม</h4>
       <label class="pf"><span>จำนวนจ่ายจริง (PC.)</span><div class="pq">${ed?'<button type="button" data-a="qmin">−</button>':''}<input class="in" data-wf="whQty" inputmode="decimal" value="${esc(q)}" placeholder="${esc(fmtN(r.qty))}" ${ed?'':'disabled'}>${ed?'<button type="button" data-a="qplus">+</button>':''}${ed?`<button type="button" class="eq" data-a="qtyeq">= ${fmtN(r.qty)}</button>`:''}</div></label>
       <label class="pf"><span>Coil / Heat No.</span><input class="in" data-wf="whHeat" value="${esc(wdF(doc,'whHeat'))}" placeholder="เช่น H2412-0091" ${ed?'':'disabled'} autocapitalize="characters"></label>
@@ -3189,8 +3191,8 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
       <label class="pf"><span>หมายเหตุ ${ed?'<em>(No stock ต้องใส่)</em>':''}</span><textarea class="in" data-wf="whRemark" rows="2" placeholder="เช่น จ่ายครบ / ขาด 3 แผ่น" ${ed?'':'disabled'}>${esc(wdF(doc,'whRemark'))}</textarea></label></div>
     <div class="pd-card"><h4>รูปภาพ <span class="${n?'ok':'need'}">${n}/2</span>${n?'<button type="button" class="lnk" data-a="dlall">⤓ ทั้งหมด</button>':''}</h4><div class="pp-g">${slot(1)}${slot(2)}</div>${ed?'<p class="pp-h">อย่างน้อย 1 รูป · ระบบย่อรูปให้อัตโนมัติ</p>':''}</div>`}
    </div>
-   <div class="pd-f">${w&&canWH()?`<button class="btn pri pd-main" data-a="start">▶ เริ่มเตรียมงาน</button>`:ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':''}<div class="pd-acts"><button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button><button class="btn bad" data-a="nostock">No stock</button></div><button class="btn ok pd-main" data-a="done">✓ เตรียมเสร็จ${n?'':' (แนบรูปก่อน)'}</button>`
-     :`<div class="pd-fin">${dn?`${st==='Complete'?'✅ เตรียมเสร็จแล้ว':'⚠️ No stock'} · ${fmtDT(r.whTime)}`:'ดูอย่างเดียว'}</div>`}</div></div>`;
+   <div class="pd-f">${w&&canWH()?`<button class="btn pri pd-main" data-a="start">▶ เริ่มเตรียมงาน</button>`:dn&&ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':'<span class="pd-dirty ed">✎ กำลังแก้ไข · สถานะยังเป็น '+esc(st)+'</span>'}<div class="pd-acts"><button class="btn ghost" data-a="wcancel">ยกเลิก</button><button class="btn ok" data-a="save" ${dirty?'':'disabled'}>💾 บันทึกการแก้ไข</button></div>`:ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':''}<div class="pd-acts"><button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button><button class="btn bad" data-a="nostock">No stock</button></div><button class="btn ok pd-main" data-a="done">✓ เตรียมเสร็จ${n?'':' (แนบรูปก่อน)'}</button>`
+     :`<div class="pd-fin">${dn?`${st==='Complete'?'✅ เตรียมเสร็จแล้ว':'⚠️ No stock'} · ${fmtDT(r.whTime)}`:'ดูอย่างเดียว'}</div>${dn&&canWH()?'<button class="btn pri pd-main" data-a="unlock">✎ แก้ไข</button>':''}`}</div></div>`;
   box.classList.add('pdm');if(sc)$('.pd-b',box).scrollTop=sc;
   if(fk){const el=$(`#modal [data-wf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
 /** ย่อรูปให้เก็บเป็นข้อความได้ (ไม่เกิน ~170,000 ตัวอักษร ≈ 125 KB) */
@@ -3201,7 +3203,7 @@ async function compressImg(file){const im=await loadImg(file);let max=1600,q=.82
   return {data:out,kb:Math.round(out.length*.75/1024)}}
 async function addImg(doc,no,file){if(!file||!/^image\//.test(file.type))return toast('รองรับเฉพาะไฟล์รูปภาพ','bad');
   const r=rec(doc);if(!r)return;topline(true);
-  try{const x=await compressImg(file);const d=WD[doc]||(WD[doc]={f:{},im:{}});d.im[no]={data:x.data,kb:x.kb};renderDoc(true);toast(`แนบรูป ${no} แล้ว (${x.kb} KB) — กด 💾 บันทึก หรือ ✓ เตรียมเสร็จ`,'okk')}
+  try{const x=await compressImg(file);const d=WD[doc]||(WD[doc]={f:{},im:{}});d.im[no]={data:x.data,kb:x.kb};renderDoc(true);toast(`แนบรูป ${no} แล้ว (${x.kb} KB) — กด ${WEDIT.has(doc)?'💾 บันทึกการแก้ไข':'💾 บันทึก หรือ ✓ เตรียมเสร็จ'}`,'okk')}
   catch(e){toast('อ่านรูปไม่ได้: '+esc(e.message||e),'bad')}finally{topline(false)}}
 /** Barcode เป็นรูป PNG (ดาวน์โหลด / ใช้ที่อื่น) */
 function bcPng(t,cb){const svg=code128svg(t,120).replace('class="bc" ','').replace('preserveAspectRatio="none" ',''),img=new Image();
@@ -3212,6 +3214,8 @@ function dlData(data,name){const a=document.createElement('a');a.href=data;a.dow
 function zoomImg(src){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${src}"><button>✕</button>`;z.onclick=()=>z.remove();document.body.appendChild(z)}
 /** บันทึก (finish = '' / 'done' / 'nostock') */
 async function saveDoc(btn,finish){const doc=WDOC,r=rec(doc),d=WD[doc]||{f:{},im:{}},n=docImgs(doc).filter(Boolean).length;
+  if(!finish&&r.status==='Complete'&&!n){toast('งานที่เตรียมเสร็จแล้วต้องมีรูปอย่างน้อย 1 รูป','bad');return}
+  if(!finish&&r.status==='No stock'&&!String(wdF(doc,'whRemark')).trim()){toast('No stock ต้องมีเหตุผลในช่องหมายเหตุ','bad');return}
   if(finish==='done'&&!n){toast('แนบรูปอย่างน้อย 1 รูปก่อนกดเตรียมเสร็จ','bad');shakeEl($('#modal .wd-ph'));return}
   if(finish==='nostock'&&!String(wdF(doc,'whRemark')).trim()){toast('No stock ต้องใส่เหตุผลในช่องหมายเหตุ','bad');const t=$('#modal [data-wf=whRemark]');t.classList.add('err');t.focus();return}
   if(finish==='done'){const q=wdF(doc,'whQty');if(q!==''&&+q!==+r.qty&&!await uiConfirm('จำนวนจ่ายจริงไม่เท่ากับที่สั่ง',`สั่ง <b>${fmtN(r.qty)}</b> · จ่ายจริง <b>${fmtN(q)}</b> PC. — ยืนยันเตรียมเสร็จ?`,{ok:'ยืนยัน'}))return}
@@ -3219,7 +3223,7 @@ async function saveDoc(btn,finish){const doc=WDOC,r=rec(doc),d=WD[doc]||{f:{},im
   const imgs=Object.entries(d.im).map(([no,x])=>x.del?{no:+no,del:true}:{no:+no,data:x.data});
   const j=await whCall(btn,'whSave',{docNo:doc,data:d.f,imgs,finish},()=>finish==='done'?`✓ #${esc(doc)} เตรียมเสร็จ`:finish==='nostock'?`#${esc(doc)} No stock`:`บันทึก #${esc(doc)} แล้ว`);
   if(j&&j.records.length){const sv={};(IMGC[doc]||[]).forEach(x=>sv[x.no]=x);Object.entries(d.im).forEach(([no,x])=>{if(x.del)delete sv[no];else sv[no]={no:+no,data:x.data,kb:x.kb}});
-    IMGC[doc]=Object.values(sv);delete WD[doc];renderDoc(true);
+    IMGC[doc]=Object.values(sv);delete WD[doc];if(!finish)WEDIT.delete(doc);renderDoc(true);
     if(finish&&WTAB==='prog'){const nx=WLIST.find(x=>x!==doc&&rec(x)&&rec(x).status==='กำลังเตรียม');if(nx)setTimeout(()=>toast(`ถัดไป: <button class="lnk" data-x>#${esc(nx)}</button>`,'wh').querySelector('[data-x]').onclick=()=>openDoc(nx),300)}}}
 
 /* ---- เริ่มเตรียมงาน / แก้ชื่อ: เลือกเอกสาร + ผู้จัดเตรียม + ผู้ตรวจสอบ ---- */
@@ -3310,7 +3314,8 @@ $('#modal').addEventListener('click',async e=>{if(!inWD())return;const t=e.targe
     const z=document.createElement('div');z.className='zoom bcz';z.innerHTML=`<div class="bcz-b">${code128svg(t,120)}<b>${esc(t)}</b><small>SO ${esc(r.so)} · Item ${esc(r.item||'')} · #${esc(r.docNo)}</small></div><button>✕</button>`;z.onclick=()=>z.remove();document.body.appendChild(z);return}
   if(a==='qtyeq'){wdSet(WDOC,'whQty',String(rec(WDOC).qty));return renderDoc(true)}
   if(a==='qmin'||a==='qplus'){const r=rec(WDOC),cur=wdF(WDOC,'whQty'),v=Math.max(0,(cur===''?+r.qty:+cur||0)+(a==='qplus'?1:-1));wdSet(WDOC,'whQty',String(v));return renderDoc(true)}
-  if(a==='unlock'){const d=WD[WDOC]||(WD[WDOC]={f:{},im:{}});d.edit=true;return renderDoc(true)}
+  if(a==='unlock'){WEDIT.add(WDOC);return renderDoc(true)}
+  if(a==='wcancel'){WEDIT.delete(WDOC);delete WD[WDOC];return renderDoc(true)}
   if(a==='dlall'){docImgs(WDOC).forEach((x,i)=>{if(x)setTimeout(()=>dlData(x.data,`${WDOC}_รูป${x.no}.jpg`),i*400)});return}
   if(a==='save')return saveDoc(b,'');if(a==='done')return saveDoc(b,'done');if(a==='nostock')return saveDoc(b,'nostock')});
 /** วางรูป (Ctrl+V) ขณะเปิดเอกสารที่กำลังเตรียม → ใส่ช่องรูปที่ว่าง */
