@@ -1850,7 +1850,7 @@ function topline(on){const t=$('#topline');if(on){t.className='topline';void t.o
 /* ================= API ================= */
 let TOKEN=LS.get('svwh_tok',''),ME=null,CFG={refreshSec:45,listDays:30,itemCats:['TAC','KTAC','TAN']},R=[],ROLES={},lastSync=0,syncing=false,DV='';
 /** หน้าเว็บนี้ต้องใช้ Code.gs เวอร์ชันนี้ขึ้นไป — ถ้าเซิร์ฟเวอร์เก่ากว่า แจ้งให้ Deploy ใหม่ */
-const NEED_GS='1.8.0';
+const NEED_GS='1.8.1';
 function verCheck(v){if(!v)return;const n=x=>String(x).split('.').map(Number),a=n(v),b=n(NEED_GS);for(let i=0;i<3;i++){if((a[i]||0)>(b[i]||0))return;if((a[i]||0)<(b[i]||0)){setTimeout(()=>toast(`⚠️ Code.gs บนเซิร์ฟเวอร์ยังเป็นเวอร์ชัน ${esc(v)} — ต้องเป็น ${NEED_GS} ขึ้นไป · แจ้งผู้ดูแลให้ Deploy → New version`,'bad'),800);return}}}
 /** เรียก API · ถ้าเซิร์ฟเวอร์กำลังบันทึกงานของคนอื่น (BUSY) ลองใหม่ให้เองสูงสุด 3 ครั้ง */
 async function api(action,data={},onBytes){for(let i=0;;i++){try{return await api1(action,data,onBytes)}catch(e){if(e.code!=='BUSY'||i>=3)throw e;topline(true);await new Promise(r=>setTimeout(r,700+i*900+Math.random()*600))}}}
