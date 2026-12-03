@@ -1093,6 +1093,59 @@ select.popon,input.popon,.datebtn.popon{border-color:var(--o4)!important;box-sha
 .slc.warn .slv{background:#FFF8EC;border-color:#F6D9A9}.slc.warn .slv b{color:#9A6512}
 .btn.ok-t{border-color:#BFE8D4;background:#F1FBF6;color:#0B7A50}.btn.ok-t:hover{background:var(--ok);color:#fff;border-color:var(--ok)}
 .btn.ok-t .i{stroke-width:2.6}
+/* ---- ยืนยันก่อนส่ง ---- */
+.modal.cfs{width:min(620px,95vw);padding:0;text-align:left;display:flex;flex-direction:column;overflow:hidden;max-height:92vh}
+.cf-h{display:flex;gap:14px;align-items:center;padding:18px 22px;background:linear-gradient(135deg,var(--n7),var(--n9));color:#fff}
+.cf-h h3{color:#fff;margin:0;font-size:19px}.cf-h p{margin:2px 0 0;font-size:12.5px;color:#BFD0E6}
+.cf-ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:22px;flex:none}
+.cf-b{padding:16px 22px 6px;overflow:auto;flex:1;min-height:0}
+.cf-cu{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+.cf-cu>div{border:1px solid var(--line2);border-radius:13px;padding:9px 12px;display:flex;flex-direction:column;min-width:0}
+.cf-cu small{font-size:11.5px;color:var(--muted)}.cf-cu b{color:var(--n8);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cf-cu span{font-size:12px;color:var(--muted)}.cf-cu .due{align-self:flex-start;margin-top:3px}
+.cf-st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.cf-st>div{background:var(--n05);border-radius:12px;padding:8px 6px;text-align:center;display:flex;flex-direction:column}
+.cf-st b{font-size:20px;color:var(--n8);font-weight:500;line-height:1.2}.cf-st span{font-size:11.5px;color:var(--muted)}
+.cf-st .q{background:var(--qa1)}.cf-st .q b{color:var(--qa)}.cf-st .w{background:var(--o1)}.cf-st .w b{color:var(--o5)}
+.cf-fac{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.cf-fac span{font-size:12px;padding:3px 10px;border-radius:10px;background:#EEF3FC;color:var(--n6)}
+.cf-l{margin-top:10px;border:1px solid var(--line2);border-radius:13px;max-height:min(280px,34vh);overflow:auto}
+.cf-l>div{display:flex;align-items:center;gap:10px;padding:7px 12px;border-bottom:1px dashed var(--line2)}.cf-l>div:last-child{border:0}
+.cf-l i{font-style:normal;font-size:11.5px;color:var(--muted2);width:18px;flex:none}
+.cf-l .m{flex:1;min-width:0;font-size:13px}.cf-l .m>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cf-l .m span{color:var(--muted)}
+.cf-l code{font-size:12px;color:var(--n7)}.cf-l small{font-size:11.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-l small .qa{font-style:normal;color:var(--qa);font-weight:500}
+.cf-l>div>b{font-size:15px;color:var(--n8);font-weight:500}
+.cf-w{margin-top:10px;padding:8px 12px;border-radius:11px;background:#FFF6E6;color:#A86A12;font-size:13px}
+.cf-n{margin-top:10px;font-size:12px;color:var(--muted)}.cf-n b{color:var(--n7);font-weight:500}
+.cf-f{display:flex;gap:10px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line2);background:#FAFBFD}
+/* ---- สลิปสำเร็จ ---- */
+.modal.slip{width:min(400px,94vw);padding:0;background:transparent;box-shadow:none;overflow:visible;max-height:none;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sl-paper{width:100%;background:#fff;border-radius:18px 18px 0 0;position:relative;box-shadow:0 30px 70px rgba(6,20,45,.35);padding-bottom:14px;max-height:calc(92vh - 70px);overflow:auto;
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) bottom/16px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) bottom/16px 100% repeat-x}
+.sl-top{text-align:center;padding:22px 20px 14px;background:linear-gradient(180deg,#EAF8F1,#fff)}
+.sl-top .okc{width:64px;height:64px}
+.sl-top h3{margin:6px 0 2px;font-size:19px;color:var(--n8)}.sl-top p{margin:0;font-size:12.5px;color:var(--muted)}
+.sl-ref{margin:0 20px;padding:10px 14px;border-radius:13px;background:var(--n05);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sl-ref small{font-size:11.5px;color:var(--muted);width:100%}.sl-ref b{font-size:18px;color:var(--n8);font-weight:600;letter-spacing:.3px}.sl-ref span{font-size:12px;color:var(--muted);margin-left:auto}
+.sl-kv{padding:10px 20px 0;display:grid;gap:5px}
+.sl-kv>div{display:flex;gap:10px;font-size:13px;align-items:baseline}.sl-kv span{color:var(--muted);width:92px;flex:none}.sl-kv b{font-weight:500;color:var(--n8);text-align:right;flex:1;min-width:0;overflow-wrap:anywhere}
+.sl-cut{margin:12px 0;border-top:2px dashed #DCE3ED;position:relative}
+.sl-cut::before,.sl-cut::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--n9);opacity:.55}
+.sl-cut::before{left:-8px}.sl-cut::after{right:-8px}
+.sl-items{padding:0 20px;display:grid;gap:8px}
+.sl-items>div{display:flex;gap:10px;align-items:flex-start}
+.sl-items .a{flex:1;min-width:0;display:flex;flex-direction:column}.sl-items .a b{font-size:13.5px;color:var(--n8);font-weight:500}.sl-items .a span{font-size:12px;color:var(--n6)}
+.sl-items .a small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-items .q{text-align:right;display:flex;flex-direction:column;align-items:flex-end}.sl-items .q b{font-size:15px;color:var(--n8);font-weight:500}
+.sl-items em,.sl-tot em{font-style:normal;font-size:11px;padding:0 7px;border-radius:7px;font-weight:500}
+em.qa{background:var(--qa1);color:var(--qa)}em.wh{background:var(--o1);color:var(--o5)}
+.sl-tot{padding:0 20px;display:grid;gap:4px}.sl-tot>div{display:flex;justify-content:space-between;font-size:13.5px}.sl-tot span{color:var(--muted)}.sl-tot b{font-weight:500;color:var(--n8);display:flex;gap:5px}
+.sl-bar{display:flex;justify-content:center;align-items:stretch;gap:2px;height:34px;margin:16px 20px 4px;overflow:hidden}.sl-bar i{background:var(--n8);flex:none}
+.sl-foot{text-align:center;font-size:11px;color:var(--muted2);letter-spacing:.3px}
+.sl-done{min-width:200px;justify-content:center;box-shadow:0 12px 30px rgba(243,112,33,.45)}
+.modal.slip.on .sl-paper{animation:slipIn .7s var(--ease)}
+@keyframes slipIn{from{transform:translateY(-30px);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+@media(max-width:600px){.cf-st{grid-template-columns:repeat(3,minmax(0,1fr))}.cf-cu{grid-template-columns:1fr}.cf-f .btn{flex:1}}
+.sl-paper{text-align:left}.sl-top{text-align:center}.sl-foot{text-align:center}
 
 </style>
 </head>
@@ -2383,7 +2436,7 @@ $('#btnSubmit').onclick=submit;
 document.addEventListener('keydown',e=>{if(ME&&curView==='sv'&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();submit()}if(e.key==='Escape'){closeOverlays();document.body.classList.remove('navopen')}});
 
 const CUST_ASKED=new Set();
-async function submit(){if(!has('create')||$('#ld').classList.contains('on'))return;
+async function submit(){if(!has('create')||$('#ld').classList.contains('on')||$('#modal').classList.contains('on'))return;
   const hm=hdrMiss();if(hm.length){setStep(2);toast('ยังส่งไม่ได้ — กรุณาใส่ '+hm.join(', '),'bad');shakeEl($('#hdrCard'));if(!H.shipDate)$('#hShip').classList.add('err');if(!H.custCode||!H.custName)$('#hCustName').classList.add('err');setTimeout(()=>$$('.in.err').forEach(x=>x.classList.remove('err')),2500);return}
   if(SVSTEP!==3)return setStep(3);const ns=L.filter(l=>!l.sloc).length;
   const miss=[];if(!L.length)miss.push('รายการ');if(ns)miss.push(`ยังไม่เลือก Sloc ${ns} รายการ`);
@@ -2391,18 +2444,53 @@ async function submit(){if(!has('create')||$('#ld').classList.contains('on'))ret
   if(miss.length){toast('ยังส่งไม่ได้ — กรุณาตรวจ: '+miss.join(', '),'bad');shakeEl($('#itemsCard'));const f=$('#itemsBody .err');if(f)f.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});return}
   if(!D.cust[H.custCode]&&!CUST_ASKED.has(H.custCode)){const a=await uiConfirm('ลูกค้านี้ยังไม่อยู่ในฐานข้อมูล',`<b>${esc(H.custCode)}</b> · ${esc(short(H.custName,40))}<br>เพิ่มเข้าชีท Customers ไว้ใช้ครั้งหน้าไหม?`,{ok:'เพิ่มเข้าฐานข้อมูล',cancel:'ส่งโดยไม่เพิ่ม'});
     if(a===null)return;if(a){openAddCust();return}CUST_ASKED.add(H.custCode)}
-  const noCat=L.filter(l=>!l.itemCat).length;if(noCat&&!await uiConfirm('ยังไม่ได้เลือก Item Cat.',`มี ${noCat} รายการที่ช่อง Item Cat. ว่าง — ส่งต่อเลยหรือไม่?`,{ok:'ส่งเลย',cancel:'กลับไปเลือก'}))return;
+  if(!await confirmSubmit())return;
   const lines=L.map(l=>({so:soOf(l),custCode:l.custCode,custName:l.custName,item:l.item,material:l.material,desc:l.desc,qty:toNum(l.qty),grade:l.grade,batch:l.batch,sloc:l.sloc,itemCat:l.itemCat,gsale:l.gsale,gprod:l.gprod,type:l.type,remark:finalRemark(l),qa:!!l.qa}));
   const j=await task('กำลังส่งใบสั่งงาน',['ตรวจความครบถ้วน','บันทึกลง Google Sheet','ออกเลขที่เอกสาร'],async ld=>{ld.step(1,`${lines.length} รายการ`);const r=await api('create',{header:{custCode:H.custCode,custName:H.custName,so:H.so,shipDate:H.shipDate,remark:''},lines});ld.step(2);return r},r=>`ออกเลขที่เอกสาร ${r.records.length} ใบแล้ว`);
   if(!j){checkDups(true);return}
-  merge(j.records);H=freshH();L=[];DUPS={};SEL.clear();RMFOCUS=null;LS.del('svwh_draft_'+ME.emp);SVSTEP=1;LS.set('svwh_step_'+ME.emp,1);renderSV();renderCounts();showDone(j.records)}
-function showDone(out){const qa=out.filter(r=>r.qaReq==='YES').length;
-  $('#modal').className='modal';
-  $('#modal').innerHTML=`<svg class="okc" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><path d="M25 41l10 10 20-21"/></svg><h3>ส่งใบสั่งงานแล้ว ${out.length} รายการ</h3><div class="hint">บันทึกลง Google Sheet และออกเลขที่เอกสารแล้ว</div>
-   <div class="split">${qa?`<span class="tag qa">ไปคิว QA ${qa}</span>`:''}${out.length-qa?`<span class="tag wh">ไปคิว WH ${out.length-qa}</span>`:''}</div>
-   <div class="docs">${out.map((r,i)=>`<div style="--i:${i}"><b>${r.docNo}</b><span class="mut">${esc(r.so)}/${esc(r.item)} · ${esc(r.material)}</span></div>`).join('')}</div>
-   <div class="row" style="justify-content:center"><button class="btn" id="mCopy">คัดลอกเลขเอกสาร</button><button class="btn pri" id="mNew">สร้างใบใหม่</button></div>`;
-  openModal();confetti();$('#mCopy').onclick=()=>copyText(out.map(r=>r.docNo).join('\n'),'คัดลอกเลขเอกสารแล้ว');$('#mNew').onclick=()=>{closeOverlays();setStep(1,{focus:true})}}
+  const hd={custName:H.custName,custCode:H.custCode,shipDate:H.shipDate};
+  merge(j.records);H=freshH();L=[];DUPS={};SEL.clear();RMFOCUS=null;LS.del('svwh_draft_'+ME.emp);SVSTEP=1;LS.set('svwh_step_'+ME.emp,1);renderSV();renderCounts();showDone(j.records,hd)}
+/** สรุปก่อนส่ง — ยืนยันอีกครั้ง */
+function confirmSubmit(){return new Promise(ok=>{const n=L.length,qa=L.filter(l=>l.qa).length,pc=L.reduce((t,l)=>t+(toNum(l.qty)||0),0),sos=uniq(L.map(soOf)),noCat=L.filter(l=>!l.itemCat).length,nr=L.filter(l=>finalRemark(l)).length;
+  const fc={};L.forEach(l=>{const f=((D.fac||{})[l.sloc]||[])[0]||'';const k=l.sloc+(f?' · '+f:'');fc[k]=(fc[k]||0)+1});
+  $('#modal').className='modal cfs';
+  $('#modal').innerHTML=`<div class="cf-h"><div class="cf-ic">📋</div><div><h3>ยืนยันส่งใบสั่งงาน?</h3><p>ตรวจสรุปอีกครั้ง — ส่งแล้วระบบออกเลขที่เอกสารทันที</p></div></div>
+   <div class="cf-b">
+    <div class="cf-cu"><div><small>ลูกค้า</small><b>${esc(H.custName)}</b><span>Sold-to pt ${esc(H.custCode)}</span></div><div><small>วันที่ขึ้นของ</small><b>${fmtThai(H.shipDate)}</b><span class="due ${dueClass(H.shipDate)}">${dueText(H.shipDate)}</span></div></div>
+    <div class="cf-st"><div><b>${n}</b><span>รายการ</span></div><div><b>${sos.length}</b><span>SO</span></div><div><b>${fmtN(pc)}</b><span>PC.</span></div><div class="q"><b>${qa}</b><span>ไป QA ก่อน</span></div><div class="w"><b>${n-qa}</b><span>ไป WH เลย</span></div></div>
+    <div class="cf-fac">${Object.entries(fc).map(([k,v])=>`<span>🏭 ${esc(k)} <b>×${v}</b></span>`).join('')}</div>
+    <div class="cf-l">${L.map((l,i)=>`<div><i>${i+1}</i><div class="m"><div><code>${esc(l.material)}</code> <span>${esc(short(l.desc||'',38))}</span></div><small>SO ${esc(soOf(l))}/${esc(l.item)} · ${esc(l.sloc)} · ${esc(l.itemCat||'ไม่มี Item Cat.')}${l.qa?' · <em class="qa">QA</em>':''}${finalRemark(l)?` · 💬 ${esc(short(finalRemark(l),40))}`:''}</small></div><b>${fmtN(l.qty)}</b></div>`).join('')}</div>
+    ${noCat?`<div class="cf-w">⚠ มี <b>${noCat}</b> รายการที่ยังไม่มี Item Cat. — ส่งต่อได้ หรือกลับไปเลือกก่อน</div>`:''}
+    <div class="cf-n">ผู้จัดทำ <b>${esc(ME.creator||ME.nickname)}</b> · ${esc(ME.dep||'')} · มี Remark ${nr}/${n} รายการ</div>
+   </div>
+   <div class="cf-f"><button class="btn ghost" id="cfNo">← กลับไปแก้ไข</button><button class="btn pri lg" id="cfOk">ยืนยันส่ง ${n} รายการ</button></div>`;
+  let done=false;const fin=v=>{if(done)return;done=true;document.removeEventListener('keydown',kd,true);if(!v)closeOverlays();else{$('#modal').classList.remove('on');$('#scrim').classList.remove('on')}ok(v)};
+  const kd=e=>{if(!$('#modal').classList.contains('cfs')||!$('#modal').classList.contains('on'))return fin(false);if(e.key==='Enter'){e.preventDefault();e.stopPropagation();fin(true)}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(false)}};
+  document.addEventListener('keydown',kd,true);$('#cfNo').onclick=()=>fin(false);$('#cfOk').onclick=()=>fin(true);
+  $('#scrim').addEventListener('click',()=>fin(false),{once:true});openModal();setTimeout(()=>$('#cfOk').focus(),80)})}
+/** หน้าสำเร็จ — สลิปสรุปใบสั่งงาน */
+function showDone(out,hd){hd=hd||{};const qa=out.filter(r=>r.qaReq==='YES').length,pc=out.reduce((t,r)=>t+(+r.qty||0),0),ds=out.map(r=>r.docNo).sort((a,b)=>docSort(a).localeCompare(docSort(b))),
+    ref=ds.length>1?`${ds[0]} – ${ds[ds.length-1].split('-').pop()}`:ds[0],now=new Date(),r0=out[0]||{};
+  const bars=[...String(ds.join(''))].map((c,i)=>`<i style="width:${1+(c.charCodeAt(0)+i)%3}px"></i>`).join('');
+  $('#modal').className='modal slip';
+  $('#modal').innerHTML=`<div class="sl-paper">
+   <div class="sl-top"><svg class="okc" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><path d="M25 41l10 10 20-21"/></svg><h3>ส่งใบสั่งงานสำเร็จ</h3>
+     <p>${now.toLocaleDateString('th-TH-u-ca-gregory',{day:'numeric',month:'short',year:'numeric'})} · ${now.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.</p></div>
+   <div class="sl-ref"><small>เลขที่เอกสาร</small><b>${esc(ref)}</b><span>${out.length} ใบ</span></div>
+   <div class="sl-kv">
+     <div><span>ลูกค้า</span><b>${esc(hd.custName||r0.custName||'')}</b></div>
+     <div><span>Sold-to pt</span><b>${esc(hd.custCode||r0.custCode||'')}</b></div>
+     <div><span>วันที่ขึ้นของ</span><b>${hd.shipDate?fmtThai(hd.shipDate):esc(r0.shipDate||'')}</b></div>
+     <div><span>ผู้จัดทำ</span><b>${esc(ME.creator||ME.nickname)} · ${esc(ME.dep||'')}</b></div>
+   </div>
+   <div class="sl-cut"></div>
+   <div class="sl-items">${out.map(r=>`<div><div class="a"><b>${esc(r.docNo)}</b><span>SO ${esc(r.so)}/${esc(r.item)} · ${esc(r.sloc||'-')}${r.itemCat?' · '+esc(r.itemCat):''}</span><small>${esc(r.material)} ${esc(short(r.desc||'',34))}</small></div><div class="q"><b>${fmtN(r.qty)}</b><em class="${r.qaReq==='YES'?'qa':'wh'}">${r.qaReq==='YES'?'→ QA':'→ WH'}</em></div></div>`).join('')}</div>
+   <div class="sl-cut"></div>
+   <div class="sl-tot"><div><span>รวม</span><b>${out.length} รายการ · ${fmtN(pc)} PC.</b></div><div><span>ส่งต่อ</span><b>${qa?`<em class="qa">QA ${qa}</em>`:''}${out.length-qa?`<em class="wh">WH ${out.length-qa}</em>`:''}</b></div></div>
+   <div class="sl-bar">${bars}</div><div class="sl-foot">SV → WH · บันทึกลง Google Sheet แล้ว</div>
+  </div>
+  <button class="btn pri lg sl-done" id="mNew">เสร็จสิ้น</button>`;
+  openModal();confetti();$('#mNew').onclick=()=>{closeOverlays();setStep(1,{focus:true})}}
 function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#F37021','#FFB27A','#1B4180','#6D40DF','#11A26C','#F6B44C'];
   for(let i=0;i<70;i++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-duration:${1.4+Math.random()*1.6}s;animation-delay:${Math.random()*.3}s;transform:rotate(${Math.random()*360}deg)`;c.appendChild(p)}
   document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
