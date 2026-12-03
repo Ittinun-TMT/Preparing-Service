@@ -994,7 +994,7 @@ select.popon,input.popon,.datebtn.popon{border-color:var(--o4)!important;box-sha
 .is-h>div{flex:1;min-width:200px;display:flex;flex-direction:column}.is-h b{color:var(--n8);font-size:15px}.is-h span{font-size:12.5px;color:var(--muted)}
 .is-ok{width:36px;height:36px;border-radius:12px;background:var(--ok1);color:var(--ok);display:grid;place-items:center;font-size:18px;font-weight:600;flex:none}
 .is-l{margin-top:10px;display:grid;gap:3px}
-.is-l>div{display:grid;grid-template-columns:24px 140px 170px minmax(0,1fr) 60px;gap:10px;align-items:center;font-size:13px;padding:5px 8px;border-radius:9px;background:var(--n05)}
+.is-l>div{display:grid;grid-template-columns:24px 140px 170px minmax(0,1fr) 56px 60px;gap:10px;align-items:center;font-size:13px;padding:5px 8px;border-radius:9px;background:var(--n05)}
 .is-l i{font-style:normal;color:var(--muted2);font-size:12px}.is-l code{font-size:12px;color:var(--n7)}.is-l em{font-style:normal;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.is-l b{text-align:right;color:var(--n8)}
 .is-l .more{display:block;background:none;color:var(--muted);font-size:12.5px}
 /* step 2 */
@@ -1048,11 +1048,18 @@ select.popon,input.popon,.datebtn.popon{border-color:var(--o4)!important;box-sha
 @media(max-width:600px){
   .wz{padding:8px 10px;border-radius:16px}.wz-t b{font-size:11.5px;white-space:nowrap}.wz-n{width:32px;height:32px;font-size:13px}.wz-s{gap:6px;flex-direction:column;text-align:center;flex:1}.wz-t{align-items:center}.wz-l{flex:0 1 20px;margin-top:-28px}
   .hdr-row{grid-template-columns:1fr}.hdr-card .card-b{padding:16px}
-  .is-l>div{grid-template-columns:20px minmax(0,1fr) 50px}.is-l>div span,.is-l>div em{display:none}
+  .is-l>div{grid-template-columns:20px minmax(0,1fr) 48px 50px}.is-l>div span,.is-l>div em{display:none}
   .rml{flex-wrap:wrap}.rml-l{display:none}
   .dock #btnBack span{display:none}.dock .msg{font-size:12.5px}.dock .msg .dm1{display:none}
 }
 @media(max-width:600px){.rm-bar .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.rm-bar .chips .chip{flex:none}}
+.is-cat{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.is-cat .lb{font-size:12.5px;color:var(--n7);font-weight:500;margin-right:2px}
+.is-cat .cs{font-size:12.5px;padding:2px 10px;border-radius:10px;background:var(--n05);color:var(--n7)}.is-cat .cs b{font-weight:500}
+.is-cat .cs.ok{background:var(--ok1);color:#0B7A50}.is-cat .cs.bad{background:#FFF4E0;color:#A86A12}
+.is-cat .is-q{font-size:12.5px;color:var(--muted);margin-left:6px}.is-cat .is-q.ok{color:var(--ok)}
+.is-cat .chip{cursor:pointer}
+.is-l u{text-decoration:none;font-size:12px;color:#0B7A50;background:var(--ok1);border-radius:7px;text-align:center;padding:1px 0}.is-l u.no{color:#A86A12;background:#FFF4E0}
 
 </style>
 </head>
@@ -1137,7 +1144,7 @@ select.popon,input.popon,.datebtn.popon{border-color:var(--o4)!important;box-sha
       <section class="page" id="p-sv">
         <div class="wz fx" id="wz">
           <div class="wz-steps">
-            <button type="button" class="wz-s" data-step="1"><span class="wz-n"><b>1</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="wz-t"><b>นำเข้าจาก SAP</b><small id="wzS1">วาง · แคปหน้าจอ · Item Cat.</small></span></button>
+            <button type="button" class="wz-s" data-step="1"><span class="wz-n"><b>1</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="wz-t"><b>นำเข้าจาก SAP</b><small id="wzS1">วาง · แคปหน้าจอ</small></span></button>
             <i class="wz-l"><em></em></i>
             <button type="button" class="wz-s" data-step="2"><span class="wz-n"><b>2</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="wz-t"><b>หัวใบงาน</b><small id="wzS2">ลูกค้า · วันขึ้นของ</small></span></button>
             <i class="wz-l"><em></em></i>
@@ -1149,7 +1156,7 @@ select.popon,input.popon,.datebtn.popon{border-color:var(--o4)!important;box-sha
         <!-- ขั้นที่ 1: SAP -->
         <div class="wz-p" data-p="1">
           <div class="card fx imp-card">
-            <div class="card-h"><span class="st o">1</span><div><h3>นำเข้าข้อมูลจาก SAP</h3><p>วางตาราง · พิมพ์ทีละค่า · แคปหน้าจอ — ระบบจับคอลัมน์ให้เอง</p></div>
+            <div class="card-h"><span class="st o">1</span><div><h3>นำเข้าข้อมูลจาก SAP</h3><p>วางตาราง · พิมพ์ทีละค่า · แคปหน้าจอ — รวม Item Cat. ระบบจับคอลัมน์ให้เอง</p></div>
               <button class="btn sm sp" id="btnGuide"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>รูปแบบที่รองรับ</button></div>
             <div class="card-b">
               <div class="imp-grid">
@@ -1168,10 +1175,6 @@ select.popon,input.popon,.datebtn.popon{border-color:var(--o4)!important;box-sha
               </div>
               <div class="stdbar" id="stdBar"></div>
               <div class="one"><input class="in" id="oneIn" placeholder="หรือพิมพ์/วางทีละค่าแล้วกด Enter เช่น 2HSSF1408-030-0070, 30, 1300886344"><button class="btn navy" id="oneBtn">ใส่</button></div>
-              <div class="cat-box">
-                <div class="cat-h"><b>Item Cat.</b><span class="lbl-s">เลือกก่อนหรือหลังนำเข้าก็ได้ · เหมือนกันทั้งใบ หรือเลือกทีละรายการในขั้นตอนที่ 3</span></div>
-                <div class="seg" id="catSeg"></div><div class="cat-sum" id="catSum"></div>
-              </div>
             </div>
           </div>
           <div id="preview"></div>
@@ -1641,12 +1644,16 @@ function setLF(l,k,v){
     case 'item':{const n=toNum(v);l.item=isNaN(n)?'':String(n);l.itemAuto=!l.item;break}
     case 'qty':{const n=toNum(v);l.qty=isNaN(n)?v:String(n);break}
     case 'material':l.material=fixMat(v.toUpperCase());fillMaster(l);break;
-    case 'itemCat':l.itemCat=v.toUpperCase();break;
+    case 'itemCat':l.itemCat=fixCat(v);break;
     case 'sloc':l.sloc=fixSloc(v.toUpperCase());delete l.auto.sloc;break;
     case 'remark':l.remark=v;l.remarkOwn=v!=='';break;
     case 'custCode':l.custCode=v;if(D.cust[v]&&!l.custName)l.custName=D.cust[v][0];break;
     default:l[k]=v;delete l.auto[k];
   }}
+/** Item Cat. จาก SAP / รูป: ตัวพิมพ์ใหญ่ · ตัดสัญลักษณ์ · อ่านเพี้ยน 1 ตัว (TAG→TAC, IAN→TAN) เทียบกับรายการใน Config · ค่าที่ไม่ใช่ Item Cat. (เช่น PC, KG) ไม่รับ */
+function fixCat(v){v=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!v)return '';const C=CFG.itemCats||['TAC','KTAC','TAN'];if(C.includes(v))return v;
+  const nv=v.replace(/G/g,'C').replace(/[MH]/g,'N').replace(/0/g,'O').replace(/[1L]/g,'I'),nC=C.find(x=>x.replace(/G/g,'C').replace(/[MH]/g,'N').replace(/0/g,'O').replace(/[1L]/g,'I')===nv);if(nC)return nC;   // อ่านเพี้ยนบ่อย C↔G, N↔M/H
+  if(/^Z[A-Z0-9]{2,3}$/.test(v))return v;const c=C.filter(x=>lev(x,v)<=1);if(c.length===1&&v.length>=3)return c[0];return /^K?TA[A-Z]$/.test(v)?v:''}
 function knownSloc(){const k=new Set([...Object.keys(SLOC_TYPE),...Object.keys(D.fac||{})]);Object.values(D.mat).forEach(m=>{if(m[1])k.add(m[1])});return k}
 /** แก้ Sloc ที่อ่านจากรูปเพี้ยน เช่น 2001→2O01, 2503→2E03 (เทียบกับ Sloc ที่รู้จัก) */
 function fixSloc(s){const K=knownSloc();if(!/^\d{4}$/.test(s)||K.has(s))return s;const A={'0':'O','5':'ES','8':'B','6':'G','1':'IL','3':'E','2':'Z'};
@@ -1738,11 +1745,11 @@ function contentMap(rows,ncol){const map=[];
   return map.map(t=>t==='text'||t==='unit'?null:fieldOf(t))}
 /* ===== ลำดับคอลัมน์มาตรฐาน (ซ้าย → ขวา) — ไม่ต้องมีหัวคอลัมน์ ===== */
 /** แคปหน้าจอ / คัดลอกจาก SAP แค่ 5 คอลัมน์นี้ — ที่เหลือ (Sloc, Remark, เกรด, Batch) กรอกในขั้นตอนที่ 3 · Sloc/Group เติมจากชีท Materials */
-const STD_DEFAULT=['so','item','material','desc','qty'];
+const STD_DEFAULT=['so','item','material','desc','itemCat','qty'];
 const STD_OLD='custName,custCode,so,item,material,desc,qty,grade,batch,sloc,itemCat';
 const STD_LABEL={custName:'Sold-to party name',custCode:'Sold-to pt',so:'Sale Order',item:'SO Item',material:'Material',desc:'Material Description',qty:'จำนวน (PC.)',grade:'เกรด',batch:'Batch',sloc:'Sloc',itemCat:'Item Cat.'};
 const STD_NEED={so:1,material:1,qty:1};
-const stdCols=()=>{const c=(CFG.importCols||[]).filter(k=>STD_LABEL[k]);return c.length>=3&&c.join(',')!==STD_OLD?c:STD_DEFAULT};
+const stdCols=()=>{const c=(CFG.importCols||[]).filter(k=>STD_LABEL[k]);const j=c.join(',');return c.length>=3&&j!==STD_OLD&&j!=='so,item,material,desc,qty'?c:STD_DEFAULT};   // ค่าเดิม 5 คอลัมน์ → ใช้ลำดับใหม่ (Item Cat. ลำดับ 5 · จำนวน ลำดับ 6)
 const AGREE={custName:['custName','text','desc','remark'],custCode:['custCode'],so:['so'],item:['item','num'],material:['material'],desc:['desc','custName','text','remark'],qty:['num','item'],grade:['grade','batch','empty'],batch:['batch','grade','empty','text'],sloc:['sloc'],itemCat:['itemCat','empty']};
 const stdMap=(ncol,k)=>{const S=stdCols();return Array.from({length:ncol},(_,i)=>S[k+i]||null)};
 /** หาว่าคอลัมน์แรกของข้อมูลตรงกับคอลัมน์ที่เท่าไรของลำดับมาตรฐาน */
@@ -1752,6 +1759,10 @@ function bestStd(rows,ncol){const S=stdCols();let best=null;
     for(let i=0;i<ncol&&k+i<S.length;i++){const f=S[k+i],ok=AGREE[f]||[f];let a=0;rows.forEach(r=>{if(ok.includes(classify(r[i])))a++});const fr=rows.length?a/rows.length:0;sc+=fr;n++;if(i===mi)mat=fr}
     if(mat<.6)continue;const score=n?sc/n:0;if(!best||score>best.score)best={k,score}}
   return best}
+/** แคปแบบเดิมที่ไม่มีคอลัมน์ Item Cat. (จำนวนอยู่ต่อจาก Description) → ช่องที่เป็นตัวเลขคือจำนวน */
+function fixQtyCol(map,body){const i=map.indexOf('itemCat');if(i<0||map.includes('qty')&&map.indexOf('qty')!==i+1)return map;
+  const v=body.map(r=>(r[i]??'').trim()).filter(Boolean);if(!v.length)return map;const num=v.filter(x=>['num','item'].includes(classify(x))).length;
+  if(num>=v.length*.6){const m=map.slice();m[i]='qty';if(m[i+1]==='qty')m[i+1]=null;return m}return map}
 /** จับคอลัมน์: 1) หัวตาราง (ถ้าอ่านได้) 2) ลำดับมาตรฐาน 3) เดาจากรูปแบบข้อมูล */
 function inferMap(rows){const ncol=Math.max(...rows.map(r=>r.length));
   for(let h=0;h<Math.min(3,rows.length);h++){const m=rows[h].map(headerField);
@@ -1761,7 +1772,7 @@ function inferMap(rows){const ncol=Math.max(...rows.map(r=>r.length));
       return {map:dedupe(map),body,header:rows[h],mode:'header',ncol}}}
   const data=rows.filter(r=>r.some(v=>classify(v)==='material')),body=data.length?data:rows;
   const b=bestStd(body,ncol);
-  if(b&&b.score>=.5)return {map:stdMap(ncol,b.k),body,header:null,mode:'std',k:b.k,ncol};
+  if(b&&b.score>=.5)return {map:fixQtyCol(stdMap(ncol,b.k),body),body,header:null,mode:'std',k:b.k,ncol};
   return {map:dedupe(contentMap(body,ncol)),body,header:null,mode:'guess',ncol}}
 function setPV(inf,extra){PV=Object.assign({rows:inf.body,map:inf.map,header:inf.header,mode:inf.mode,k:inf.k,ncol:inf.ncol},extra||{});renderPreview();
   const b=$('#preview');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');setTimeout(()=>{const r=b.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)b.scrollIntoView({behavior:'smooth',block:'start'})},60)}
@@ -2054,15 +2065,19 @@ function renderWZ(){if(!ME||!H)return;$$('#p-sv .wz-p').forEach(p=>p.classList.t
   const n=L.length,hm=hdrMiss(),bad=L.filter(l=>lineErrs(l).length).length,done={1:n>0,2:!hm.length,3:n>0&&!bad};
   $$('#wz .wz-s').forEach(b=>{const k=+b.dataset.step;b.classList.toggle('on',k===SVSTEP);b.classList.toggle('ok',done[k]&&k!==SVSTEP);b.classList.toggle('past',k<SVSTEP)});
   $$('#wz .wz-l').forEach((x,i)=>x.classList.toggle('on',SVSTEP>i+1));
-  $('#wzS1').textContent=n?`นำเข้าแล้ว ${n} รายการ`:'วาง · แคปหน้าจอ · Item Cat.';
+  $('#wzS1').textContent=n?`นำเข้าแล้ว ${n} รายการ`:'วาง · แคปหน้าจอ';
   $('#wzS2').textContent=H.custName?short(H.custName,26)+(H.shipDate?' · '+fmtD(H.shipDate):''):'ลูกค้า · วันขึ้นของ';
   $('#wzS3').textContent=n?(bad?`ยังไม่ครบ ${bad} รายการ`:`พร้อมส่ง ${n} รายการ`):'Sloc · Remark · ส่งงาน'}
 function renderImpSum(){const box=$('#impSum');if(!box)return;const n=L.length;if(!n||PV){box.innerHTML='';return}
   const qty=L.reduce((s,l)=>s+(toNum(l.qty)||0),0),sos=uniq(L.map(soOf));
+  const cnt={};L.forEach(l=>{const k=l.itemCat||'';cnt[k]=(cnt[k]||0)+1});const nc=cnt['']||0;
   box.innerHTML=`<div class="card imp-sum fx"><div class="is-h"><span class="is-ok">✓</span><div><b>นำเข้าแล้ว ${n} รายการ</b><span>${sos.length} SO · ${fmtN(qty)} PC. — วางเพิ่มได้อีก รายการใหม่จะต่อท้าย</span></div>
     <button class="btn sm ghost" data-is="3">ดู / แก้ไขรายการ</button></div>
-    <div class="is-l">${L.slice(0,6).map((l,i)=>`<div><i>${i+1}</i><span>${esc(soOf(l)||'-')}/${esc(l.item||'-')}</span><code>${esc(l.material||'-')}</code><em>${esc(short(l.desc||'',40))}</em><b>${fmtN(l.qty)}</b></div>`).join('')}${n>6?`<div class="more">… อีก ${n-6} รายการ</div>`:''}</div></div>`}
-$('#impSum').addEventListener('click',e=>{const b=e.target.closest('[data-is]');if(b)setStep(+b.dataset.is)});
+    <div class="is-cat"><span class="lb">Item Cat.</span>${Object.entries(cnt).filter(([k])=>k).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="cs ok">${esc(k)} <b>${v}</b></span>`).join('')}
+      ${nc?`<span class="cs bad">ไม่มีในข้อมูล <b>${nc}</b></span><span class="is-q">ใส่ให้ ${nc} รายการที่ว่าง:</span>${(CFG.itemCats||['TAC','KTAC','TAN']).map(c=>`<button type="button" class="chip" data-icat="${esc(c)}">${esc(c)}</button>`).join('')}`:'<span class="is-q ok">✓ ครบทุกรายการ</span>'}</div>
+    <div class="is-l">${L.slice(0,6).map((l,i)=>`<div><i>${i+1}</i><span>${esc(soOf(l)||'-')}/${esc(l.item||'-')}</span><code>${esc(l.material||'-')}</code><em>${esc(short(l.desc||'',40))}</em><u class="${l.itemCat?'':'no'}">${esc(l.itemCat||'—')}</u><b>${fmtN(l.qty)}</b></div>`).join('')}${n>6?`<div class="more">… อีก ${n-6} รายการ</div>`:''}</div></div>`}
+$('#impSum').addEventListener('click',e=>{const c=e.target.closest('[data-icat]');if(c){const t=L.filter(l=>!l.itemCat);t.forEach(l=>l.itemCat=c.dataset.icat);renderSV();toast(`Item Cat. <b>${esc(c.dataset.icat)}</b> ให้ ${t.length} รายการที่ว่าง`,'okk');return}
+  const b=e.target.closest('[data-is]');if(b)setStep(+b.dataset.is)});
 $('#wz').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)setStep(+b.dataset.step,{focus:true})});
 function wzNext(){if(SVSTEP===1){if(PV){toast('กด "นำเข้า" ในกล่องตัวอย่างก่อน หรือกดยกเลิก','wh');shakeEl($('#preview'));return}return setStep(2,{focus:true})}
   if(SVSTEP===2){const m=hdrMiss();if(m.length){toast('กรุณาใส่ '+m.join(', '),'bad');shakeEl($('#hdrCard'));
@@ -2091,21 +2106,21 @@ function renderHeader(){const a=document.activeElement;
   $$('.date-chips .chip').forEach(ch=>ch.classList.toggle('on',H.shipDate===addDays(+ch.dataset.dd)));renderCat();renderWZ()}
 /** แถบ "ใช้กับ x/y รายการ" ใต้ Remark SV */
 /** Item Cat.: เลือกเหมือนกันทั้งใบ หรือทีละรายการ (ในตาราง) */
-function renderCat(){const C=CFG.itemCats||['TAC','KTAC','TAN'],n=L.length,cnt={};L.forEach(l=>{const k=l.itemCat||'';cnt[k]=(cnt[k]||0)+1});
+function renderCat(){if(!$('#catSeg'))return;const C=CFG.itemCats||['TAC','KTAC','TAN'],n=L.length,cnt={};L.forEach(l=>{const k=l.itemCat||'';cnt[k]=(cnt[k]||0)+1});
   const all=n?(Object.keys(cnt).length===1&&cnt['']==null?L[0].itemCat:''):(H.cat||''),per=n>0&&!all;
   $('#catSeg').innerHTML=C.map(c=>`<button type="button" class="seg-b ${all===c?'on':''}" data-cat="${esc(c)}">${esc(c)}<small>ทั้งหมด</small></button>`).join('')+
     `<button type="button" class="seg-b per ${per?'on':''}" data-cat="*">ทีละรายการ<small>เลือกในตาราง</small></button>`;
   $('#catSum').innerHTML=!n?(H.cat?`<span class="hint">รายการที่นำเข้าจะเป็น <b>${esc(H.cat)}</b> ทุกแถว</span>`:'<span class="hint">ยังไม่มีรายการ</span>'):
     all?`<span class="cs ok">✓ ${esc(all)} ทั้ง ${n} รายการ</span>`:
     Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="cs ${k?'':'bad'}">${k?esc(k):'ยังไม่เลือก'} <b>${v}</b></span>`).join('')}
-$('#catSeg').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;const c=b.dataset.cat;
+$('#catSeg')&&$('#catSeg').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;const c=b.dataset.cat;
   if(c==='*'){H.cat='';renderCat();if(!L.length){toast('นำเข้ารายการก่อน แล้วเลือก Item Cat. ในตารางทีละแถว','wh');return}
     setStep(3);
     setTimeout(()=>{const s=$('#itemsBody tr[data-id] select[data-f=itemCat]');$$('#itemsBody select[data-f=itemCat]').forEach(x=>{x.classList.remove('hl');void x.offsetWidth;x.classList.add('hl')});if(s)s.focus({preventScroll:true})},450);return}
   H.cat=c;L.forEach(l=>l.itemCat=c);renderItems();if(L.length)toast(`Item Cat. <b>${esc(c)}</b> ทั้ง ${L.length} รายการ`,'okk')});
-function renderStdBar(){const S=stdCols(),rest=['grade','batch','itemCat'].filter(k=>!S.includes(k)).map(k=>STD_LABEL[k]);
+function renderStdBar(){const S=stdCols(),rest=['grade','batch','itemCat'].filter(k=>!S.includes(k)).map(k=>STD_LABEL[k]);if(!$('#stdBar'))return;
   $('#stdBar').innerHTML=`<span class="hint" style="margin-right:2px">แคป / คัดลอก ซ้าย→ขวา:</span>`+S.map((k,i)=>`<em class="${STD_NEED[k]?'need':''}"><b>${i+1}</b>${STD_LABEL[k]}</em>`).join('<i>›</i>')+
-  `<span class="std-rest">✍️ ${[...rest.filter(x=>x!==STD_LABEL.itemCat),'Sloc','Remark'].join(' · ')} ใส่ในขั้นตอนที่ 3 · Item Cat. เลือกด้านล่าง</span>`}
+  `<span class="std-rest">✍️ ${['Sloc','Remark',...rest].join(' · ')} ใส่ในขั้นตอนที่ 3${S.includes('itemCat')?' · Item Cat. ไม่มีในรูปก็เว้นได้ (เลือกทีหลัง)':''}</span>`}
 function renderSV(){if(!ME)return;renderHeader();renderItems();renderStdBar();renderImpSum();renderWZ()}
 
 /* ---- เพิ่มลูกค้าใหม่เข้าชีท Customers ---- */
@@ -2286,8 +2301,8 @@ $('#btnClip').onclick=async()=>{try{
       return toast('Clipboard ว่าง','bad')}
     const t=await navigator.clipboard.readText();if(!t.trim())return toast('Clipboard ว่าง','bad');handlePaste(t)}
   catch(err){toast('เบราว์เซอร์ไม่อนุญาตให้อ่าน Clipboard — คลิกที่กรอบส้มแล้วกด Ctrl+V แทน','bad');pb.focus()}};
-$('#btnDemo').onclick=()=>{handlePaste('1300886344\t10\t2HSSF1408-030-0070\tเหล็กแผ่นดำ 3.00 X 1219 X 2438mm SS400\t30\n1300886344\t20\t2HSSF1408-040-0093\tเหล็กแผ่นดำ 4.00 X 1219 X 2438mm SS400\t10\n1300886344\t30\t1AK112-130-02148\tเหล็กฉากSS400 130 x 130 x 9.00mm x 12.0M\t9');toast('ตัวอย่างข้อมูลเรียงตามลำดับมาตรฐาน (ไม่มีหัวคอลัมน์) — กด "นำเข้า" เพื่อดูการทำงาน (ยังไม่ส่งจริง)')};
-$('#preview').addEventListener('change',e=>{if(e.target.id==='pvFirst'&&PV){const k=e.target.value;if(k!==''){PV.k=+k;PV.mode='std';PV.map=stdMap(PV.ncol||PV.map.length,+k);renderPreview()}return}
+$('#btnDemo').onclick=()=>{handlePaste('1300886344\t10\t2HSSF1408-030-0070\tเหล็กแผ่นดำ 3.00 X 1219 X 2438mm SS400\tTAC\t30\n1300886344\t20\t2HSSF1408-040-0093\tเหล็กแผ่นดำ 4.00 X 1219 X 2438mm SS400\tTAC\t10\n1300886344\t30\t1AK112-130-02148\tเหล็กฉากSS400 130 x 130 x 9.00mm x 12.0M\tKTAC\t9');toast('ตัวอย่างข้อมูลเรียงตามลำดับมาตรฐาน (ไม่มีหัวคอลัมน์) — กด "นำเข้า" เพื่อดูการทำงาน (ยังไม่ส่งจริง)')};
+$('#preview').addEventListener('change',e=>{if(e.target.id==='pvFirst'&&PV){const k=e.target.value;if(k!==''){PV.k=+k;PV.mode='std';PV.map=fixQtyCol(stdMap(PV.ncol||PV.map.length,+k),PV.rows);renderPreview()}return}
   const s=e.target.closest('select[data-c]');if(!s||!PV)return;const c=+s.dataset.c,v=s.value||null;if(v)PV.map=PV.map.map((m,i)=>i!==c&&m===v?null:m);PV.map[c]=v;PV.mode=PV.mode==='std'?'std':PV.mode;renderPreview()});
 $('#preview').addEventListener('click',e=>{if(e.target.closest('#pvGo'))importPV();if(e.target.closest('#pvX')){PV=null;renderPreview()}});
 $('#preview').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='SELECT'){e.preventDefault();importPV()}});
@@ -2325,7 +2340,7 @@ function openGuide(tab){$('#modal').className='modal wide';
   <div class="gd-tabs"><button data-g="cols">1. ลำดับคอลัมน์</button><button data-g="copy">2. คัดลอกจาก SAP</button><button data-g="img">3. ใช้รูปภาพ</button></div>
   <div class="gd-b">
    <div class="gd-pane" data-g="cols">
-     <p><b>แคปหรือคัดลอกแค่ ${stdCols().length} คอลัมน์</b> เรียงซ้าย→ขวาตามนี้ <b>ไม่ต้องมีหัวคอลัมน์</b> — <b>Item Cat.</b> เลือกในขั้นตอนที่ 1 · ชื่อลูกค้าใส่ในขั้นตอนที่ 2 · <b>Sloc · Remark SV · เกรด · Batch</b> ใส่ในขั้นตอนที่ 3 (ติ๊กหลายแถวแล้วใส่พร้อมกันได้) · Description / Group / Product Type เติมจากชีท Materials ให้เอง</p>
+     <p><b>แคปหรือคัดลอกแค่ ${stdCols().length} คอลัมน์</b> เรียงซ้าย→ขวาตามนี้ <b>ไม่ต้องมีหัวคอลัมน์</b> — <b>Item Cat.</b> อยู่คอลัมน์สุดท้าย (ไม่มีก็เว้นได้) · ชื่อลูกค้าใส่ในขั้นตอนที่ 2 · <b>Sloc · Remark SV · เกรด · Batch</b> ใส่ในขั้นตอนที่ 3 (ติ๊กหลายแถวแล้วใส่พร้อมกันได้) · Description / Group / Product Type เติมจากชีท Materials ให้เอง</p>
      <div class="ex"><table><thead><tr>${stdCols().map((k,i)=>`<th class="${STD_NEED[k]?'need':''}">${i+1}. ${STD_LABEL[k]}<small>${STD_NEED[k]?'จำเป็น':'เว้นว่างได้'}</small></th>`).join('')}</tr></thead><tbody>
        <tr>${stdCols().map(k=>`<td>${({custName:'บริษัท สตีลแมกส์ฯ',custCode:'10000149',so:'1300886344',item:'10',material:'2HSSF1408-030-0070',desc:'เหล็กแผ่นดำ 3.00 X 1219…',qty:'30',grade:'',batch:'',sloc:'2E03',itemCat:'TAC'})[k]||'<span class=\"mut\">(ว่าง)</span>'}</td>`).join('')}</tr>
        <tr>${stdCols().map(k=>`<td>${({custName:'บริษัท สตีลแมกส์ฯ',custCode:'10000149',so:'1300886344',item:'20',material:'1AK112-130-02148',desc:'เหล็กฉากSS400 130 x 130…',qty:'9',grade:'SS400',batch:'AKSS400',sloc:'2L04',itemCat:'TAN'})[k]}</td>`).join('')}</tr></tbody></table></div>
