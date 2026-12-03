@@ -1313,6 +1313,144 @@ em.qa{background:var(--qa1);color:var(--qa)}em.wh{background:var(--o1);color:var
   .wd-nav small{display:none}.whm-f .btn.bad,.whm-f .btn.ok{flex:1 1 auto}}
 .dc-h{flex-wrap:wrap;row-gap:4px}.dc-no{white-space:nowrap}
 .wd-ph .lnk,.wd-sec h4 .lnk{border:0;background:none;color:var(--n5);cursor:pointer;font:inherit;font-size:12.5px;padding:2px 4px}
+/* ================= WH_OP: หน้าจอแบบมือถือเสมอ ================= */
+body.phone{--pw:440px;background:radial-gradient(900px 500px at 50% -10%,#1B4180,#071830 70%)}
+body.phone .main{margin:0 auto;max-width:var(--pw);min-height:100vh;background:var(--bg);box-shadow:0 0 60px rgba(0,0,0,.35)}
+body.phone .nav{transform:translateX(-100%);width:260px}
+body.phone.navopen .nav{transform:none;z-index:65}
+body.phone.navopen .scrim{opacity:1;pointer-events:auto}
+body.phone .ibtn.hamb{display:grid}body.phone .nav-tg,body.phone .pills{display:none}
+body.phone .wrap{padding:12px 10px 110px}
+body.phone .bar{padding:10px 12px;gap:10px}body.phone .bar h1{font-size:17px}body.phone .bar p{display:none}
+body.phone .toasts{right:50%;transform:translateX(50%);width:min(var(--pw),94vw);top:64px}
+body.phone .panel{right:calc(50% - min(var(--pw),100vw)/2 + 8px);width:min(calc(var(--pw) - 16px),94vw)}
+/* Warehouse */
+body.phone .wh-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+body.phone .wk{padding:8px 10px}body.phone .wk b{font-size:19px}body.phone .wk span{font-size:11px}
+body.phone .wh-tool{position:sticky;top:58px;z-index:6;padding:8px;gap:8px;margin-bottom:10px;box-shadow:0 8px 20px rgba(10,30,60,.08)}
+body.phone .wh-tool>.seg{flex-basis:100%;min-width:0}body.phone .wh-tf{flex-basis:100%;flex-wrap:wrap}body.phone .wh-tf .wh-q{flex-basis:100%}body.phone .wh-tf select{flex:1;width:auto}
+body.phone .wh-q .in{font-size:16px;padding-top:11px;padding-bottom:11px}
+body.phone .wh-docs{grid-template-columns:minmax(0,1fr);gap:10px}
+body.phone .dc{padding:12px}body.phone .dc-no{font-size:20px}body.phone .dc-f .btn{padding:9px 16px;font-size:14px}
+body.phone .wh-sel{max-width:min(var(--pw),96vw)}
+body.phone .modal.whm{width:min(100vw,var(--pw));max-height:94dvh;top:auto;bottom:0;transform:translate(-50%,8%);border-radius:22px 22px 0 0}
+body.phone .modal.whm.on{transform:translate(-50%,0)}
+body.phone .whm-h{padding:14px 14px 12px;border-radius:22px 22px 0 0}body.phone .wd-no{font-size:22px}body.phone .wd-nav small{display:none}
+body.phone .whm-info{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 14px 0}
+body.phone .whm-pp,body.phone .wd-mat,body.phone .wd-sec,body.phone .wd-wait,body.phone .whm .req,body.phone .whm .wd-qa,body.phone .whm .cx-ro{margin-left:14px;margin-right:14px}
+body.phone .whm-pp .pp{flex-basis:100%}
+body.phone .wd-g{grid-template-columns:1fr}body.phone .wd-g .in{font-size:16px}
+body.phone .ph-g{gap:8px}body.phone .ph-s.add .ph-i{font-size:34px}
+body.phone .whm-f{padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:6px}
+body.phone .whm-f .btn.pri,body.phone .whm-f .btn.ok,body.phone .whm-f .btn.bad{flex:1 1 auto;padding:12px 10px;font-size:15px}
+body.phone .whm-f .wd-dirty{flex-basis:100%;order:-1}
+body.phone .sf-ppl{grid-template-columns:1fr}body.phone .sf-sec{margin-left:14px;margin-right:14px}
+body.phone .modal:not(.whm){width:min(94vw,calc(var(--pw) - 20px))}
+/* ติดตามงาน */
+body.phone .tf{min-width:84px;padding:8px 10px}body.phone .tf b{font-size:20px}body.phone .tf-ar,body.phone .tf-sep{display:none}
+body.phone .tk-tool>.scope{flex-basis:100%}body.phone .tk-tool select{flex:1 1 40%}body.phone .tk-ex{margin-left:0}
+body.phone .tkc-r{align-items:flex-start;flex-basis:100%}body.phone .tkc-sum{justify-content:flex-start}body.phone .tkc-seg{width:100%}
+body.phone .tki{grid-template-columns:minmax(0,1fr) auto;padding:8px 12px}body.phone .tki .it,body.phone .tki .sl{display:none}
+body.phone .tki .d{grid-column:1}body.phone .tki .q{grid-column:2;grid-row:1}body.phone .tki .m{grid-column:1/3}body.phone .tki .stp{grid-column:1;justify-self:start}body.phone .tki .s{grid-column:2;grid-row:3;justify-self:end}body.phone .tki .a{display:none}
+body.phone .drawer{width:min(var(--pw),100vw)}
+/* ---------- เลือกส่วนงาน (WH_SUP / WH_LEAD) ---------- */
+.sec-btn{display:flex;align-items:center;gap:10px;border:1px solid #D6DFEC;background:linear-gradient(135deg,#F5F8FD,#fff);border-radius:12px;padding:7px 12px;cursor:pointer;font:inherit;font-size:13.5px;color:var(--n7);transition:all .2s}
+.sec-btn b{color:var(--n8);font-weight:600}.sec-btn em{font-style:normal;font-size:12px;background:var(--o1);color:#B65310;border-radius:8px;padding:0 8px}.sec-btn span{font-size:12px;color:var(--n5)}
+.sec-btn:hover{border-color:var(--n5);box-shadow:var(--sh1)}
+.secp{position:fixed;inset:0;z-index:80;background:rgba(7,24,48,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.secp.on{display:flex;animation:fadeIn .25s}
+.sp-box{width:min(760px,100%);max-height:92vh;background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh3);animation:fadeUp .4s var(--ease)}
+.sp-h{display:flex;gap:14px;align-items:center;padding:18px 22px;background:linear-gradient(135deg,var(--n7),var(--n9));color:#fff}
+.sp-h>div:nth-child(2){flex:1}.sp-h h3{margin:0;font-size:20px;color:#fff}.sp-h p{margin:2px 0 0;font-size:12.5px;color:#BFD0E6}
+.sp-ic{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:24px;flex:none}
+.sp-b{padding:16px 20px 20px;overflow:auto;display:grid;gap:14px}
+.sp-t{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;transition:all .2s;min-width:0}
+.sp-t:hover{border-color:var(--o4);box-shadow:0 8px 20px rgba(243,112,33,.15);transform:translateY(-2px)}
+.sp-t b{font-size:16px;color:var(--n8);font-weight:600}.sp-t span{display:flex;flex-wrap:wrap;gap:5px}
+.sp-t em{font-style:normal;font-size:11.5px;border-radius:8px;padding:1px 8px}.sp-t em.w{background:var(--o1);color:#B65310}.sp-t em.p{background:#F1EBFF;color:#5B34C9}.sp-t em.l{background:var(--bad1);color:var(--bad)}
+.sp-t i{position:absolute;top:10px;right:12px;font-style:normal;font-size:10.5px;color:var(--ok);background:var(--ok1);border-radius:7px;padding:0 7px}
+.sp-t.cur{border-color:var(--ok);box-shadow:0 0 0 2px rgba(17,162,108,.2)}
+.sp-t.all{background:linear-gradient(135deg,var(--n7),var(--n5));border:0}.sp-t.all b{color:#fff;font-size:18px}.sp-t.all em{background:rgba(255,255,255,.15);color:#fff}
+.sp-g{border:1px solid var(--line2);border-radius:18px;padding:10px;background:var(--n05);display:grid;gap:8px}
+.sp-t.div{width:100%;background:#fff;border-style:dashed}.sp-t.div b{color:var(--n6)}
+.sp-gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sp-t.unk{border-style:dashed;background:#FFFBF5}
+/* ---------- WH_OP: แอปมือถือ ---------- */
+.p-head,.ph-due,.p-nav{display:none}
+body.phone .p-head{display:block}
+body.phone[data-v=wh] .bar,body.phone .wh-kpis,body.phone .wh-tool{display:none}
+body.phone[data-v=wh] .wrap{padding-top:0}
+body.phone .p-head{margin:0 -10px 0;padding:14px 16px 0;background:radial-gradient(420px 220px at 100% 0%,rgba(243,112,33,.35),transparent 60%),linear-gradient(160deg,var(--n7),var(--n9) 80%);color:#fff;border-radius:0 0 26px 26px;position:relative}
+.ph-top{display:flex;align-items:center;gap:8px}
+.ph-hi{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.ph-hi .av{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--o4),var(--o5));display:grid;place-items:center;font-size:20px;font-weight:600;flex:none;box-shadow:0 6px 16px rgba(243,112,33,.45)}
+.ph-hi>div{display:flex;flex-direction:column;min-width:0;line-height:1.25}.ph-hi small{font-size:11.5px;color:#A9BCD8}.ph-hi b{font-size:18px;font-weight:600}.ph-hi span{font-size:12px;color:#FFC9A3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-ib{position:relative;width:40px;height:40px;border-radius:13px;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer}
+.ph-ib .i{width:20px;height:20px;stroke:#fff}.ph-ib i{position:absolute;top:4px;right:4px;min-width:16px;height:16px;border-radius:8px;background:var(--o5);font-style:normal;font-size:10px;display:grid;place-items:center;padding:0 4px}.ph-ib i:empty{display:none}
+.ph-search{position:relative;margin:14px 0 0}
+.ph-search .i{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);stroke:var(--muted);fill:none;stroke-width:2}
+.ph-search input{width:100%;border:0;border-radius:16px;padding:14px 44px 14px 44px;font:inherit;font-size:16px;background:#fff;color:var(--text);outline:none;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.ph-search input:focus{box-shadow:0 0 0 3px rgba(243,112,33,.45),0 10px 24px rgba(0,0,0,.18)}
+.ph-search button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:10px;border:0;background:var(--n05);color:var(--muted);cursor:pointer}
+.ph-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 0;transform:translateY(22px);margin-top:-8px}
+.ph-tabs button{background:#fff;border:0;border-radius:16px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;box-shadow:0 8px 20px rgba(10,30,60,.12);font:inherit;color:var(--muted);transition:all .25s var(--ease);position:relative}
+.ph-tabs i{font-style:normal;font-size:18px}.ph-tabs b{font-size:22px;font-weight:600;color:var(--n8);line-height:1.2}.ph-tabs span{font-size:11.5px}
+.ph-tabs button.on{background:linear-gradient(135deg,var(--o4),var(--o5));color:#fff;transform:translateY(-3px);box-shadow:0 12px 26px rgba(243,112,33,.45)}.ph-tabs button.on b{color:#fff}
+body.phone .ph-due{display:flex;gap:6px;overflow-x:auto;padding:36px 2px 10px;scrollbar-width:none}
+.ph-due button{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;color:var(--n7);display:flex;align-items:center;gap:6px;cursor:pointer}
+.ph-due button b{font-size:11.5px;background:var(--n05);border-radius:9px;padding:0 6px;color:var(--n6)}
+.ph-due button.on{background:var(--n7);border-color:var(--n7);color:#fff}.ph-due button.on b{background:rgba(255,255,255,.18);color:#fff}
+.ph-due button.hot:not(.on){border-color:#F5B5B5;color:var(--bad)}.ph-due button.hot b{background:var(--bad1);color:var(--bad)}
+.ph-due .mine{margin-left:auto}
+/* การ์ดเอกสารแบบมือถือ */
+body.phone .wh-docs{grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:110px}
+body.phone .dc{border-top:0;border-left:5px solid var(--c);border-radius:18px;padding:12px 12px 10px 14px;gap:4px}
+body.phone .dc:hover{transform:none}
+body.phone .dc-no{font-size:20px}
+body.phone .dc-q>b{font-size:24px}
+body.phone .dc-f{flex-wrap:wrap}
+body.phone .dc-f .btn{flex:1 1 100%;justify-content:center;padding:12px;font-size:15px;border-radius:13px;margin-top:4px}
+body.phone .dc-so span{display:block}
+/* แถบเมนูล่าง */
+body.phone .p-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,var(--pw));z-index:45;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(10,30,60,.08)}
+.p-nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:14px;cursor:pointer;font:inherit;color:var(--muted);transition:all .2s}
+.p-nav i{font-style:normal;font-size:20px;filter:grayscale(1);opacity:.6;transition:all .2s}.p-nav span{font-size:11px}
+.p-nav button.on{color:var(--o5);background:var(--o1)}.p-nav button.on i{filter:none;opacity:1;transform:translateY(-1px) scale(1.08)}
+body.phone .wh-sel{bottom:84px}
+body.phone .dock{display:none}
+body.phone[data-v=tk] .wrap{padding-bottom:110px}
+body.phone .ibtn.hamb{display:none}
+/* หน้าเอกสารเต็มจอ */
+body.phone .modal.whm{top:0;bottom:0;max-height:none;height:100dvh;border-radius:0;transform:translate(-50%,6%)}
+body.phone .modal.whm.on{transform:translate(-50%,0)}
+body.phone .whm-h{border-radius:0;padding-top:calc(14px + env(safe-area-inset-top))}
+body.phone .modal.pme{top:auto;bottom:0;height:auto;max-height:90dvh;border-radius:24px 24px 0 0}
+.wd-steps{display:flex;align-items:center;margin:16px 22px 0;padding:10px 12px;border-radius:14px;background:#F7F9FC;border:1px solid var(--line2)}
+.wd-steps>div{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none;min-width:58px}
+.wd-steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#fff;border:2px solid #CFD8E5;color:var(--muted)}
+.wd-steps span{font-size:11.5px;color:var(--muted)}
+.wd-steps .ok b{background:var(--ok);border-color:var(--ok);color:#fff}.wd-steps .ok span{color:#0B7A50}
+.wd-steps .cur b{border-color:var(--o4);color:var(--o5);box-shadow:0 0 0 4px rgba(243,112,33,.15)}.wd-steps .cur span{color:var(--o5);font-weight:500}
+.wd-steps .x b{background:var(--bad);border-color:var(--bad);color:#fff}
+.wd-steps>i{flex:1;height:2px;background:#DCE3ED;margin-bottom:16px}
+body.phone .wd-steps{margin-left:14px;margin-right:14px}
+/* แผ่นข้อมูลของฉัน */
+.pme-h{display:flex;flex-direction:column;align-items:center;gap:2px;padding:26px 20px 14px;text-align:center;background:linear-gradient(180deg,#F2F6FC,#fff)}
+.pme-h .av{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--o4),var(--o5));color:#fff;display:grid;place-items:center;font-size:28px;font-weight:600;margin-bottom:6px}
+.pme-h b{font-size:20px;color:var(--n8)}.pme-h span{font-size:13px;color:var(--text)}.pme-h small{font-size:12px;color:var(--muted)}
+.pme-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px}
+.pme-st div{background:var(--n05);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center}.pme-st b{font-size:22px;color:var(--n8)}.pme-st span{font-size:11.5px;color:var(--muted)}
+.pme-l{display:grid;gap:8px;padding:14px 16px}
+.pme-l button{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;font:inherit;font-size:15px;color:var(--n8);cursor:pointer;text-align:left}
+.pme-l button small{font-size:11.5px;color:var(--muted)}.pme-l button.bad{color:var(--bad);border-color:#F5C9C9}
+.pme-x{margin:0 16px calc(16px + env(safe-area-inset-bottom));width:calc(100% - 32px);justify-content:center}
+/* กรอบมือถือบนคอม */
+@media(min-width:640px){body.phone .main{margin:18px auto;border-radius:34px;min-height:calc(100vh - 36px);box-shadow:0 0 0 10px #0A1A33,0 30px 80px rgba(0,0,0,.5)}
+  body.phone .p-nav{bottom:18px;border-radius:0 0 30px 30px}
+  body.phone .p-head{border-radius:30px 30px 26px 26px}
+  body.phone .modal.whm{top:18px;bottom:18px;height:auto;border-radius:30px}
+  body.phone .modal.pme{bottom:18px;border-radius:24px}}
+.wh-sel:not(.on){transform:translate(-50%,240px);pointer-events:none}
 
 </style>
 </head>
@@ -1482,6 +1620,14 @@ em.qa{background:var(--qa1);color:var(--qa)}em.wh{background:var(--o1);color:var
 
       <!-- ================= WH ================= -->
       <section class="page" id="p-wh">
+        <div class="p-head" id="pHead">
+          <div class="ph-top"><div class="ph-hi"><span class="av" id="pAv"></span><div><small>สวัสดี</small><b id="pName"></b><span id="pSec"></span></div></div>
+            <button class="ph-ib" data-p="refresh" title="อัปเดต"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+            <button class="ph-ib" data-p="bell" title="แจ้งเตือน"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg><i id="pBell"></i></button></div>
+          <div class="ph-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pSearch" placeholder="สแกน / พิมพ์เลขที่เอกสาร" autocomplete="off" enterkeyhint="search"><button type="button" id="pClr" hidden>✕</button></div>
+          <div class="ph-tabs" id="pTabs"><button data-t="wait"><i>📦</i><b>0</b><span>รอเตรียม</span></button><button data-t="prog"><i>🛠️</i><b>0</b><span>กำลังเตรียม</span></button><button data-t="done"><i>✅</i><b>0</b><span>เสร็จวันนี้</span></button></div>
+        </div>
+        <div class="ph-due" id="pDue"></div>
         <div class="wh-kpis" id="whKpis"></div>
         <div class="card wh-tool fx">
           <div class="seg" id="whTabs"><button data-t="wait" class="on">รอเตรียม <b id="whN1"></b></button><button data-t="prog">กำลังเตรียม <b id="whN2"></b></button><button data-t="done">เสร็จวันนี้ <b id="whN3"></b></button></div>
@@ -1532,6 +1678,8 @@ em.qa{background:var(--qa1);color:var(--qa)}em.wh{background:var(--o1);color:var
   <button class="bk" data-bk="rmSet">💬 Remark…</button><button class="bk" data-bk="sloc">Sloc ▾</button><span class="bk-sep"></span>
   <button class="bk" data-bk="itemCat">Item Cat. ▾</button><button class="bk" data-bk="grade">เกรด…</button><button class="bk" data-bk="batch">Batch…</button><button class="bk" data-bk="qa">QA ▾</button><span class="bk-sep"></span>
   <button class="bk bad" data-bk="del">ลบ</button><button class="bk x" data-bk="clr" title="ยกเลิกการเลือก (Esc)">✕</button></div>
+<nav class="p-nav" id="pNav"><button data-n="wh"><i>📦</i><span>งานของฉัน</span></button><button data-n="find"><i>🔎</i><span>ค้นหา</span></button><button data-n="tk"><i>📋</i><span>ติดตาม</span></button><button data-n="me"><i>👤</i><span>ฉัน</span></button></nav>
+<div class="secp" id="secp"></div>
 <div class="dock" id="dock"><div class="cnt" id="dockN">1</div><div class="msg" id="dockMsg"></div><div class="sp row"><button class="btn ghost" id="btnBack" style="color:#C2D0E4"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>ย้อนกลับ</span></button><button class="btn pri lg" id="btnNext"><span>ถัดไป</span> <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn pri lg" id="btnSubmit">ส่งใบสั่งงาน <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
 <div class="scrim" id="scrim"></div>
 <div class="drawer" id="drawer"><div class="dr-h"><h3 id="drTitle"></h3><button class="btn sm ghost sp" id="drX">✕</button></div><div class="dr-b" id="drBody"></div></div>
@@ -1688,7 +1836,7 @@ const canUndo=r=>has('qaUndo')&&['รอเตรียม','No pass'].includes(
 
 /* ================= login ================= */
 function showLogin(msg){$('#login').classList.remove('hide');$('#lgErr').textContent=msg||'';const e=LS.get('svwh_emp','');$('#lgEmp').value=e;setTimeout(()=>{$('#lgEmp').focus();$('#lgEmp').select()},80)}
-function toLogin(msg){$('#toasts').innerHTML='';TOKEN='';ME=null;R=[];DV='';document.title='ระบบใบสั่งงาน Warehouse 2';LS.del('svwh_tok');LS.del('svwh_snap');$('#shell').hidden=true;$('#dock').classList.remove('on');closeOverlays();LD.hide();showLogin(msg)}
+function toLogin(msg){$('#toasts').innerHTML='';document.body.classList.remove('phone');try{ME&&sessionStorage.removeItem('svwh_sec_'+ME.emp)}catch(e){}$('#secp').classList.remove('on');TOKEN='';ME=null;R=[];DV='';document.title='ระบบใบสั่งงาน Warehouse 2';LS.del('svwh_tok');LS.del('svwh_snap');$('#shell').hidden=true;$('#dock').classList.remove('on');closeOverlays();LD.hide();showLogin(msg)}
 /* ---------- เปิดเร็ว: เก็บ Master + ข้อมูลล่าสุดไว้ในเครื่อง · Master ส่งซ้ำเฉพาะเมื่อมีการแก้ชีท ---------- */
 const mvLocal=()=>(LS.get('svwh_master')||{}).v||'';
 function saveSnap(){if(!ME)return;if(!LS.set('svwh_snap',{emp:ME.emp,ME,CFG,R,PREFS,WSTAFF,t:lastSync,dv:DV}))LS.del('svwh_snap')}
@@ -1722,6 +1870,7 @@ async function bgBoot(){syncing=true;$('#sync').className='sync ing';$('#syncT')
 function startApp(){$('#login').classList.add('hide');$('#shell').hidden=false;
   $('#meAv').textContent=(ME.nickname||'?').slice(0,1);$('#meNick').textContent=ME.nickname;$('#meRole').textContent=ME.roleLabel+' · '+ME.dep;
   $('#svCreator').textContent=ME.creator;$('#svTeam').textContent=ME.dep;
+  document.body.classList.toggle('phone',ME.role==='WH_OP');   // WH_OP: หน้าจอแบบมือถือเสมอ (แม้เปิดบนคอม)
   const bt=ME.group==='WH'?'WH Prepare':ME.group==='QA'?'QA':'SV → WH';$('#brandT').textContent=bt;document.title=bt+' · ระบบใบสั่งงาน Warehouse 2';
   if(LS.get('svwh_mini',false))document.body.classList.add('navmini');
   loadDraft();buildNav();syncLabel();
@@ -1742,7 +1891,7 @@ function navDefs(){return [
 function buildNav(){$('#navItems').innerHTML='<span class="nav-ind" id="navInd"></span>'+navDefs().map(d=>`<button class="nav-it" data-v="${d.v}" title="${d.t}">${ic(d.ic)}<span>${d.t}</span>${d.soon?'<em class="soon">เร็ว ๆ นี้</em>':''}${d.n?`<b class="n" data-n="${d.v}"></b>`:''}</button>`).join('');
   $$('.nav-it').forEach(b=>b.onclick=()=>{go(b.dataset.v);document.body.classList.remove('navopen')})}
 function moveInd(){const b=$('.nav-it.on'),i=$('#navInd');if(!b||!i){if(i)i.style.opacity=0;return}i.style.opacity=1;i.style.transform=`translateY(${b.offsetTop}px)`}
-function go(v,first){closeOverlays();$('#bellPanel').classList.remove('on');if(!$(`.nav-it[data-v="${v}"]`))v=has('create')?'sv':ME.group==='QA'?'qa':has('whView')?'wh':'tk';curView=v;LS.set('svwh_view_'+ME.emp,v);
+function go(v,first){closeOverlays();$('#bellPanel').classList.remove('on');if(!$(`.nav-it[data-v="${v}"]`))v=has('create')?'sv':ME.group==='QA'?'qa':has('whView')?'wh':'tk';curView=v;document.body.dataset.v=v;$$('#pNav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));LS.set('svwh_view_'+ME.emp,v);
   $$('.nav-it').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+v));
   $('#pgTitle').textContent=PAGES[v][0];$('#pgSub').textContent=PAGES[v][1];
   moveInd();renderView();if(v==='us')loadUsers();if(!first)window.scrollTo({top:0,behavior:'smooth'})}
@@ -2778,7 +2927,11 @@ const divOf=r=>(D.fac[String(r.sloc||'').trim().toUpperCase()]||[])[1]||'';
 const isWhLead=()=>['WH_SUP','WH_LEAD','ADMIN'].includes(ME.role);
 /** งานนี้อยู่ในโรงงานที่ฉันดูแลไหม (ME.whScope = null คือทุกโรงงาน) · Sloc ที่ยังไม่อยู่ในชีท Factory: หัวหน้า/ผู้จัดการเห็น */
 function whMine(r){const sc=ME.whScope,f=facOf(r);if(!f)return !sc||isWhLead();return !sc||sc.includes(f)}
-const whRec=r=>whMine(r)&&(!WFAC||(WFAC==='?'?!facOf(r):facOf(r)===WFAC));
+/** ส่วนงานที่เลือกดู: '' = ทั้งหมด · ชื่อโรงงาน · 'd:สาย' · '?' = ไม่ระบุโรงงาน */
+const secOk=r=>!WFAC||(WFAC==='?'?!facOf(r):WFAC.startsWith('d:')?divOf(r)===WFAC.slice(2):facOf(r)===WFAC);
+const whRec=r=>whMine(r)&&secOk(r);
+const isSecRole=()=>!!ME&&['WH_SUP','WH_LEAD'].includes(ME.role);
+const secLabel=v=>!v?'ทุกส่วนงาน':v==='?'?'ไม่ระบุโรงงาน':v.startsWith('d:')?'ทั้งสาย '+v.slice(2):v;
 const whCnt=st=>R.filter(r=>r.status===st&&whMine(r)).length;
 const whKey=r=>gkey(r)+'|'+(facOf(r)||'?');
 const canWH=()=>has('wh'),canWHSup=()=>has('whSup');
@@ -2787,7 +2940,7 @@ const whOpen=r=>r.status==='รอเตรียม'||r.status==='กำลั�
 const whDoneToday=r=>(r.status==='Complete'||r.status==='No stock')&&(r.whTime||'').startsWith(todayISO());
 function whDueOk(r,d){if(!d)return true;const s=r.shipDate||'',t=todayISO();return d==='late'?!!s&&s<t:d==='today'?s===t:d==='tmr'?s===addDays(1):s>addDays(1)}
 const whQ=(r,q)=>matchQ(r,q)||[r.sloc,r.prepBy,r.checkBy].some(v=>String(v||'').toLowerCase().includes(q));
-const ROLE_SH={WH_LEAD:'ผู้จัดการ',WH_SUP:'หัวหน้างาน',ADMIN:'Admin',WH:''};
+const ROLE_SH={WH_LEAD:'ผู้จัดการ',WH_SUP:'หัวหน้างาน',ADMIN:'Admin',WH:'',WH_OP:''};
 /** พนักงาน WH ที่ทำงานโรงงานของรายการนี้ได้ (Dep = WH/คลัง, ชื่อโรงงาน หรือ สาย) — หัวหน้า/ผู้จัดการขึ้นก่อน */
 function staffFor(r){const f=r?facOf(r):'',dv=r?divOf(r):'',ok=s=>{const d=String(s.dep||'').toLowerCase();return !f||/^(wh|warehouse|คลัง)/.test(d)||d===f.toLowerCase()||(!!dv&&d===dv.toLowerCase())};
   return WSTAFF.filter(ok).sort((a,b)=>(a.role==='WH')-(b.role==='WH')||String(a.nickname).localeCompare(String(b.nickname),'th'))}
@@ -2810,7 +2963,9 @@ function renderWHKpis(){const t=todayISO(),op=R.filter(r=>whOpen(r)&&whRec(r)),d
   K.forEach(k=>{const el=$(`.wk[data-k="${k[0]}"]`);el.onclick=()=>{k[4]();renderWH()};el.classList.toggle('hot',(k[0]==='late'||k[0]==='today')&&k[2]>0);const v=$('b',el);if(v.textContent!==String(k[2]))countTo(v,k[2])})}
 const facTag=r=>{const f=facOf(r);return f?`<span class="fac-t" title="${esc(divOf(r))}">🏭 ${esc(f)}</span>`:`<span class="fac-t un" title="Sloc ${esc(r.sloc||'-')} ยังไม่อยู่ในชีท Factory">🏭 ไม่ระบุ</span>`};
 /** ชิปเลือกโรงงาน (แสดงเมื่อดูแลมากกว่า 1 โรงงาน) */
-function renderWHFac(){const box=$('#whFac'),all=R.filter(r=>(whOpen(r)||whDoneToday(r))&&whMine(r)),c={};all.forEach(r=>{const f=facOf(r)||'?';c[f]=(c[f]||0)+(whOpen(r)?1:0)});
+function renderWHFac(){if(isSecRole()){const b=$('#whFac');b.hidden=false;const n=R.filter(r=>whOpen(r)&&whRec(r)).length;
+    b.innerHTML=`<button class="sec-btn" data-sec-open>🏭 ส่วนงาน: <b>${esc(secLabel(WFAC))}</b><em>${n} งานค้าง</em><span>เปลี่ยน ▾</span></button>`;return}
+  const box=$('#whFac'),all=R.filter(r=>(whOpen(r)||whDoneToday(r))&&whMine(r)),c={};all.forEach(r=>{const f=facOf(r)||'?';c[f]=(c[f]||0)+(whOpen(r)?1:0)});
   const sc=ME.whScope,list=[...new Set([...FACS.filter(f=>!sc||sc.includes(f)),...Object.keys(c).filter(k=>k!=='?')])].filter(Boolean);   // ตามลำดับในชีท Factory
   if(c['?'])list.push('?');if(WFAC&&!list.includes(WFAC))WFAC='';
   if(list.length<=1){box.hidden=true;box.innerHTML='';return}box.hidden=false;
@@ -2837,7 +2992,7 @@ function docCard(r,i,ani){const st=r.status,sel=WSEL.has(r.docNo),w=st==='รอ
    ${r.remark?`<div class="dc-rm" title="${esc(r.remark)}">💬 ${esc(r.remark)}</div>`:''}${r.qaRemark?`<div class="dc-qa">QA: ${esc(r.qaRemark)}</div>`:''}
    <div class="dc-f">${r.startTime||r.whPrep?`<span class="pp">${r.startTime?`👷 ${esc(r.prepBy||'-')} · 🔍 ${esc(r.checkBy||'-')}`:`📌 ${esc(r.prepBy)}`}</span>`:'<span class="pp mut">ยังไม่เริ่ม</span>'}
      ${!w?`<span class="ph ${imgN(r)?'ok':''}">📷 ${imgN(r)}/2</span>`:''}${dr?'<span class="dr" title="มีข้อมูลที่ยังไม่บันทึก">● ร่าง</span>':''}<span class="sp"></span>${btn}</div></article>`}
-function renderWH(fromSync){if(!ME||!has('whView'))return;renderWHKpis();renderWHFac();
+function renderWH(fromSync){if(!ME||!has('whView'))return;if(isSecRole()&&curView==='wh'&&!secChosen())openSecPicker(true);renderWHKpis();renderWHFac();if(isPhone())renderPhone();
   $('#whN1').textContent=R.filter(r=>r.status==='รอเตรียม'&&whRec(r)).length;$('#whN2').textContent=R.filter(r=>r.status==='กำลังเตรียม'&&whRec(r)).length;$('#whN3').textContent=R.filter(r=>whDoneToday(r)&&whRec(r)).length;
   $$('#whTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===WTAB));$('#whMine').classList.toggle('on',WMINE);$('#whMineL').hidden=!canWH();
   const ls=whList();WLIST=ls.map(r=>r.docNo);[...WSEL].forEach(d=>{const r=rec(d);if(!r||r.status!=='รอเตรียม'||WTAB!=='wait')WSEL.delete(d)});
@@ -2846,7 +3001,7 @@ function renderWH(fromSync){if(!ME||!has('whView'))return;renderWHKpis();renderW
   renderWHSel();
   if(WDOC&&$('#modal').classList.contains('on')&&$('#modal').classList.contains('wd'))renderDoc(true)}
 function renderWHSel(){const b=$('#whSel'),n=WSEL.size;b.classList.toggle('on',n>0&&curView==='wh');if(!n)return;
-  b.innerHTML=`<b>${n}</b><span>เอกสารที่เลือก</span><span class="sp"></span>${canWHSup()?`<button class="btn sm ghost" data-b="assign">${ic('us')}มอบหมาย</button>`:''}<button class="btn sm ghost" data-b="print">🖨 พิมพ์</button><button class="btn sm pri" data-b="start">▶ เริ่มเตรียมงาน (${n})</button><button class="btn sm ghost x" data-b="clr" title="ยกเลิกการเลือก">✕</button>`}
+  b.innerHTML=`<b>${n}</b><span>เอกสารที่เลือก</span><span class="sp"></span>${canWHSup()?`<button class="btn sm ghost" data-b="assign">${ic('us')}มอบหมาย</button>`:''}<button class="btn sm pri" data-b="start">▶ เริ่มเตรียมงาน (${n})</button><button class="btn sm ghost x" data-b="clr" title="ยกเลิกการเลือก">✕</button>`}
 $('#whSel').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const a=b.dataset.b,ds=[...WSEL];
   if(a==='clr'){WSEL.clear();return renderWH(true)}
   if(a==='print')return printPick(ds.map(rec).filter(Boolean));
@@ -2889,6 +3044,8 @@ function renderDoc(keep){const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeO
     ${w?`<div class="wd-wait">${r.whPrep?`📌 มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>▶ เริ่มเตรียมงาน</b> แล้วใส่ชื่อผู้ตรวจสอบ เพื่อบันทึกผลและแนบรูป</div>`:`
     <div class="whm-pp"><div class="pp"><i>👷</i><div><small>ผู้จัดเตรียม</small><b>${esc(r.prepBy||'-')}</b></div></div><div class="pp"><i>🔍</i><div><small>ผู้ตรวจสอบ</small><b>${esc(r.checkBy||'-')}</b></div></div>
       <div class="pp"><i>⏱</i><div><small>${dn?'เสร็จเมื่อ':'เริ่มเตรียม'}</small><b>${fmtDT(dn?r.whTime:r.startTime)}</b></div></div>${canWH()&&p?`<button class="btn sm ghost" data-a="people">✎ แก้ไขชื่อ</button>`:''}</div>
+    ${(()=>{const fl=['whQty','whHeat','whLoc'].some(k=>String(wdF(doc,k)||'').trim()),S=[['เริ่มเตรียม',1],['กรอกข้อมูล',fl],['แนบรูป',n>0],[st==='No stock'?'No stock':'เสร็จ',dn]];
+      return `<div class="wd-steps">${S.map(([t,ok],i)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,i).every(x=>x[1])?'cur':''} ${st==='No stock'&&i===3?'x':''}"><b>${ok?'✓':i+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>`})()}
     <div class="wd-sec"><h4>บันทึกการจัดเตรียม ${dn?`<span class="tag ${st==='Complete'?'ok':'bad'}">${esc(st)}</span>`:''}${dn&&canWHSup()&&!ed?`<button class="lnk" data-a="unlock">✎ แก้ไขข้อมูล (หัวหน้า)</button>`:''}</h4>
       <div class="wd-g">
         <div class="ef"><label>จำนวนจ่ายจริง (PC.)</label><div class="wq-in">${inp('whQty',fmtN(r.qty),'inputmode="decimal"')}${ed?`<button type="button" class="ech" data-a="qtyeq">= ${fmtN(r.qty)}</button>`:''}</div></div>
@@ -2900,7 +3057,7 @@ function renderDoc(keep){const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeO
         <div class="ph-g">${slot(1)}${slot(2)}</div></div>
     </div>`}
    </div>
-   <div class="whm-f"><button class="btn ghost" data-a="print">🖨 พิมพ์</button>${canWHSup()&&!w?`<button class="btn ghost" data-a="undo">↺ ย้อนสถานะ</button>`:''}
+   <div class="whm-f">${canWHSup()&&!w?`<button class="btn ghost" data-a="undo">↺ ย้อนสถานะ</button>`:''}
      <span class="sp"></span>${dirty?'<span class="hint wd-dirty">● มีข้อมูลที่ยังไม่บันทึก</span>':''}
      ${canWH()&&w?`<button class="btn pri" data-a="start">▶ เริ่มเตรียมงาน</button>`:''}
      ${ed?`<button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button>`:''}
@@ -2976,13 +3133,17 @@ $('#whList').addEventListener('click',e=>{const c=e.target.closest('.dc');if(!c)
   const a=e.target.closest('[data-a]');if(a&&a.dataset.a==='start')return openStart([doc]);openDoc(doc)});
 $('#whList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('dc'))openDoc(e.target.dataset.doc)});
 $('#whTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){WTAB=b.dataset.t;WSEL.clear();renderWH()}};
-$('#whFac').onclick=e=>{const b=e.target.closest('[data-f]');if(b){WFAC=b.dataset.f;renderWH()}};
+$('#whFac').onclick=e=>{if(e.target.closest('[data-sec-open]'))return openSecPicker();const b=e.target.closest('[data-f]');if(b){WFAC=b.dataset.f;renderWH()}};
 $('#whSearch').addEventListener('input',()=>renderWH(true));$('#whDue').addEventListener('change',()=>renderWH());
 /** พิมพ์ / สแกนเลขที่เอกสารแล้วกด Enter → เปิดเอกสารนั้นเลย */
-$('#whSearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=e.target.value.trim();if(!v)return;
+/** พิมพ์ / สแกนเลขที่เอกสาร → เปิดเอกสาร (สลับแท็บ / ส่วนงานให้เอง) */
+function whFind(v,inp){v=String(v||'').trim();if(!v)return;
   const r=R.find(x=>x.docNo===v||x.docNo.replace(/-/g,'')===v.replace(/-/g,''))||(WLIST.length===1?rec(WLIST[0]):null);
-  if(!r)return toast(`ไม่พบเลขที่เอกสาร ${esc(v)}`,'wh');if(!whMine(r))return toast(`#${esc(r.docNo)} อยู่นอกโรงงานที่คุณดูแล`,'wh');
-  const t=r.status==='รอเตรียม'?'wait':r.status==='กำลังเตรียม'?'prog':whDoneToday(r)?'done':WTAB;if(t!==WTAB){WTAB=t;e.target.value='';renderWH(true)}openDoc(r.docNo)});
+  if(!r)return toast(`ไม่พบเลขที่เอกสาร ${esc(v)}`,'wh');if(!whMine(r))return toast(`#${esc(r.docNo)} อยู่นอกส่วนงานของคุณ`,'wh');
+  if(!secOk(r)){WFAC='';if(isSecRole())secSave('')}
+  const t=r.status==='รอเตรียม'?'wait':r.status==='กำลังเตรียม'?'prog':whDoneToday(r)?'done':WTAB;
+  $('#whSearch').value='';const ps=$('#pSearch');if(ps)ps.value='';WTAB=t;renderWH(true);openDoc(r.docNo)}
+$('#whSearch').addEventListener('keydown',e=>{if(e.key==='Enter')whFind(e.target.value,e.target)});
 $('#whMineL').onclick=()=>{WMINE=!WMINE;renderWH()};
 const inWD=()=>(WDOC||WSTART)&&$('#modal').classList.contains('wd')&&$('#modal').classList.contains('on');
 $('#modal').addEventListener('input',e=>{if(!inWD())return;const el=e.target;
@@ -3018,6 +3179,51 @@ $('#modal').addEventListener('click',async e=>{if(!inWD())return;const t=e.targe
 document.addEventListener('paste',e=>{if(!inWD()||WSTART||!WDOC)return;const r=rec(WDOC);if(!r||r.status!=='กำลังเตรียม'||!canWH())return;
   const f=[...((e.clipboardData&&e.clipboardData.items)||[])].find(i=>i.type.startsWith('image/'));if(!f)return;e.preventDefault();e.stopPropagation();
   const ims=docImgs(WDOC),no=!ims[0]?1:!ims[1]?2:0;if(!no)return toast('มีรูปครบ 2 รูปแล้ว — ลบรูปเดิมก่อน','wh');addImg(WDOC,no,f.getAsFile())},true);
+/* ---- เลือกส่วนงาน (WH_SUP / WH_LEAD เข้าหน้า Warehouse ต้องเลือกก่อน) ---- */
+function secChosen(){try{const v=sessionStorage.getItem('svwh_sec_'+ME.emp);if(v===null)return false;if(WFAC===''&&v!=='ALL'&&!WFAC_SET){WFAC=v;WFAC_SET=1}return true}catch(e){return true}}
+let WFAC_SET=0;
+function secSave(v){WFAC=v;WFAC_SET=1;try{sessionStorage.setItem('svwh_sec_'+ME.emp,v||'ALL')}catch(e){}LS.set('svwh_lastsec_'+ME.emp,v||'ALL')}
+function openSecPicker(force){const el=$('#secp');if(el.classList.contains('on'))return;
+  const open=R.filter(r=>whOpen(r)&&whMine(r)),t=todayISO(),cnt=k=>{const x=open.filter(k);return {w:x.filter(r=>r.status==='รอเตรียม').length,p:x.filter(r=>r.status==='กำลังเตรียม').length,l:x.filter(r=>r.shipDate&&r.shipDate<t).length,n:x.length}};
+  const divs=[];Object.values(D.fac||{}).forEach(([f,d])=>{let g=divs.find(x=>x.d===(d||'อื่น ๆ'));if(!g)divs.push(g={d:d||'อื่น ๆ',f:[]});if(f&&!g.f.includes(f))g.f.push(f)});
+  divs.forEach(g=>g.f.sort((a,b)=>FACS.indexOf(a)-FACS.indexOf(b)));
+  const last=LS.get('svwh_lastsec_'+ME.emp,''),cur=force?(last==='ALL'?'':last):WFAC,unk=cnt(r=>!facOf(r));
+  const tile=(v,title,c,cls)=>`<button type="button" class="sp-t ${cls||''} ${cur===v?'cur':''}" data-sec="${esc(v)}"><b>${esc(title)}</b><span><em class="w">รอ ${c.w}</em><em class="p">กำลัง ${c.p}</em>${c.l?`<em class="l">เลย ${c.l}</em>`:''}</span>${cur===v?'<i>ล่าสุด</i>':''}</button>`;
+  el.innerHTML=`<div class="sp-box"><div class="sp-h"><div class="sp-ic">🏭</div><div><h3>เลือกส่วนงานที่จะดู</h3><p>${esc(ME.nickname)} · ${esc((ROLES[ME.role]||{}).label||ME.role)} — เปลี่ยนได้ตลอดจากปุ่ม "ส่วนงาน" ในหน้า Warehouse</p></div>${force?'':'<button class="whm-x" data-sec-x>✕</button>'}</div>
+   <div class="sp-b">${tile('','ทุกส่วนงาน',cnt(()=>true),'all')}
+    ${divs.map(g=>`<div class="sp-g"><div class="sp-gh">${tile('d:'+g.d,'ทั้งสาย '+g.d,cnt(r=>divOf(r)===g.d),'div')}</div><div class="sp-gl">${g.f.map(f=>tile(f,f,cnt(r=>facOf(r)===f))).join('')}</div></div>`).join('')}
+    ${unk.n?tile('?','ไม่ระบุโรงงาน (Sloc ไม่อยู่ในชีท Factory)',unk,'unk'):''}</div></div>`;
+  el.classList.add('on');el.dataset.force=force?1:'';
+  el.onclick=e=>{if(e.target.closest('[data-sec-x]')||(e.target===el&&!force)){el.classList.remove('on');return}
+    const b=e.target.closest('[data-sec]');if(!b)return;secSave(b.dataset.sec);el.classList.remove('on');WSEL.clear();renderWH();toast(`ส่วนงาน: <b>${esc(secLabel(WFAC))}</b>`,'okk')}}
+
+/* ---- WH_OP: หน้าจอแบบแอปมือถือ ---- */
+const isPhone=()=>document.body.classList.contains('phone');
+function renderPhone(){if(!ME)return;$('#pAv').textContent=(ME.nickname||'?').slice(0,1);$('#pName').textContent=ME.nickname||'';
+  $('#pSec').textContent='🏭 '+((ME.whScope||[]).join(' · ')||ME.dep||'ทุกส่วนงาน');
+  const c={wait:R.filter(r=>r.status==='รอเตรียม'&&whRec(r)).length,prog:R.filter(r=>r.status==='กำลังเตรียม'&&whRec(r)).length,done:R.filter(r=>whDoneToday(r)&&whRec(r)).length};
+  $$('#pTabs [data-t]').forEach(b=>{b.classList.toggle('on',b.dataset.t===WTAB);const x=$('b',b);if(x.textContent!==String(c[b.dataset.t]))countTo(x,c[b.dataset.t])});
+  const t=todayISO(),base=R.filter(r=>whRec(r)&&whTabOk(r)),d=$('#whDue').value;
+  const D2=[['','ทั้งหมด',base.length],['late','เลยกำหนด',base.filter(r=>r.shipDate&&r.shipDate<t).length],['today','ขึ้นวันนี้',base.filter(r=>r.shipDate===t).length],['tmr','พรุ่งนี้',base.filter(r=>r.shipDate===addDays(1)).length]];
+  $('#pDue').innerHTML=D2.map(([k,l,n])=>`<button class="${d===k?'on':''} ${k==='late'&&n?'hot':''}" data-d="${k}">${l}<b>${n}</b></button>`).join('')+`<button class="mine ${WMINE?'on':''}" data-mine>👤 ของฉัน</button>`;
+  $('#pBell').textContent=$('#bellN').textContent||'';$('#pClr').hidden=!$('#pSearch').value;
+  $$('#pNav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===curView))}
+$('#pSearch').addEventListener('input',e=>{$('#whSearch').value=e.target.value;$('#pClr').hidden=!e.target.value;renderWH(true)});
+$('#pSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();whFind(e.target.value,e.target);e.target.blur()}});
+$('#pClr').onclick=()=>{$('#pSearch').value='';$('#whSearch').value='';renderWH(true);$('#pSearch').focus()};
+$('#pTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){WTAB=b.dataset.t;WSEL.clear();renderWH()}};
+$('#pDue').onclick=e=>{const m=e.target.closest('[data-mine]');if(m){WMINE=!WMINE;return renderWH()}const b=e.target.closest('[data-d]');if(b){$('#whDue').value=b.dataset.d;renderWH()}};
+$('#pHead').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='refresh')refresh(false);if(b.dataset.p==='bell')$('#bellBtn').click()});
+$('#pNav').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=b.dataset.n;
+  if(n==='me')return openMe();if(n==='find'){if(curView!=='wh')go('wh');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#pSearch').focus(),250);return}go(n)};
+function openMe(){const t=todayISO(),mine=R.filter(r=>(r.whPrep===ME.emp||r.whCheck===ME.emp));
+  const dn=mine.filter(r=>(r.whTime||'').startsWith(t)),pg=mine.filter(r=>r.status==='กำลังเตรียม');
+  $('#modal').className='modal whm pme';$('#modal').innerHTML=`<div class="pme-h"><span class="av">${esc((ME.nickname||'?').slice(0,1))}</span><b>${esc(ME.nickname)}</b><span>${esc(ME.name||'')}</span><small>${esc((ROLES[ME.role]||{}).label||ME.role)} · ${esc(ME.dep||'')} · EMP ${esc(ME.emp)}</small></div>
+   <div class="pme-st"><div><b>${pg.length}</b><span>กำลังเตรียม</span></div><div><b>${dn.filter(r=>r.status==='Complete').length}</b><span>เสร็จวันนี้</span></div><div><b>${dn.filter(r=>r.status==='No stock').length}</b><span>No stock วันนี้</span></div></div>
+   <div class="pme-l"><button data-m="refresh">🔄 อัปเดตข้อมูลล่าสุด <small>${esc($('#syncT').textContent)}</small></button><button data-m="tk">📋 ติดตามงานทั้งหมด</button><button data-m="out" class="bad">🚪 ออกจากระบบ</button></div>
+   <button class="btn ghost pme-x" data-m="x">ปิด</button>`;openModal();
+  $('#modal').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||!$('#modal').classList.contains('pme'))return;const m=b.dataset.m;closeOverlays();$('#modal').onclick=null;
+    if(m==='refresh')refresh(false);if(m==='tk')go('tk');if(m==='out')$('#btnOut').click()}}
 /** ใบจัดเตรียม (พิมพ์ A4 แนวนอน) */
 function printPick(g){if(!g||!g.length)return;const r=g[0],rs=[...new Set(g.map(x=>x.remark).filter(Boolean))],ac=g.filter(x=>x.status!=='รอเตรียม'),pp=uniq(ac.map(x=>x.prepBy)),cc=uniq(ac.map(x=>x.checkBy));
   const rows=g.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.docNo)}</td><td>${esc(x.item)}</td><td>${esc(x.material)}</td><td>${esc(x.desc)}</td><td class="r"><b>${fmtN(x.qty)}</b></td><td>${esc(x.grade)}</td><td>${esc(x.batch)}</td><td>${esc(x.sloc)}</td><td>${esc(x.itemCat)}</td><td>${esc(x.qaRemark)}</td><td>${rs.length>1?esc(x.remark):''}</td><td>${esc(x.whHeat||'')}${x.whLoc?'<br><small>'+esc(x.whLoc)+'</small>':''}</td><td class="r">${x.whQty!==''&&x.whQty!=null?fmtN(x.whQty):''}</td></tr>`).join('');
@@ -3207,8 +3413,8 @@ $('#btnTSV').onclick=()=>{const c=v=>/[\t\n"]/.test(v)?'"'+v.replace(/"/g,'""')+
 
 /* ================= Users (Admin) ================= */
 let USERS=[];
-const PERM_ROWS=[['สร้างใบสั่งงาน (Service)',{SV:'y',SV_SUP:'y',ADMIN:'y'}],['ยกเลิกใบสั่งงาน (SV Cancel)',{SV:'ของตัวเอง',SV_SUP:'ทีมตัวเอง (Dep. Service = ทุกทีม)',ADMIN:'ทุกทีม'}],['ตรวจ QA ผ่าน / ไม่ผ่าน',{QA:'y',QA_LEAD:'y'}],['ย้อนผล QA',{QA_LEAD:'y'}],['ดูหน้าติดตามงาน + Export',{SV:'y',SV_SUP:'y',ADMIN:'y',QA:'y',QA_LEAD:'y',WH:'y',WH_SUP:'y',WH_LEAD:'y'}],['จัดการผู้ใช้ (เพิ่ม / เปลี่ยนบทบาท / ปิดใช้งาน)',{ADMIN:'y'}],['ดูหน้า Warehouse (ตามโรงงานใน Dep.)',{WH:'โรงงานตัวเอง',WH_SUP:'ตาม Dep.',WH_LEAD:'ตาม Dep.',ADMIN:'ทุกโรงงาน'}],['เริ่มเตรียม / เสร็จ / No stock (WH)',{WH:'y',WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}],['มอบหมายงาน + ย้อนสถานะ WH',{WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}]];
-const ROLE_ORDER=['ADMIN','SV_SUP','SV','QA_LEAD','QA','WH_LEAD','WH_SUP','WH'];
+const PERM_ROWS=[['สร้างใบสั่งงาน (Service)',{SV:'y',SV_SUP:'y',ADMIN:'y'}],['ยกเลิกใบสั่งงาน (SV Cancel)',{SV:'ของตัวเอง',SV_SUP:'ทีมตัวเอง (Dep. Service = ทุกทีม)',ADMIN:'ทุกทีม'}],['ตรวจ QA ผ่าน / ไม่ผ่าน',{QA:'y',QA_LEAD:'y'}],['ย้อนผล QA',{QA_LEAD:'y'}],['ดูหน้าติดตามงาน + Export',{SV:'y',SV_SUP:'y',ADMIN:'y',QA:'y',QA_LEAD:'y',WH:'y',WH_OP:'y',WH_SUP:'y',WH_LEAD:'y'}],['จัดการผู้ใช้ (เพิ่ม / เปลี่ยนบทบาท / ปิดใช้งาน)',{ADMIN:'y'}],['ดูหน้า Warehouse',{WH:'ส่วนงานตัวเอง',WH_OP:'ส่วนงานตัวเอง · หน้าจอมือถือ',WH_SUP:'ทุกโรงงาน',WH_LEAD:'ทุกโรงงาน',ADMIN:'ทุกโรงงาน'}],['เริ่มเตรียม / บันทึกผล + รูป / No stock (WH)',{WH:'y',WH_OP:'y',WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}],['มอบหมายงาน + ย้อนสถานะ WH',{WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}]];
+const ROLE_ORDER=['ADMIN','SV_SUP','SV','QA_LEAD','QA','WH_LEAD','WH_SUP','WH','WH_OP'];
 function renderRoleTbl(){const rl=k=>(ROLES[k]||{}).label||k;
   $('#roleTbl').innerHTML=`<table class="rt"><thead><tr><th>สิทธิ์</th>${ROLE_ORDER.map(k=>`<th>${esc(rl(k))}<div class="hint" style="font-weight:300">${k}</div></th>`).join('')}</tr></thead><tbody>${PERM_ROWS.map(([t,m])=>`<tr><td>${t}</td>${ROLE_ORDER.map(k=>{const v=m[k];return `<td>${v==='y'?'<span class="y">✓</span>':v?`<span class="p">${v}</span>`:'<span class="n">—</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table>`}
 async function loadUsers(){if(!has('users'))return;topline(true);try{const j=await api('users');USERS=j.users;ROLES=j.roles||ROLES;renderUsers()}catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad')}finally{topline(false)}}
