@@ -1412,7 +1412,7 @@ body.phone .dc-f{flex-wrap:wrap}
 body.phone .dc-f .btn{flex:1 1 100%;justify-content:center;padding:12px;font-size:15px;border-radius:13px;margin-top:4px}
 body.phone .dc-so span{display:block}
 /* แถบเมนูล่าง */
-body.phone .p-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,var(--pw));z-index:45;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(10,30,60,.08)}
+body.phone .p-nav{display:grid;grid-template-columns:repeat(2,1fr);position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,var(--pw));z-index:45;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(10,30,60,.08)}
 .p-nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:14px;cursor:pointer;font:inherit;color:var(--muted);transition:all .2s}
 .p-nav i{font-style:normal;font-size:20px;filter:grayscale(1);opacity:.6;transition:all .2s}.p-nav span{font-size:11px}
 .p-nav button.on{color:var(--o5);background:var(--o1)}.p-nav button.on i{filter:none;opacity:1;transform:translateY(-1px) scale(1.08)}
@@ -1462,6 +1462,10 @@ body.phone .wd-steps{margin-left:14px;margin-right:14px}
 .bcz button{background:rgba(0,0,0,.08);color:#000}
 @media(max-width:600px){.wd-bc{margin-left:14px;margin-right:14px;flex-wrap:wrap}.wd-bc .bcw{flex-basis:100%}}
 body.phone .wd-bc{margin-left:14px;margin-right:14px;flex-wrap:wrap}body.phone .wd-bc .bcw{flex-basis:100%}
+.sf-me{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#F4F1FF;border:1px solid #E1D8FB;min-height:46px}
+.sf-me .av{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#8B63F0,var(--qa));color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.sf-me div{display:flex;flex-direction:column;line-height:1.3}.sf-me b{color:#3E2391;font-weight:500}.sf-me small{font-size:11.5px;color:var(--muted)}
+#sfPrep{border-color:#F2C29E;background:#FFFBF7}#sfPrep.err{border-color:#E04848;background:#FFF6F6}
 
 </style>
 </head>
@@ -1689,7 +1693,7 @@ body.phone .wd-bc{margin-left:14px;margin-right:14px;flex-wrap:wrap}body.phone .
   <button class="bk" data-bk="rmSet">💬 Remark…</button><button class="bk" data-bk="sloc">Sloc ▾</button><span class="bk-sep"></span>
   <button class="bk" data-bk="itemCat">Item Cat. ▾</button><button class="bk" data-bk="grade">เกรด…</button><button class="bk" data-bk="batch">Batch…</button><button class="bk" data-bk="qa">QA ▾</button><span class="bk-sep"></span>
   <button class="bk bad" data-bk="del">ลบ</button><button class="bk x" data-bk="clr" title="ยกเลิกการเลือก (Esc)">✕</button></div>
-<nav class="p-nav" id="pNav"><button data-n="wh"><i>📦</i><span>งานของฉัน</span></button><button data-n="find"><i>🔎</i><span>ค้นหา</span></button><button data-n="tk"><i>📋</i><span>ติดตาม</span></button><button data-n="me"><i>👤</i><span>ฉัน</span></button></nav>
+<nav class="p-nav" id="pNav"><button data-n="wh"><i>📦</i><span>งานของฉัน</span></button><button data-n="me"><i>👤</i><span>ฉัน</span></button></nav>
 <div class="secp" id="secp"></div>
 <div class="dock" id="dock"><div class="cnt" id="dockN">1</div><div class="msg" id="dockMsg"></div><div class="sp row"><button class="btn ghost" id="btnBack" style="color:#C2D0E4"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>ย้อนกลับ</span></button><button class="btn pri lg" id="btnNext"><span>ถัดไป</span> <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn pri lg" id="btnSubmit">ส่งใบสั่งงาน <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
 <div class="scrim" id="scrim"></div>
@@ -2959,9 +2963,10 @@ AC.whStaff=q=>{q=q.trim().toLowerCase();return staffFor(WHCTX).filter(s=>!q||Str
   .map(s=>({v:s.nickname,t:s.nickname,sub:[s.dep,s.emp].filter(Boolean).join(' · '),tag:ROLE_SH[s.role]||''}))};
 /** ชื่อที่พิมพ์ → EMP ถ้าตรงกับพนักงานคนเดียว ไม่งั้นส่งชื่อไปตามที่พิมพ์ */
 function personVal(v){v=String(v||'').replace(/\s+/g,' ').trim();if(!v)return '';const lo=v.toLowerCase();if(lo===String(ME.nickname||'').toLowerCase())return ME.emp;const m=WSTAFF.filter(s=>String(s.nickname||'').trim().toLowerCase()===lo||s.emp===v);return m.length===1?m[0].emp:v}
-const LASTCHK='svwh_lastchk';
-function lastChecks(){try{return JSON.parse(localStorage.getItem(LASTCHK)||'[]')}catch(e){return []}}
-function pushCheck(n){if(!n)return;try{localStorage.setItem(LASTCHK,JSON.stringify([n,...lastChecks().filter(x=>x!==n)].slice(0,4)))}catch(e){}}
+/** ชื่อผู้จัดเตรียมที่พิมพ์ล่าสุด (ปุ่มกดเร็ว) */
+const LASTPREP='svwh_lastprep';
+function lastPreps(){try{return JSON.parse(localStorage.getItem(LASTPREP)||'[]')}catch(e){return []}}
+function pushPrep(n){if(!n)return;try{localStorage.setItem(LASTPREP,JSON.stringify([n,...lastPreps().filter(x=>x!==n)].slice(0,6)))}catch(e){}}
 
 function renderWHKpis(){const t=todayISO(),op=R.filter(r=>whOpen(r)&&whRec(r)),dn=R.filter(r=>whDoneToday(r)&&whRec(r));
   const K=[['late','เลยกำหนด',op.filter(r=>r.shipDate&&r.shipDate<t).length,'bad',()=>{WTAB='wait';$('#whDue').value='late'}],
@@ -3062,7 +3067,7 @@ function renderDoc(keep){const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeO
     </div>
     ${r.remark?`<div class="req"><small>ความต้องการลูกค้า (Remark SV)</small>${esc(r.remark)}</div>`:''}${r.qaRemark?`<div class="qa-n wd-qa">QA: ${esc(r.qaRemark)}</div>`:''}
     ${!canWH()?'<div class="cx-ro">ดูอย่างเดียว — การจัดเตรียมทำได้เฉพาะพนักงาน Warehouse</div>':''}
-    ${w?`<div class="wd-wait">${r.whPrep?`📌 มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>▶ เริ่มเตรียมงาน</b> แล้วใส่ชื่อผู้ตรวจสอบ เพื่อบันทึกผลและแนบรูป</div>`:`
+    ${w?`<div class="wd-wait">${r.whPrep?`📌 มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>▶ เริ่มเตรียมงาน</b> แล้วพิมพ์ชื่อผู้จัดเตรียม — คนที่กดเริ่มงานเป็นผู้ตรวจสอบ</div>`:`
     <div class="whm-pp"><div class="pp"><i>👷</i><div><small>ผู้จัดเตรียม</small><b>${esc(r.prepBy||'-')}</b></div></div><div class="pp"><i>🔍</i><div><small>ผู้ตรวจสอบ</small><b>${esc(r.checkBy||'-')}</b></div></div>
       <div class="pp"><i>⏱</i><div><small>${dn?'เสร็จเมื่อ':'เริ่มเตรียม'}</small><b>${fmtDT(dn?r.whTime:r.startTime)}</b></div></div>${canWH()&&p?`<button class="btn sm ghost" data-a="people">✎ แก้ไขชื่อ</button>`:''}</div>
     ${(()=>{const fl=['whQty','whHeat','whLoc'].some(k=>String(wdF(doc,k)||'').trim()),S=[['เริ่มเตรียม',1],['กรอกข้อมูล',fl],['แนบรูป',n>0],[st==='No stock'?'No stock':'เสร็จ',dn]];
@@ -3119,25 +3124,26 @@ function openStart(docs,edit){docs=docs.filter(d=>{const r=rec(d);return r&&r.st
   WSTART={docs,sel:new Set(docs),edit:!!edit,back:$('#modal').classList.contains('on')&&$('#modal').classList.contains('wd')?WDOC:null};WHCTX=rec(docs[0]);
   if(!$('#modal').classList.contains('on')){$('#modal').className='modal whm wd';openModal()}renderStart()}
 function renderStart(){const S=WSTART,box=$('#modal'),pool=S.docs.map(rec).filter(Boolean),r=pool[0],edit=S.edit;
-  const asg=uniq(pool.map(x=>x.whPrep&&x.prepBy)),prep0=S.prep!=null?S.prep:edit?(r.prepBy||''):(asg.length===1?asg[0]:ME.nickname),chk0=S.check!=null?S.check:edit?(r.checkBy||''):'';
-  const leads=staffFor(r).filter(s=>s.role!=='WH'),qchk=uniq([...lastChecks(),...leads.map(s=>s.nickname)]).filter(n=>n!==prep0).slice(0,5);
-  box.innerHTML=`<div class="whm-h"><div class="whm-t"><small>${edit?'แก้ไขผู้จัดเตรียม / ผู้ตรวจสอบ':'เริ่มเตรียมงาน'}</small><div class="whm-so">${pool.length===1?esc(r.docNo):`${pool.length} เอกสาร`}</div>
+  const asg=uniq(pool.map(x=>x.whPrep&&x.prepBy)),prep0=S.prep!=null?S.prep:edit?(r.prepBy||''):(asg.length===1?asg[0]:''),chk=edit?(r.checkBy||ME.nickname):ME.nickname;
+  const qp=uniq([...asg,...lastPreps()]).slice(0,6);
+  box.innerHTML=`<div class="whm-h"><div class="whm-t"><small>${edit?'แก้ไขชื่อผู้จัดเตรียม':'เริ่มเตรียมงาน'}</small><div class="whm-so">${pool.length===1?esc(r.docNo):`${pool.length} เอกสาร`}</div>
     <div class="whm-cu">${esc(uniq(pool.map(x=>x.custName)).join(', '))}</div></div><button class="whm-x" data-a="close">✕</button></div><div class="whm-b sf">
     <div class="sf-sec"><div class="sf-l"><span class="n">1</span>เอกสาร${pool.length>1?`<label class="sf-all"><input type="checkbox" data-all ${S.sel.size===pool.length?'checked':''}> ทั้งหมด (${pool.length})</label>`:''}</div>
       <div class="sf-items">${pool.map(x=>`<label class="sf-it ${S.sel.has(x.docNo)?'on':''}"><input type="checkbox" data-sel="${esc(x.docNo)}" ${S.sel.has(x.docNo)?'checked':''}><span class="ck"></span>
         <div class="sf-d"><div><b>${esc(x.docNo)}</b> · <code>${esc(x.material)}</code> ${esc(x.desc)}</div><small>SO ${esc(x.so)}/${esc(x.item)} · Sloc ${esc(x.sloc||'-')}${x.whPrep&&!edit?` · 📌 ${esc(x.prepBy)}`:''}</small></div><b>${fmtN(x.qty)}<small> PC.</small></b></label>`).join('')}</div></div>
     <div class="sf-sec"><div class="sf-l"><span class="n">2</span>ผู้รับผิดชอบ</div><div class="sf-ppl">
-      <div class="fld"><label for="sfPrep">👷 ผู้จัดเตรียม</label><input class="in" id="sfPrep" data-ac="whStaff" autocomplete="off" value="${esc(prep0)}" placeholder="ชื่อผู้จัดเตรียม"><div class="sf-q">${uniq([ME.nickname,...asg]).map(n=>`<button type="button" class="chip" data-fill="sfPrep" data-v="${esc(n)}">${n===ME.nickname?'ฉัน · ':''}${esc(n)}</button>`).join('')}</div></div>
-      <div class="fld"><label for="sfCheck">🔍 ผู้ตรวจสอบ <em>*</em></label><input class="in" id="sfCheck" data-ac="whStaff" autocomplete="off" value="${esc(chk0)}" placeholder="พิมพ์หรือเลือกชื่อผู้ตรวจสอบ"><div class="sf-err" id="sfErr"></div><div class="sf-q">${qchk.map(n=>`<button type="button" class="chip" data-fill="sfCheck" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>
-    </div><div class="hint">เลือกจากรายชื่อพนักงาน Warehouse ${facOf(r)?'ของโรงงาน '+esc(facOf(r)):''} หรือพิมพ์ชื่อเองก็ได้</div></div></div>
-   <div class="whm-f"><button class="btn ghost" data-a="back">← ${S.back?'กลับ':'ยกเลิก'}</button><span class="sp"></span><span class="sf-sum" id="sfSum"></span><button class="btn pri" data-a="go">${edit?'💾 บันทึก':'▶ เริ่มเตรียมงาน'}</button></div>`;sfSum()}
+      <div class="fld"><label for="sfPrep">👷 ผู้จัดเตรียม <em>*</em></label><input class="in" id="sfPrep" autocomplete="off" value="${esc(prep0)}" placeholder="พิมพ์ชื่อผู้จัดเตรียม" maxlength="60" enterkeyhint="go">
+        <div class="sf-err" id="sfErr"></div>${qp.length?`<div class="sf-q">${qp.map(n=>`<button type="button" class="chip" data-fill="sfPrep" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}</div>
+      <div class="fld"><label>🔍 ผู้ตรวจสอบ</label><div class="sf-me"><span class="av">${esc(String(chk).slice(0,1))}</span><div><b>${esc(chk)}</b><small>${edit?'คนที่กดเริ่มงาน':'คุณ — คนที่กดเริ่มงานคือผู้ตรวจสอบ'}</small></div></div></div>
+    </div></div></div>
+   <div class="whm-f"><button class="btn ghost" data-a="back">← ${S.back?'กลับ':'ยกเลิก'}</button><span class="sp"></span><span class="sf-sum" id="sfSum"></span><button class="btn pri" data-a="go">${edit?'💾 บันทึก':'▶ เริ่มเตรียมงาน'}</button></div>`;sfSum();
+  setTimeout(()=>{const f=$('#sfPrep');if(f&&!f.value)f.focus()},120)}
 function sfSum(){const S=WSTART,b=$('#modal [data-a=go]');$('#sfSum').innerHTML=`เลือก <b>${S.sel.size}</b> เอกสาร`;if(b)b.disabled=!S.sel.size;
   $$('#modal .sf-it').forEach(l=>l.classList.toggle('on',$('input',l).checked));const all=$('#modal [data-all]');if(all)all.checked=S.sel.size===S.docs.length}
-async function sfGo(btn){const S=WSTART,prep=$('#sfPrep').value.trim(),check=$('#sfCheck').value.trim(),docs=[...S.sel];if(!docs.length)return;
-  if(!check){const c=$('#sfCheck');c.classList.add('err');$('#sfErr').textContent='กรุณาใส่ชื่อผู้ตรวจสอบก่อนเริ่มเตรียมงาน';c.focus();shakeEl(c);return}
-  if(prep&&prep.toLowerCase()===check.toLowerCase()&&!await uiConfirm('ผู้จัดเตรียมกับผู้ตรวจสอบเป็นคนเดียวกัน?',`<b>${esc(check)}</b> จะเป็นทั้งผู้จัดเตรียมและผู้ตรวจสอบ`,{ok:'ใช่ ยืนยัน'}))return;closePop();
-  const j=await whCall(btn,S.edit?'whPeople':'whStart',{docNos:docs,prep:personVal(prep),check:personVal(check)},j=>S.edit?`แก้ไขชื่อ <b>${j.records.length}</b> รายการแล้ว`:`▶ เริ่มเตรียม <b>${j.records.length}</b> เอกสาร · ผู้ตรวจสอบ <b>${esc(check)}</b>`);
-  if(!j||!j.records.length)return;pushCheck(check);docs.forEach(d=>WSEL.delete(d));
+async function sfGo(btn){const S=WSTART,el=$('#sfPrep'),prep=el.value.replace(/\s+/g,' ').trim(),docs=[...S.sel];if(!docs.length)return;
+  if(!prep){el.classList.add('err');$('#sfErr').textContent='กรุณาพิมพ์ชื่อผู้จัดเตรียม';el.focus();shakeEl(el);return}closePop();
+  const j=await whCall(btn,S.edit?'whPeople':'whStart',{docNos:docs,prep},j=>S.edit?`แก้ไขชื่อผู้จัดเตรียม <b>${j.records.length}</b> รายการแล้ว`:`▶ เริ่มเตรียม <b>${j.records.length}</b> เอกสาร · ผู้จัดเตรียม <b>${esc(prep)}</b> · ผู้ตรวจสอบ <b>${esc(ME.nickname)}</b>`);
+  if(!j||!j.records.length)return;pushPrep(prep);docs.forEach(d=>WSEL.delete(d));
   const back=S.back,one=docs.length===1?docs[0]:null;WSTART=null;if(!S.edit&&WTAB==='wait'){WTAB='prog';renderWH(true)}
   if(back||one){openDoc(back||one)}else closeOverlays()}
 
@@ -3174,14 +3180,14 @@ $('#whMineL').onclick=()=>{WMINE=!WMINE;renderWH()};
 const inWD=()=>(WDOC||WSTART)&&$('#modal').classList.contains('wd')&&$('#modal').classList.contains('on');
 $('#modal').addEventListener('input',e=>{if(!inWD())return;const el=e.target;
   if(el.dataset.wf){wdSet(WDOC,el.dataset.wf,el.value);el.classList.remove('err');const d=$('#modal [data-a=save]');if(d)d.disabled=!WD[WDOC];const ds=$('#modal .wd-dirty');if(!ds&&WD[WDOC]){const sp=$('#modal .whm-f .sp');if(sp)sp.insertAdjacentHTML('afterend','<span class="hint wd-dirty">● มีข้อมูลที่ยังไม่บันทึก</span>')}else if(ds&&!WD[WDOC])ds.remove();return}
-  if(WSTART&&el.id==='sfPrep')WSTART.prep=el.value;if(WSTART&&el.id==='sfCheck'){WSTART.check=el.value;el.classList.remove('err');$('#sfErr').textContent=''}});
+  if(WSTART&&el.id==='sfPrep'){WSTART.prep=el.value;el.classList.remove('err');$('#sfErr').textContent=''}});
 $('#modal').addEventListener('change',e=>{if(!inWD())return;const el=e.target;
   if(el.dataset.up){const f=el.files[0];el.value='';if(f)addImg(WDOC,+el.dataset.up,f);return}
   if(!WSTART)return;
   if(el.dataset.all!==undefined){$$('#modal [data-sel]').forEach(c=>{c.checked=el.checked;el.checked?WSTART.sel.add(c.dataset.sel):WSTART.sel.delete(c.dataset.sel)});return sfSum()}
   if(el.dataset.sel){el.checked?WSTART.sel.add(el.dataset.sel):WSTART.sel.delete(el.dataset.sel);sfSum()}});
 $('#modal').addEventListener('keydown',e=>{if(!inWD()||e.key!=='Enter')return;
-  if(WSTART&&(e.target.id==='sfCheck'||e.target.id==='sfPrep')&&!(POP.el&&POP.el.classList.contains('on')&&POP.hi>=0)){e.preventDefault();const b=$('#modal [data-a=go]');b&&!b.disabled&&b.click()}});
+  if(WSTART&&e.target.id==='sfPrep'){e.preventDefault();const b=$('#modal [data-a=go]');b&&!b.disabled&&b.click()}});
 $('#modal').addEventListener('click',async e=>{if(!inWD())return;const t=e.target;
   const f=t.closest('[data-fill]');if(f){const el=$('#'+f.dataset.fill);el.value=f.dataset.v;el.dispatchEvent(new Event('input',{bubbles:true}));closePop();el.focus();return}
   const z=t.closest('[data-zoom]');if(z)return zoomImg(z.src);
@@ -3248,7 +3254,7 @@ function openMe(){const t=todayISO(),mine=R.filter(r=>(r.whPrep===ME.emp||r.whCh
   const dn=mine.filter(r=>(r.whTime||'').startsWith(t)),pg=mine.filter(r=>r.status==='กำลังเตรียม');
   $('#modal').className='modal whm pme';$('#modal').innerHTML=`<div class="pme-h"><span class="av">${esc((ME.nickname||'?').slice(0,1))}</span><b>${esc(ME.nickname)}</b><span>${esc(ME.name||'')}</span><small>${esc((ROLES[ME.role]||{}).label||ME.role)} · ${esc(ME.dep||'')} · EMP ${esc(ME.emp)}</small></div>
    <div class="pme-st"><div><b>${pg.length}</b><span>กำลังเตรียม</span></div><div><b>${dn.filter(r=>r.status==='Complete').length}</b><span>เสร็จวันนี้</span></div><div><b>${dn.filter(r=>r.status==='No stock').length}</b><span>No stock วันนี้</span></div></div>
-   <div class="pme-l"><button data-m="refresh">🔄 อัปเดตข้อมูลล่าสุด <small>${esc($('#syncT').textContent)}</small></button><button data-m="tk">📋 ติดตามงานทั้งหมด</button><button data-m="out" class="bad">🚪 ออกจากระบบ</button></div>
+   <div class="pme-l"><button data-m="refresh">🔄 อัปเดตข้อมูลล่าสุด <small>${esc($('#syncT').textContent)}</small></button><button data-m="out" class="bad">🚪 ออกจากระบบ</button></div>
    <button class="btn ghost pme-x" data-m="x">ปิด</button>`;openModal();
   $('#modal').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||!$('#modal').classList.contains('pme'))return;const m=b.dataset.m;closeOverlays();$('#modal').onclick=null;
     if(m==='refresh')refresh(false);if(m==='tk')go('tk');if(m==='out')$('#btnOut').click()}}
