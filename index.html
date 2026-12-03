@@ -1240,6 +1240,79 @@ em.qa{background:var(--qa1);color:var(--qa)}em.wh{background:var(--o1);color:var
   .tkc-seg{width:100%}}
 .tk-tool .tk-q .in{padding-left:34px}
 .tki .m code{align-self:flex-start;padding:0 6px}
+/* ================= WH ตามเลขที่เอกสาร ================= */
+.wh-docs{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;padding-bottom:70px}
+.dc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px 10px;display:flex;flex-direction:column;gap:5px;cursor:pointer;position:relative;box-shadow:var(--sh1);border-top:4px solid var(--c,#C9D6EA);transition:transform .2s var(--ease),box-shadow .2s,border-color .2s;outline:none;min-width:0}
+.dc.st-w{--c:var(--o4)}.dc.st-p{--c:#7B55E6}.dc.st-c{--c:var(--ok)}.dc.st-x{--c:var(--bad)}
+.dc:hover,.dc:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px rgba(10,30,60,.11)}
+.dc.sel{background:#FFF8F1;border-color:var(--o3);box-shadow:0 0 0 2px rgba(243,112,33,.25)}
+.dc.ani{animation:fadeUp .4s var(--ease) both;animation-delay:calc(var(--i,0)*.03s)}
+.dc-h{display:flex;align-items:center;gap:7px;min-width:0}.dc-h .sp{flex:1}
+.dc-no{font-size:18px;font-weight:600;color:var(--n8);letter-spacing:.3px;font-variant-numeric:tabular-nums}
+.dc-t{font-size:12px;color:var(--muted)}
+.dc-ck{margin-right:2px}
+.dc-so{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dc-so b{color:var(--n7);font-weight:500}.dc-so span{color:var(--text)}
+.dc-mat{display:flex;flex-direction:column;min-width:0}.dc-mat code{align-self:flex-start;font-size:12px;color:var(--n7);background:var(--n05);border-radius:6px;padding:0 6px}
+.dc-mat span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-q{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}.dc-q>b{font-size:20px;color:var(--n8);font-weight:600}.dc-q>small{color:var(--muted);margin-left:-5px}
+.dc-q .sl{font-size:12.5px;color:var(--n6);font-weight:500}.dc-q .ic{font-size:11.5px;background:var(--n05);border-radius:6px;padding:0 6px;color:var(--n7)}
+.dc-q .wq{font-style:normal;font-size:11.5px;background:#FFF3DF;color:#A86A12;border-radius:6px;padding:0 7px}
+.dc-rm{font-size:12.5px;color:#9A4A12;background:#FFF6EE;border-radius:8px;padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-qa{font-size:12px;color:var(--qa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-f{display:flex;align-items:center;gap:8px;border-top:1px dashed var(--line);padding-top:7px;margin-top:2px;min-height:34px}
+.dc-f .sp{flex:1}.dc-f .pp{font-size:12px;color:var(--n6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dc-f .ph{font-size:12px;padding:1px 8px;border-radius:8px;background:#FDECEC;color:#C23B3B;white-space:nowrap}.dc-f .ph.ok{background:var(--ok1);color:#0B7A50}
+.dc-f .dr{font-size:11.5px;color:var(--o5);white-space:nowrap}
+.wh-sel{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);z-index:36;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;border-radius:16px;background:var(--n8);color:#fff;box-shadow:0 18px 40px rgba(6,20,45,.35);transition:transform .35s var(--ease);width:max-content;max-width:94vw;flex-wrap:wrap}
+.wh-sel.on{transform:translate(-50%,0)}.wh-sel b{font-size:18px;color:var(--o3)}.wh-sel span{font-size:13px;color:#C2D0E4}.wh-sel .sp{flex:1;min-width:8px}
+.wh-sel .btn.ghost{color:#DCE6F5;border-color:rgba(255,255,255,.2)}.wh-sel .btn.ghost:hover{background:rgba(255,255,255,.1)}
+/* sheet */
+.wd-h .lb{background:none;border:0;padding:0;color:#A9BCD8;margin:0}
+.wd-no{font-size:26px;font-weight:600;letter-spacing:.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.2}
+.wd-no .tag{font-size:12px}
+.wd-nav{display:flex;align-items:center;gap:4px;flex:none}.wd-nav small{font-size:12px;color:#A9BCD8;min-width:38px;text-align:center}
+.wd-nav button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer;line-height:1}
+.wd-nav button:disabled{opacity:.3;cursor:default}
+.wd-mat{display:flex;align-items:center;gap:10px;margin:16px 22px 0;padding:12px 14px;border-radius:14px;background:var(--n05);flex-wrap:wrap}
+.wd-mat code{font-size:13px;color:var(--n7);background:#fff;border-radius:7px;padding:2px 8px}.wd-mat span{flex:1;min-width:180px;font-size:14px;color:var(--text)}
+.wd-mat b{font-size:24px;color:var(--n8);font-weight:600}.wd-mat b small{font-size:12px;color:var(--muted);font-weight:300}
+.wd-info{margin-top:10px}
+.whm .wd-qa{margin:8px 22px 0}
+.wd-wait{margin:14px 22px 0;padding:14px 16px;border-radius:14px;background:var(--o1);color:#8A4210;font-size:13.5px;border:1px dashed var(--o3)}
+.wd-sec{margin:16px 22px 0}.wd-sec h4{margin:0 0 10px;font-size:14px;color:var(--n8);font-weight:500;display:flex;align-items:center;gap:8px}
+.wd-sec h4 .lnk{margin-left:auto;font-weight:400;font-size:12.5px}
+.wd-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.wd-g .ef.w{grid-column:1/-1}
+.wd-g .ef label em{background:none;color:var(--muted2);padding:0}
+.wq-in{display:flex;gap:6px}.wq-in .in{flex:1;min-width:0}.wq-in .ech{white-space:nowrap}
+.ef .in:disabled{background:#F6F8FB;color:var(--n7);border-style:dashed}
+.wd-ph{margin-top:8px}
+.ph-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ph-h b{font-weight:500;color:var(--n8)}
+.ph-h span{font-size:12px;padding:1px 9px;border-radius:8px}.ph-h .need{background:#FDECEC;color:#C23B3B}.ph-h .ok{background:var(--ok1);color:#0B7A50}.ph-h .lnk{margin-left:auto}
+.ph-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ph-s{position:relative;border-radius:14px;aspect-ratio:4/3;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.ph-s.add{border:2px dashed #C9D4E4;background:#F8FAFD;cursor:pointer;transition:all .2s}.ph-s.add:hover{border-color:var(--o4);background:var(--o1)}
+.ph-s.add .ph-i{font-size:30px}.ph-s.add b{font-size:13.5px;color:var(--n7);font-weight:500}.ph-s.add small{font-size:11.5px;color:var(--muted)}
+.ph-s.none{border:1px dashed var(--line);color:var(--muted2)}
+.ph-s.ld{background:var(--n05)}.ph-s.ld small{color:var(--muted)}
+.ph-s.has{background:#0B2244}.ph-s.has img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.ph-s.new{box-shadow:0 0 0 3px rgba(243,112,33,.45)}
+.ph-b{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:4px;padding:6px 8px;background:linear-gradient(0deg,rgba(6,20,45,.85),rgba(6,20,45,0));color:#fff}
+.ph-b span{flex:1;font-size:11.5px;text-align:left}.ph-b em{font-style:normal;color:var(--o3)}
+.ph-b button{width:28px;height:28px;border-radius:8px;border:0;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;font-size:14px}.ph-b button:hover{background:rgba(255,255,255,.32)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid #D6DEEA;border-top-color:var(--o5);animation:spin 1s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.zoom{position:fixed;inset:0;z-index:90;background:rgba(6,14,28,.88);display:grid;place-items:center;cursor:zoom-out;animation:fadeIn .2s}
+.zoom img{max-width:94vw;max-height:92vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.zoom button{position:fixed;top:16px;right:16px;width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;cursor:pointer}
+@keyframes fadeIn{from{opacity:0}}
+.dr-imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dr-imgs figure{margin:0;border-radius:12px;overflow:hidden;background:var(--n05)}.dr-imgs img{width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;display:block}
+.dr-imgs figcaption{display:flex;align-items:center;justify-content:space-between;font-size:12px;padding:5px 8px;color:var(--muted)}
+@media(max-width:760px){.wd-g{grid-template-columns:1fr 1fr}.wd-no{font-size:22px}}
+@media(max-width:600px){.wh-docs{grid-template-columns:minmax(0,1fr)}.wd-g{grid-template-columns:1fr}.ph-g{gap:8px}.wd-mat,.wd-sec,.wd-wait{margin-left:14px;margin-right:14px}
+  .wd-nav small{display:none}.whm-f .btn.bad,.whm-f .btn.ok{flex:1 1 auto}}
+.dc-h{flex-wrap:wrap;row-gap:4px}.dc-no{white-space:nowrap}
+.wd-ph .lnk,.wd-sec h4 .lnk{border:0;background:none;color:var(--n5);cursor:pointer;font:inherit;font-size:12.5px;padding:2px 4px}
 
 </style>
 </head>
@@ -1413,13 +1486,14 @@ em.qa{background:var(--qa1);color:var(--qa)}em.wh{background:var(--o1);color:var
         <div class="card wh-tool fx">
           <div class="seg" id="whTabs"><button data-t="wait" class="on">รอเตรียม <b id="whN1"></b></button><button data-t="prog">กำลังเตรียม <b id="whN2"></b></button><button data-t="done">เสร็จวันนี้ <b id="whN3"></b></button></div>
           <div class="wh-tf">
-            <div class="wh-q"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="whSearch" placeholder="ค้นหา SO / ลูกค้า / Material / Sloc / ชื่อคน"></div>
+            <div class="wh-q"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="whSearch" placeholder="พิมพ์ / สแกนเลขที่เอกสาร แล้วกด Enter · หรือค้นหา SO / Material / ลูกค้า" autocomplete="off"></div>
             <select class="in" id="whDue"><option value="">ทุกวันขึ้นของ</option><option value="late">เลยกำหนด</option><option value="today">ขึ้นวันนี้</option><option value="tmr">พรุ่งนี้</option><option value="later">หลังจากนั้น</option></select>
             <label class="wh-mine" id="whMineL"><span class="tg" id="whMine"></span>งานของฉัน</label>
           </div>
           <div class="fac-chips" id="whFac" hidden></div>
         </div>
-        <div class="wh-board" id="whList"></div>
+        <div class="wh-board wh-docs" id="whList"></div>
+        <div class="wh-sel" id="whSel"></div>
       </section>
 
       <!-- ================= TRACK ================= -->
@@ -1658,7 +1732,7 @@ $('#btnOut').onclick=async()=>{if(!await uiConfirm('ออกจากระบ�
 
 /* ================= nav / shell ================= */
 let curView='sv';
-const PAGES={sv:['สร้างใบสั่งงาน','บันทึกข้อมูลจาก SAP แล้วส่งให้ QA / Warehouse'],qa:['QA คัดสภาพ','ตรวจสภาพสินค้าก่อนส่ง Warehouse จัดเตรียม'],wh:['Warehouse','จัดเตรียมสินค้าตามใบสั่งงาน — เรียงตามวันขึ้นของ'],tk:['ติดตามงาน','สถานะใบสั่งงานทุกขั้นตอน'],us:['ผู้ใช้งาน','จัดการผู้ใช้และบทบาท']};
+const PAGES={sv:['สร้างใบสั่งงาน','บันทึกข้อมูลจาก SAP แล้วส่งให้ QA / Warehouse'],qa:['QA คัดสภาพ','ตรวจสภาพสินค้าก่อนส่ง Warehouse จัดเตรียม'],wh:['Warehouse','จัดเตรียมตามเลขที่เอกสาร · บันทึกผลและแนบรูป'],tk:['ติดตามงาน','สถานะใบสั่งงานทุกขั้นตอน'],us:['ผู้ใช้งาน','จัดการผู้ใช้และบทบาท']};
 function navDefs(){return [
   {v:'sv',t:'สร้างใบสั่งงาน',ic:'doc',show:has('create'),n:()=>L.length},
   {v:'qa',t:'QA คัดสภาพ',ic:'qa',show:ME.group==='QA',n:()=>cnt('รอ QA')},
@@ -2697,7 +2771,7 @@ async function undoQA(doc){if(!await uiConfirm('ย้อนผล QA?',`เอ�
 $('#qaSearch').addEventListener('input',()=>renderQA(true));$('#qaType').addEventListener('change',()=>renderQA(true));
 
 /* ================= Warehouse ================= */
-let WTAB='wait',WMINE=false,WHD={},WSTAFF=[],WFAC='',WSH=null,WHCTX=null;   // WSH = หน้าต่างรายละเอียดที่เปิดอยู่ {k,mode:'d'|'s'|'e',sel:Set}
+let WTAB='wait',WMINE=false,WSTAFF=[],WFAC='',WSH=null,WHCTX=null;   // WSH = หน้าต่างรายละเอียดที่เปิดอยู่ {k,mode:'d'|'s'|'e',sel:Set}
 /** โรงงาน / สาย จาก Sloc (ชีท Factory) */
 const facOf=r=>(D.fac[String(r.sloc||'').trim().toUpperCase()]||[])[0]||'';
 const divOf=r=>(D.fac[String(r.sloc||'').trim().toUpperCase()]||[])[1]||'';
@@ -2725,15 +2799,6 @@ const LASTCHK='svwh_lastchk';
 function lastChecks(){try{return JSON.parse(localStorage.getItem(LASTCHK)||'[]')}catch(e){return []}}
 function pushCheck(n){if(!n)return;try{localStorage.setItem(LASTCHK,JSON.stringify([n,...lastChecks().filter(x=>x!==n)].slice(0,4)))}catch(e){}}
 
-/** ทุกใบงาน (SO + ลูกค้า + วันขึ้นของ + โรงงาน) ที่ยังเปิดอยู่หรือเสร็จวันนี้ */
-function whAll(){const g={};R.filter(r=>(whOpen(r)||whDoneToday(r))&&whRec(r)).forEach(r=>{(g[whKey(r)]=g[whKey(r)]||[]).push(r)});
-  Object.values(g).forEach(x=>x.sort((a,b)=>(+a.item||0)-(+b.item||0)));return g}
-const whGroup=k=>{const g=[];R.forEach(r=>{if((whOpen(r)||whDoneToday(r))&&whMine(r)&&whKey(r)===k)g.push(r)});return g.length?g.sort((a,b)=>(+a.item||0)-(+b.item||0)):null};
-function whGroups(){const q=$('#whSearch').value.trim().toLowerCase(),d=$('#whDue').value;
-  const want=x=>WTAB==='done'?x.some(whDoneToday):x.some(r=>r.status===(WTAB==='prog'?'กำลังเตรียม':'รอเตรียม'));
-  const gs=Object.values(whAll()).filter(x=>want(x)&&x.some(r=>whQ(r,q))&&whDueOk(x[0],d)&&(!WMINE||x.some(isMineWH)));
-  if(WTAB==='done'){const lt=x=>x.reduce((m,r)=>r.whTime>m?r.whTime:m,'');return gs.sort((a,b)=>lt(b).localeCompare(lt(a)))}
-  return gs.sort((a,b)=>(a[0].shipDate||'9').localeCompare(b[0].shipDate||'9')||docSort(a[0].docNo).localeCompare(docSort(b[0].docNo)))}
 function renderWHKpis(){const t=todayISO(),op=R.filter(r=>whOpen(r)&&whRec(r)),dn=R.filter(r=>whDoneToday(r)&&whRec(r));
   const K=[['late','เลยกำหนด',op.filter(r=>r.shipDate&&r.shipDate<t).length,'bad',()=>{WTAB='wait';$('#whDue').value='late'}],
     ['today','ขึ้นของวันนี้',op.filter(r=>r.shipDate===t).length,'o',()=>{WTAB='wait';$('#whDue').value='today'}],
@@ -2753,113 +2818,145 @@ function renderWHFac(){const box=$('#whFac'),all=R.filter(r=>(whOpen(r)||whDoneT
 const uniq=a=>[...new Set(a.filter(Boolean))];
 const whStat=g=>{const w=g.filter(x=>x.status==='รอเตรียม'),p=g.filter(x=>x.status==='กำลังเตรียม'),c=g.filter(x=>x.status==='Complete').length,ns=g.filter(x=>x.status==='No stock').length;
   return {w,p,c,ns,fin:c+ns,pr:Math.round((c+ns)/g.length*100),pc:g.reduce((s,x)=>s+(+x.qty||0),0)}};
-/** การ์ดงาน 1 ใบ บนบอร์ด */
-function jobCard(g,i,ani){const r=g[0],k=whKey(r),S=whStat(g),act=g.filter(x=>x.status!=='รอเตรียม'&&(x.whPrep||x.whCheck)),
-    asg=uniq(S.w.map(x=>x.whPrep&&x.prepBy)),prep=uniq(act.map(x=>x.prepBy)),chk=uniq(act.map(x=>x.checkBy)),
-    mats=uniq(g.map(x=>x.material)),st=!S.w.length&&!S.p.length?'st-d':S.p.length?'st-p':'st-w';
-  const btn=WTAB==='done'||(!S.w.length&&!S.p.length)?`<button class="btn sm ghost" data-a="view">ดูรายละเอียด</button>`
-    :`<button class="btn sm ghost" data-a="view">ดูรายละเอียด</button>${canWH()&&S.w.length&&(WTAB!=='prog'||!S.p.length)?`<button class="btn sm pri" data-a="start">▶ เริ่มเตรียมงาน${S.w.length<g.length?` (${S.w.length})`:''}</button>`
-      :canWH()&&S.p.length?`<button class="btn sm ok" data-a="view">✓ บันทึกผล (${S.p.length})</button>`:''}`;
-  return `<article class="jc ${st} ${ani?'ani':''}" style="--i:${Math.min(i,14)}" data-k="${esc(k)}" tabindex="0">
-    <div class="jc-h"><span class="jc-so">SO ${esc(r.so)}</span>${facTag(r)}<span class="sp"></span><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span></div>
-    <div class="jc-cu" title="${esc(r.custName)}">${esc(r.custName)}</div>
-    <div class="jc-m"><span><b>${g.length}</b> รายการ</span><span><b>${fmtN(S.pc)}</b> PC.</span>${r.team?`<span>${esc(r.team)}</span>`:''}${g.some(x=>x.qaReq==='YES')?'<span class="qa-b">QA ✓</span>':''}</div>
-    <div class="jc-mat">${mats.slice(0,3).map(m=>`<code>${esc(m)}</code>`).join('')}${mats.length>3?`<em>+${mats.length-3}</em>`:''}</div>
-    ${prep.length||chk.length?`<div class="jc-pp"><span title="ผู้จัดเตรียม">👷 <b>${esc(prep.join(', ')||'-')}</b></span><span title="ผู้ตรวจสอบ">🔍 <b>${esc(chk.join(', ')||'-')}</b></span></div>`
-      :asg.length?`<div class="jc-pp asg"><span>📌 มอบหมาย <b>${esc(asg.join(', '))}</b></span></div>`:''}
-    <div class="jc-pr"><div class="wh-bar"><i style="width:${S.pr}%"></i></div><small>${S.fin}/${g.length}${S.p.length?` · <span class="ip">กำลังเตรียม ${S.p.length}</span>`:''}${S.ns?` · <span class="ns">No stock ${S.ns}</span>`:''}</small></div>
-    <div class="jc-f">${btn}</div></article>`}
+/* ---- รายการตามเลขที่เอกสาร ---- */
+let WSEL=new Set(),WDOC=null,WLIST=[],WD={},IMGC={},WSTART=null;   // WD = ข้อมูลที่กรอกแต่ยังไม่บันทึก · IMGC = รูปที่โหลดแล้ว
+const WH_ST={wait:'รอเตรียม',prog:'กำลังเตรียม'};
+const whTabOk=r=>WTAB==='done'?whDoneToday(r):r.status===WH_ST[WTAB];
+function whList(){const q=$('#whSearch').value.trim().toLowerCase(),d=$('#whDue').value;
+  const L2=R.filter(r=>whRec(r)&&whTabOk(r)&&(!q||whQ(r,q)||String(r.whHeat||'').toLowerCase().includes(q))&&whDueOk(r,d)&&(!WMINE||isMineWH(r)));
+  return WTAB==='done'?L2.sort((a,b)=>(b.whTime||'').localeCompare(a.whTime||'')):L2.sort((a,b)=>(a.shipDate||'9').localeCompare(b.shipDate||'9')||docSort(a.docNo).localeCompare(docSort(b.docNo)))}
+const imgN=r=>+r.whImg||0;
+function docCard(r,i,ani){const st=r.status,sel=WSEL.has(r.docNo),w=st==='รอเตรียม',p=st==='กำลังเตรียม',dr=WD[r.docNo];
+  const cls=w?'st-w':p?'st-p':st==='Complete'?'st-c':'st-x';
+  const btn=!canWH()?'':w?`<button class="btn sm pri" data-a="start">▶ เริ่ม</button>`:p?`<button class="btn sm ok" data-a="open">📝 บันทึกผล</button>`:'';
+  return `<article class="dc ${cls} ${sel?'sel':''} ${ani?'ani':''}" style="--i:${Math.min(i,14)}" data-doc="${esc(r.docNo)}" tabindex="0">
+   <div class="dc-h">${w&&canWH()?`<label class="ck dc-ck" title="เลือก"><input type="checkbox" data-sel ${sel?'checked':''}><i></i></label>`:''}<span class="dc-no">${esc(r.docNo)}</span>${stTag(st)}<span class="sp"></span>${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="dc-t">${fmtDT(r.whTime).slice(9)}</span>`}</div>
+   <div class="dc-so">SO <b>${esc(r.so)}</b> / ${esc(r.item||'-')} · <span>${esc(r.custName)}</span></div>
+   <div class="dc-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div>
+   <div class="dc-q"><b>${fmtN(r.qty)}</b><small>PC.</small>${r.whQty!==''&&r.whQty!=null&&String(r.whQty)!==String(r.qty)?`<em class="wq">จ่ายจริง ${fmtN(r.whQty)}</em>`:''}${facTag(r)}<span class="sl">${esc(r.sloc||'-')}</span>${r.itemCat?`<span class="ic">${esc(r.itemCat)}</span>`:''}${r.grade?`<span class="ic">${esc(r.grade)}</span>`:''}</div>
+   ${r.remark?`<div class="dc-rm" title="${esc(r.remark)}">💬 ${esc(r.remark)}</div>`:''}${r.qaRemark?`<div class="dc-qa">QA: ${esc(r.qaRemark)}</div>`:''}
+   <div class="dc-f">${r.startTime||r.whPrep?`<span class="pp">${r.startTime?`👷 ${esc(r.prepBy||'-')} · 🔍 ${esc(r.checkBy||'-')}`:`📌 ${esc(r.prepBy)}`}</span>`:'<span class="pp mut">ยังไม่เริ่ม</span>'}
+     ${!w?`<span class="ph ${imgN(r)?'ok':''}">📷 ${imgN(r)}/2</span>`:''}${dr?'<span class="dr" title="มีข้อมูลที่ยังไม่บันทึก">● ร่าง</span>':''}<span class="sp"></span>${btn}</div></article>`}
 function renderWH(fromSync){if(!ME||!has('whView'))return;renderWHKpis();renderWHFac();
   $('#whN1').textContent=R.filter(r=>r.status==='รอเตรียม'&&whRec(r)).length;$('#whN2').textContent=R.filter(r=>r.status==='กำลังเตรียม'&&whRec(r)).length;$('#whN3').textContent=R.filter(r=>whDoneToday(r)&&whRec(r)).length;
   $$('#whTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===WTAB));$('#whMine').classList.toggle('on',WMINE);$('#whMineL').hidden=!canWH();
-  const gs=whGroups();
-  $('#whList').innerHTML=gs.length?gs.map((g,i)=>jobCard(g,i,!fromSync)).join('')
+  const ls=whList();WLIST=ls.map(r=>r.docNo);[...WSEL].forEach(d=>{const r=rec(d);if(!r||r.status!=='รอเตรียม'||WTAB!=='wait')WSEL.delete(d)});
+  $('#whList').innerHTML=ls.length?ls.map((r,i)=>docCard(r,i,!fromSync)).join('')
     :`<div class="empty wh-empty">${ic(WTAB==='done'?'wh':'ok')}<div>${WMINE?'ไม่มีงานของคุณในหมวดนี้':WTAB==='prog'?'ไม่มีงานที่กำลังเตรียม':WTAB==='done'?'ยังไม่มีงานที่เสร็จวันนี้':'ไม่มีงานรอเตรียม 🎉'}</div></div>`;
-  if(WSH&&$('#modal').classList.contains('on')&&$('#modal').classList.contains('whm')&&WSH.mode==='d')renderWHSheet(true)}
+  renderWHSel();
+  if(WDOC&&$('#modal').classList.contains('on')&&$('#modal').classList.contains('wd'))renderDoc(true)}
+function renderWHSel(){const b=$('#whSel'),n=WSEL.size;b.classList.toggle('on',n>0&&curView==='wh');if(!n)return;
+  b.innerHTML=`<b>${n}</b><span>เอกสารที่เลือก</span><span class="sp"></span>${canWHSup()?`<button class="btn sm ghost" data-b="assign">${ic('us')}มอบหมาย</button>`:''}<button class="btn sm ghost" data-b="print">🖨 พิมพ์</button><button class="btn sm pri" data-b="start">▶ เริ่มเตรียมงาน (${n})</button><button class="btn sm ghost x" data-b="clr" title="ยกเลิกการเลือก">✕</button>`}
+$('#whSel').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const a=b.dataset.b,ds=[...WSEL];
+  if(a==='clr'){WSEL.clear();return renderWH(true)}
+  if(a==='print')return printPick(ds.map(rec).filter(Boolean));
+  if(a==='start')return openStart(ds);
+  if(a==='assign'){const st=staffFor(rec(ds[0]));return openList(b,[{v:'',t:'— ไม่ระบุ (ใครในโรงงานก็หยิบได้) —'},...st.map(s=>({v:s.emp,t:s.nickname+(ROLE_SH[s.role]?` (${ROLE_SH[s.role]})`:''),sub:s.dep}))],
+    it=>whCall(b,'whAssign',{docNos:ds,emp:it.v},j=>it.v?`มอบหมาย ${j.records.length} รายการให้ <b>${esc(it.t)}</b> แล้ว`:'ยกเลิกการมอบหมายแล้ว'),220)}});
 
-/* ---- หน้าต่างรายละเอียดงาน ---- */
-function openWHSheet(k,mode,docs){const g=whGroup(k);if(!g)return;closePop();WSH={k,mode:mode||'d',sel:new Set(docs||[])};WHCTX=g[0];
-  $('#modal').className='modal wide whm';renderWHSheet();openModal()}
-function renderWHSheet(keep){if(!WSH)return;const g=whGroup(WSH.k);if(!g){closeOverlays();return}WHCTX=g[0];
-  if(WSH.mode==='d')return renderWHDetail(g,keep);renderStartForm(g)}
-const whHead=(r,title)=>`<div class="whm-h"><div class="whm-t">${title?`<small>${title}</small>`:''}<div class="whm-so">SO ${esc(r.so)} ${facTag(r)}${divOf(r)?`<span class="fac-d">${esc(divOf(r))}</span>`:''}</div>
-  <div class="whm-cu">${esc(r.custName)} <span>(${esc(r.custCode)})</span></div></div><button class="whm-x" data-a="close" title="ปิด (Esc)">✕</button></div>`;
-function whItem(x,i,keep,one){const st=x.status,ro=!canWH();let s='',a='';
-  if(st==='รอเตรียม'){s=`<div class="wst">${stTag(st)}${x.whPrep?`<span class="who-chip">📌 มอบหมาย: <b>${esc(x.prepBy)}</b></span>`:''}</div>`;if(!ro)a=`<button class="btn sm pri" data-act="start">▶ เริ่ม</button>`}
-  else if(st==='กำลังเตรียม'){s=`<div class="wst"><input class="in" data-rm placeholder="เลข Coil/Heat ที่จ่าย · จำนวนจริง · ตำแหน่งกอง" value="${esc(WHD[x.docNo]||'')}" ${ro?'disabled':''}><span class="hint">👷 <b>${esc(x.prepBy||'-')}</b> · 🔍 <b>${esc(x.checkBy||'-')}</b> · เริ่ม ${fmtDT(x.startTime).slice(9)}</span></div>`;
-    if(!ro)a=`<button class="btn sm ok" data-act="done">✓ เสร็จ</button><button class="btn sm bad" data-act="nostock">✕ No stock</button>`}
-  else{s=`<div class="wst">${stTag(st)}<span class="hint">${fmtDT(x.whTime).slice(9)} · 👷 ${esc(x.prepBy||'-')} · 🔍 ${esc(x.checkBy||'-')}</span>${x.whRemark?`<div class="wr">${esc(x.whRemark)}</div>`:''}</div>`;if(canWHSup())a=`<button class="btn xs ghost" data-act="undo">↺ ย้อน</button>`}
-  if(canWHSup()&&st==='กำลังเตรียม')a+=`<button class="btn xs ghost" data-act="undo" title="กลับไปรอเตรียม">↺</button>`;
-  return `<div class="qi wi s-${({'รอเตรียม':'w','กำลังเตรียม':'p','Complete':'c','No stock':'x'})[st]||''} ${keep?'':'fx'}" style="--i:${Math.min(i,12)}" data-doc="${esc(x.docNo)}">
-    <div class="mt"><div><code>${esc(x.material)}</code> ${esc(x.desc)}</div><div class="sub"><span>Item ${esc(x.item)}</span>·<span class="sl">Sloc ${esc(x.sloc||'-')}</span>${x.itemCat?`·<span>${esc(x.itemCat)}</span>`:''}${x.grade?`·<span>${esc(x.grade)}</span>`:''}${x.batch?`·<span>Batch ${esc(x.batch)}</span>`:''}<span class="dn">${esc(x.docNo)}</span></div>
-      ${x.qaRemark?`<div class="qa-n">QA: ${esc(x.qaRemark)}</div>`:''}${!one&&x.remark?`<div class="rm-n">Remark: ${esc(x.remark)}</div>`:''}</div>
-    <div class="qty">${fmtN(x.qty)}<small>PC.</small></div>${s}<div class="acts">${a}</div></div>`}
-function renderWHDetail(g,keep){const box=$('#modal');
-  const ae=document.activeElement,fd=ae&&ae.closest&&ae.closest('#modal .qi')?ae.closest('.qi').dataset.doc:null,caret=fd&&ae.selectionStart!=null?ae.selectionStart:0,
-    sc=keep&&$('.whm-b',box)?$('.whm-b',box).scrollTop:0;
-  const r=g[0],S=whStat(g),rs=uniq(g.map(x=>x.remark)),one=rs.length<=1,act=g.filter(x=>x.status!=='รอเตรียม'),
-    prep=uniq(act.map(x=>x.prepBy)),chk=uniq(act.map(x=>x.checkBy)),st0=act.map(x=>x.startTime).filter(Boolean).sort()[0],qaBy=uniq(g.map(x=>x.qaBy));
-  const oth=(()=>{const o={};R.filter(x=>gkey(x)===gkey(r)&&(facOf(x)||'?')!==(facOf(r)||'?')&&(whOpen(x)||whDoneToday(x))).forEach(x=>{const f=facOf(x)||'ไม่ระบุ';o[f]=o[f]||[0,0];o[f][0]++;if(!whOpen(x))o[f][1]++});
-      const k=Object.keys(o);return k.length?`<div class="wh-oth">ใบเดียวกันมีของโรงงานอื่นด้วย: ${k.map(f=>`<span>🏭 ${esc(f)} เสร็จ ${o[f][1]}/${o[f][0]}</span>`).join('')}</div>`:''})();
-  box.innerHTML=whHead(r)+`<div class="whm-b">
-    <div class="whm-info">
-      <div><small>วันขึ้นของ</small><b>${r.shipDate?fmtThai(r.shipDate):'-'}</b><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span></div>
-      <div><small>สั่งโดย</small><b>${esc(r.creator||'-')}</b><span>${esc(r.team||'-')} · ${fmtDT(r.svTime)}</span></div>
-      <div><small>จำนวน</small><b>${g.length} รายการ</b><span>${fmtN(S.pc)} PC.</span></div>
-      <div><small>QA</small><b>${g.some(x=>x.qaReq==='YES')?esc(qaBy.join(', ')||'รอ QA'):'ไม่ต้องตรวจ'}</b><span>${g.some(x=>x.qaReq==='YES')?'ผ่าน QA แล้ว':'—'}</span></div>
+/* ---- หน้าต่างเอกสาร ---- */
+function openDoc(doc){const r=rec(doc);if(!r)return;closePop();WDOC=doc;WHCTX=r;WSTART=null;$('#modal').className='modal whm wd';renderDoc();openModal();loadImgs(doc)}
+async function loadImgs(doc,force){const r=rec(doc);if(!r||(!force&&(IMGC[doc]||!imgN(r))))return;
+  try{const j=await api('whImgs',{docNos:[doc]});IMGC[doc]=(j.imgs&&j.imgs[doc])||[];if(WDOC===doc&&$('#modal').classList.contains('wd'))renderDoc(true);if(DRDOC===doc)drImgs(doc)}catch(e){if(e.code!=='AUTH')toast('โหลดรูปไม่ได้: '+esc(e.message),'bad')}}
+/** รูปที่แสดง = รูปที่บันทึกแล้ว + ที่เพิ่ง/ลบ (ยังไม่บันทึก) */
+function docImgs(doc){const sv={};(IMGC[doc]||[]).forEach(x=>sv[x.no]=x);const im=(WD[doc]&&WD[doc].im)||{};
+  return [1,2].map(no=>{const d=im[no];if(d)return d.del?null:Object.assign({no,isNew:true},d);return sv[no]||null})}
+const wdF=(doc,k)=>{const d=WD[doc];return d&&d.f&&k in d.f?d.f[k]:(rec(doc)||{})[k]??''};
+function wdSet(doc,k,v){const d=WD[doc]||(WD[doc]={f:{},im:{}});d.f[k]=v;wdClean(doc)}
+function wdClean(doc){const d=WD[doc],r=rec(doc);if(!d||!r)return;Object.keys(d.f).forEach(k=>{if(String(d.f[k]??'')===String(r[k]??''))delete d.f[k]});if(!Object.keys(d.f).length&&!Object.keys(d.im).length)delete WD[doc]}
+function renderDoc(keep){const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeOverlays();return}if(WSTART)return renderStart();
+  const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.wf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.whm-b',box)?$('.whm-b',box).scrollTop:0;
+  const st=r.status,w=st==='รอเตรียม',p=st==='กำลังเตรียม',dn=!w&&!p,ed=canWH()&&(p||(dn&&canWHSup()&&WD[doc]&&WD[doc].edit)),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],
+    i=WLIST.indexOf(doc),loading=imgN(r)&&!IMGC[doc];
+  const inp=(k,ph,extra)=>`<input class="in" data-wf="${k}" value="${esc(wdF(doc,k))}" placeholder="${esc(ph)}" ${ed?'':'disabled'} ${extra||''}>`;
+  const slot=no=>{const x=ims[no-1];if(loading&&!x&&no<=imgN(r))return `<div class="ph-s ld"><span class="spin"></span><small>กำลังโหลดรูป…</small></div>`;
+    if(x)return `<div class="ph-s has ${x.isNew?'new':''}"><img src="${x.data}" alt="รูป ${no}" data-zoom="${no}"><div class="ph-b"><span>รูป ${no}${x.kb?` · ${x.kb} KB`:''}${x.isNew?' · <em>ยังไม่บันทึก</em>':''}</span><button type="button" data-dl="${no}" title="ดาวน์โหลด">⤓</button>${ed?`<button type="button" data-rp="${no}" title="เปลี่ยนรูป">↻</button><button type="button" data-rm="${no}" title="ลบรูป">✕</button>`:''}</div></div>`;
+    return ed?`<label class="ph-s add"><input type="file" accept="image/*" data-up="${no}" hidden><span class="ph-i">📷</span><b>${no===1?'ถ่ายรูป / เลือกรูป':'รูปที่ 2 (ไม่บังคับ)'}</b><small>หรือกด Ctrl+V วางรูป</small></label>`:`<div class="ph-s none"><small>ไม่มีรูป ${no}</small></div>`};
+  box.innerHTML=`<div class="whm-h wd-h"><div class="whm-t"><small class="lb">เลขที่เอกสาร</small><div class="wd-no">${esc(r.docNo)} ${stTag(st)}${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:''}</div>
+     <div class="whm-cu">SO ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName)} <span>(${esc(r.custCode)})</span></div></div>
+     <div class="wd-nav"><button type="button" data-nav="-1" ${i>0?'':'disabled'} title="เอกสารก่อนหน้า">‹</button><small>${i>=0?`${i+1}/${WLIST.length}`:''}</small><button type="button" data-nav="1" ${i>=0&&i<WLIST.length-1?'':'disabled'} title="เอกสารถัดไป">›</button></div>
+     <button class="whm-x" data-a="close" title="ปิด (Esc)">✕</button></div>
+   <div class="whm-b">
+    <div class="wd-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span><b>${fmtN(r.qty)}<small> PC.</small></b></div>
+    <div class="whm-info wd-info">
+      <div><small>Sloc · โรงงาน</small><b>${esc(r.sloc||'-')} · ${esc(facOf(r)||'ไม่ระบุ')}</b><span>${esc(divOf(r)||'')}</span></div>
+      <div><small>Item Cat. · เกรด · Batch</small><b>${esc(r.itemCat||'-')} · ${esc(r.grade||'-')}</b><span>Batch ${esc(r.batch||'-')}</span></div>
+      <div><small>วันขึ้นของ</small><b>${r.shipDate?fmtThai(r.shipDate):'-'}</b><span>${[r.gsale,r.gprod,r.type].filter(Boolean).map(esc).join(' · ')}</span></div>
+      <div><small>สั่งโดย</small><b>${esc(r.creator||'-')} · ${esc(r.team||'-')}</b><span>${fmtDT(r.svTime)}${r.qaReq==='YES'?` · QA ${esc(r.qaBy||'')}`:''}</span></div>
     </div>
-    <div class="whm-pp ${act.length?'':'none'}">
-      <div class="pp"><i>👷</i><div><small>ผู้จัดเตรียม</small><b>${esc(prep.join(', ')||'ยังไม่เริ่ม')}</b></div></div>
-      <div class="pp"><i>🔍</i><div><small>ผู้ตรวจสอบ</small><b>${esc(chk.join(', ')||'ยังไม่ระบุ')}</b></div></div>
-      <div class="pp"><i>⏱</i><div><small>เริ่มเตรียม</small><b>${st0?fmtDT(st0):'-'}</b></div></div>
-      ${canWH()&&S.p.length?`<button class="btn sm ghost" data-act="people">✎ แก้ไขชื่อ</button>`:''}
-    </div>
+    ${r.remark?`<div class="req"><small>ความต้องการลูกค้า (Remark SV)</small>${esc(r.remark)}</div>`:''}${r.qaRemark?`<div class="qa-n wd-qa">QA: ${esc(r.qaRemark)}</div>`:''}
     ${!canWH()?'<div class="cx-ro">ดูอย่างเดียว — การจัดเตรียมทำได้เฉพาะพนักงาน Warehouse</div>':''}
-    ${one&&rs[0]?`<div class="req"><small>ความต้องการลูกค้า (Remark SV)</small>${esc(rs[0])}</div>`:''}
-    ${oth}
-    ${!S.w.length&&!S.p.length?`<div class="wh-donebar">🎉 ใบนี้จัดเตรียมครบแล้ว — เสร็จ ${S.c}${S.ns?` · No stock ${S.ns}`:''} รายการ</div>`:''}
-    <div class="wh-sum"><div class="wh-bar big"><i style="width:${S.pr}%"></i></div><span>เสร็จ <b>${S.c}</b>${S.ns?` · No stock <b>${S.ns}</b>`:''} · กำลังเตรียม <b>${S.p.length}</b> · รอ <b>${S.w.length}</b> จาก ${g.length}</span></div>
-    <div class="qi-list">${g.map((x,i)=>whItem(x,i,keep,one)).join('')}</div></div>
-   <div class="whm-f"><button class="btn ghost" data-act="print" title="พิมพ์ใบจัดเตรียม">🖨 ใบจัดเตรียม</button>${canWHSup()&&S.w.length?`<button class="btn ghost" data-act="assign">${ic('us')}มอบหมาย</button>`:''}
-     <span class="sp"></span>${S.p.length?`<span class="hint kb">กด <span class="kbd">Enter</span> ในช่องหมายเหตุ = เสร็จ</span>`:''}
-     ${canWH()&&S.p.length?`<button class="btn ok" data-act="doneAll">✓ เสร็จทั้งหมด (${S.p.length})</button>`:''}
-     ${canWH()&&S.w.length?`<button class="btn pri" data-act="startAll">▶ เริ่มเตรียมงาน${S.w.length<g.length?` (${S.w.length})`:''}</button>`:''}</div>`;
-  if(sc)$('.whm-b',box).scrollTop=sc;
-  if(fd){const el=$(`#modal .qi[data-doc="${fd}"] [data-rm]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
-/** ฟอร์มเริ่มเตรียมงาน (mode s) / แก้ไขชื่อ (mode e) */
-function renderStartForm(g){const box=$('#modal'),edit=WSH.mode==='e',r=g[0],pool=g.filter(x=>x.status===(edit?'กำลังเตรียม':'รอเตรียม'));
-  if(!pool.length){WSH.mode='d';return renderWHSheet()}
-  if(!WSH.sel.size)pool.forEach(x=>WSH.sel.add(x.docNo));[...WSH.sel].forEach(d=>{if(!pool.some(x=>x.docNo===d))WSH.sel.delete(d)});
-  const first=pool.find(x=>WSH.sel.has(x.docNo))||pool[0],asg=uniq(pool.map(x=>x.whPrep&&x.prepBy));
-  const prep0=WSH.prep!=null?WSH.prep:edit?(first.prepBy||''):(asg.length===1?asg[0]:ME.nickname),chk0=WSH.check!=null?WSH.check:edit?(first.checkBy||''):'';
-  const st=staffFor(r),leads=st.filter(s=>s.role!=='WH'),qchk=uniq([...lastChecks(),...leads.map(s=>s.nickname)]).filter(n=>n!==prep0).slice(0,5);
-  box.innerHTML=whHead(r,edit?'แก้ไขผู้จัดเตรียม / ผู้ตรวจสอบ':'เริ่มเตรียมงาน')+`<div class="whm-b sf">
-    <div class="sf-sec"><div class="sf-l"><span class="n">1</span>เลือกรายการ${edit?'ที่จะแก้ไข':'ที่จะเตรียม'}<label class="sf-all"><input type="checkbox" data-all ${WSH.sel.size===pool.length?'checked':''}> ทั้งหมด (${pool.length})</label></div>
-      <div class="sf-items">${pool.map(x=>`<label class="sf-it ${WSH.sel.has(x.docNo)?'on':''}"><input type="checkbox" data-sel="${esc(x.docNo)}" ${WSH.sel.has(x.docNo)?'checked':''}><span class="ck"></span>
-        <div class="sf-d"><div><code>${esc(x.material)}</code> ${esc(x.desc)}</div><small>Item ${esc(x.item)} · Sloc ${esc(x.sloc||'-')}${x.batch?' · Batch '+esc(x.batch):''}${x.grade?' · '+esc(x.grade):''}${x.whPrep&&!edit?` · 📌 ${esc(x.prepBy)}`:''}</small></div><b>${fmtN(x.qty)}<small> PC.</small></b></label>`).join('')}</div></div>
-    <div class="sf-sec"><div class="sf-l"><span class="n">2</span>ผู้รับผิดชอบ</div>
-      <div class="sf-ppl">
-        <div class="fld"><label for="sfPrep">👷 ผู้จัดเตรียม</label><input class="in" id="sfPrep" data-ac="whStaff" autocomplete="off" value="${esc(prep0)}" placeholder="ชื่อผู้จัดเตรียม">
-          <div class="sf-q">${uniq([ME.nickname,...asg]).map(n=>`<button type="button" class="chip" data-fill="sfPrep" data-v="${esc(n)}">${n===ME.nickname?'ฉัน · ':''}${esc(n)}</button>`).join('')}</div></div>
-        <div class="fld"><label for="sfCheck">🔍 ผู้ตรวจสอบ <em>*</em></label><input class="in" id="sfCheck" data-ac="whStaff" autocomplete="off" value="${esc(chk0)}" placeholder="พิมพ์หรือเลือกชื่อผู้ตรวจสอบ">
-          <div class="sf-err" id="sfErr"></div>
-          <div class="sf-q">${qchk.map(n=>`<button type="button" class="chip" data-fill="sfCheck" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>
+    ${w?`<div class="wd-wait">${r.whPrep?`📌 มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>▶ เริ่มเตรียมงาน</b> แล้วใส่ชื่อผู้ตรวจสอบ เพื่อบันทึกผลและแนบรูป</div>`:`
+    <div class="whm-pp"><div class="pp"><i>👷</i><div><small>ผู้จัดเตรียม</small><b>${esc(r.prepBy||'-')}</b></div></div><div class="pp"><i>🔍</i><div><small>ผู้ตรวจสอบ</small><b>${esc(r.checkBy||'-')}</b></div></div>
+      <div class="pp"><i>⏱</i><div><small>${dn?'เสร็จเมื่อ':'เริ่มเตรียม'}</small><b>${fmtDT(dn?r.whTime:r.startTime)}</b></div></div>${canWH()&&p?`<button class="btn sm ghost" data-a="people">✎ แก้ไขชื่อ</button>`:''}</div>
+    <div class="wd-sec"><h4>บันทึกการจัดเตรียม ${dn?`<span class="tag ${st==='Complete'?'ok':'bad'}">${esc(st)}</span>`:''}${dn&&canWHSup()&&!ed?`<button class="lnk" data-a="unlock">✎ แก้ไขข้อมูล (หัวหน้า)</button>`:''}</h4>
+      <div class="wd-g">
+        <div class="ef"><label>จำนวนจ่ายจริง (PC.)</label><div class="wq-in">${inp('whQty',fmtN(r.qty),'inputmode="decimal"')}${ed?`<button type="button" class="ech" data-a="qtyeq">= ${fmtN(r.qty)}</button>`:''}</div></div>
+        <div class="ef"><label>Coil / Heat No.</label>${inp('whHeat','เช่น H2412-0091, C-55021')}</div>
+        <div class="ef"><label>ตำแหน่งกอง</label>${inp('whLoc','เช่น กอง 7 / L4-B2')}</div>
+        <div class="ef w"><label>หมายเหตุ ${p?'<em>· No stock ต้องใส่เหตุผล</em>':''}</label><textarea class="in" data-wf="whRemark" rows="2" placeholder="เช่น จ่ายครบ / ขาด 3 แผ่น / ผิวมีรอยเล็กน้อย" ${ed?'':'disabled'}>${esc(wdF(doc,'whRemark'))}</textarea></div>
       </div>
-      <div class="hint">เลือกจากรายชื่อพนักงาน Warehouse ${facOf(r)?'ของโรงงาน '+esc(facOf(r)):''} หรือพิมพ์ชื่อเองก็ได้ · ผู้ตรวจสอบจะถูกบันทึกในเอกสารและใบจัดเตรียม</div></div></div>
-   <div class="whm-f"><button class="btn ghost" data-a="back">← กลับ</button><span class="sp"></span><span class="sf-sum" id="sfSum"></span>
-     <button class="btn pri" data-a="go">${edit?'💾 บันทึก':'▶ เริ่มเตรียมงาน'}</button></div>`;
-  sfSum()}
-function sfSum(){const g=whGroup(WSH.k)||[],sel=g.filter(x=>WSH.sel.has(x.docNo)),b=$('#modal [data-a=go]');
-  $('#sfSum').innerHTML=`เลือก <b>${sel.length}</b> รายการ · ${fmtN(sel.reduce((s,x)=>s+(+x.qty||0),0))} PC.`;if(b)b.disabled=!sel.length;
-  $$('#modal .sf-it').forEach(l=>l.classList.toggle('on',$('input',l).checked));const all=$('#modal [data-all]');if(all)all.checked=sel.length===$$('#modal [data-sel]').length}
-async function sfGo(btn){const edit=WSH.mode==='e',prepEl=$('#sfPrep'),chkEl=$('#sfCheck'),prep=prepEl.value.trim(),check=chkEl.value.trim(),docs=[...WSH.sel];
-  if(!docs.length)return toast('เลือกอย่างน้อย 1 รายการ','bad');
-  if(!check){chkEl.classList.add('err');$('#sfErr').textContent='กรุณาใส่ชื่อผู้ตรวจสอบก่อนเริ่มเตรียมงาน';chkEl.focus();chkEl.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260});return}
-  if(prep&&prep.toLowerCase()===check.toLowerCase()&&!await uiConfirm('ผู้จัดเตรียมกับผู้ตรวจสอบเป็นคนเดียวกัน?',`<b>${esc(check)}</b> จะเป็นทั้งผู้จัดเตรียมและผู้ตรวจสอบ`,{ok:'ใช่ ยืนยัน'}))return;
-  closePop();
-  const j=await whCall(btn,edit?'whPeople':'whStart',{docNos:docs,prep:personVal(prep),check:personVal(check)},
-    j=>edit?`แก้ไขชื่อ <b>${j.records.length}</b> รายการแล้ว`:`▶ เริ่มเตรียม <b>${j.records.length}</b> รายการ · ผู้ตรวจสอบ <b>${esc(check)}</b>`);
-  if(j&&j.records.length){pushCheck(check);if(WSH){WSH.mode='d';WSH.sel.clear();delete WSH.prep;delete WSH.check;renderWHSheet()}}}
+      <div class="wd-ph"><div class="ph-h"><b>รูปภาพ</b><span class="${n?'ok':'need'}">${n}/2 · อย่างน้อย 1 รูป</span>${n?`<button class="lnk" data-a="dlall">⤓ ดาวน์โหลดทั้งหมด</button>`:''}</div>
+        <div class="ph-g">${slot(1)}${slot(2)}</div></div>
+    </div>`}
+   </div>
+   <div class="whm-f"><button class="btn ghost" data-a="print">🖨 พิมพ์</button>${canWHSup()&&!w?`<button class="btn ghost" data-a="undo">↺ ย้อนสถานะ</button>`:''}
+     <span class="sp"></span>${dirty?'<span class="hint wd-dirty">● มีข้อมูลที่ยังไม่บันทึก</span>':''}
+     ${canWH()&&w?`<button class="btn pri" data-a="start">▶ เริ่มเตรียมงาน</button>`:''}
+     ${ed?`<button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button>`:''}
+     ${ed&&p?`<button class="btn bad" data-a="nostock">✕ No stock</button><button class="btn ok" data-a="done" ${n?'':'title="แนบรูปอย่างน้อย 1 รูปก่อน"'}>✓ เตรียมเสร็จ</button>`:''}</div>`;
+  if(sc)$('.whm-b',box).scrollTop=sc;
+  if(fk){const el=$(`#modal [data-wf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
+/** ย่อรูปให้เก็บเป็นข้อความได้ (ไม่เกิน ~170,000 ตัวอักษร ≈ 125 KB) */
+async function compressImg(file){const im=await loadImg(file);let max=1600,q=.82,out='';
+  for(let t=0;t<14;t++){const sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);
+    if(out.length<=170000)break;if(q>.55)q-=.09;else{max=Math.round(max*.8);q=.78}}
+  return {data:out,kb:Math.round(out.length*.75/1024)}}
+async function addImg(doc,no,file){if(!file||!/^image\//.test(file.type))return toast('รองรับเฉพาะไฟล์รูปภาพ','bad');
+  const r=rec(doc);if(!r)return;topline(true);
+  try{const x=await compressImg(file);const d=WD[doc]||(WD[doc]={f:{},im:{}});d.im[no]={data:x.data,kb:x.kb};renderDoc(true);toast(`แนบรูป ${no} แล้ว (${x.kb} KB) — กด 💾 บันทึก หรือ ✓ เตรียมเสร็จ`,'okk')}
+  catch(e){toast('อ่านรูปไม่ได้: '+esc(e.message||e),'bad')}finally{topline(false)}}
+function dlData(data,name){const a=document.createElement('a');a.href=data;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function zoomImg(src){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${src}"><button>✕</button>`;z.onclick=()=>z.remove();document.body.appendChild(z)}
+/** บันทึก (finish = '' / 'done' / 'nostock') */
+async function saveDoc(btn,finish){const doc=WDOC,r=rec(doc),d=WD[doc]||{f:{},im:{}},n=docImgs(doc).filter(Boolean).length;
+  if(finish==='done'&&!n){toast('แนบรูปอย่างน้อย 1 รูปก่อนกดเตรียมเสร็จ','bad');shakeEl($('#modal .wd-ph'));return}
+  if(finish==='nostock'&&!String(wdF(doc,'whRemark')).trim()){toast('No stock ต้องใส่เหตุผลในช่องหมายเหตุ','bad');const t=$('#modal [data-wf=whRemark]');t.classList.add('err');t.focus();return}
+  if(finish==='done'){const q=wdF(doc,'whQty');if(q!==''&&+q!==+r.qty&&!await uiConfirm('จำนวนจ่ายจริงไม่เท่ากับที่สั่ง',`สั่ง <b>${fmtN(r.qty)}</b> · จ่ายจริง <b>${fmtN(q)}</b> PC. — ยืนยันเตรียมเสร็จ?`,{ok:'ยืนยัน'}))return}
+  if(finish==='nostock'&&!await uiConfirm(`ยืนยัน No stock #${esc(doc)}?`,esc(wdF(doc,'whRemark')),{ok:'ยืนยัน No stock',danger:true}))return;
+  const imgs=Object.entries(d.im).map(([no,x])=>x.del?{no:+no,del:true}:{no:+no,data:x.data});
+  const j=await whCall(btn,'whSave',{docNo:doc,data:d.f,imgs,finish},()=>finish==='done'?`✓ #${esc(doc)} เตรียมเสร็จ`:finish==='nostock'?`#${esc(doc)} No stock`:`บันทึก #${esc(doc)} แล้ว`);
+  if(j&&j.records.length){const sv={};(IMGC[doc]||[]).forEach(x=>sv[x.no]=x);Object.entries(d.im).forEach(([no,x])=>{if(x.del)delete sv[no];else sv[no]={no:+no,data:x.data,kb:x.kb}});
+    IMGC[doc]=Object.values(sv);delete WD[doc];renderDoc(true);
+    if(finish&&WTAB==='prog'){const nx=WLIST.find(x=>x!==doc&&rec(x)&&rec(x).status==='กำลังเตรียม');if(nx)setTimeout(()=>toast(`ถัดไป: <button class="lnk" data-x>#${esc(nx)}</button>`,'wh').querySelector('[data-x]').onclick=()=>openDoc(nx),300)}}}
+
+/* ---- เริ่มเตรียมงาน / แก้ชื่อ: เลือกเอกสาร + ผู้จัดเตรียม + ผู้ตรวจสอบ ---- */
+function openStart(docs,edit){docs=docs.filter(d=>{const r=rec(d);return r&&r.status===(edit?'กำลังเตรียม':'รอเตรียม')});if(!docs.length)return toast('ไม่มีเอกสารที่เริ่มได้','wh');
+  WSTART={docs,sel:new Set(docs),edit:!!edit,back:$('#modal').classList.contains('on')&&$('#modal').classList.contains('wd')?WDOC:null};WHCTX=rec(docs[0]);
+  if(!$('#modal').classList.contains('on')){$('#modal').className='modal whm wd';openModal()}renderStart()}
+function renderStart(){const S=WSTART,box=$('#modal'),pool=S.docs.map(rec).filter(Boolean),r=pool[0],edit=S.edit;
+  const asg=uniq(pool.map(x=>x.whPrep&&x.prepBy)),prep0=S.prep!=null?S.prep:edit?(r.prepBy||''):(asg.length===1?asg[0]:ME.nickname),chk0=S.check!=null?S.check:edit?(r.checkBy||''):'';
+  const leads=staffFor(r).filter(s=>s.role!=='WH'),qchk=uniq([...lastChecks(),...leads.map(s=>s.nickname)]).filter(n=>n!==prep0).slice(0,5);
+  box.innerHTML=`<div class="whm-h"><div class="whm-t"><small>${edit?'แก้ไขผู้จัดเตรียม / ผู้ตรวจสอบ':'เริ่มเตรียมงาน'}</small><div class="whm-so">${pool.length===1?esc(r.docNo):`${pool.length} เอกสาร`}</div>
+    <div class="whm-cu">${esc(uniq(pool.map(x=>x.custName)).join(', '))}</div></div><button class="whm-x" data-a="close">✕</button></div><div class="whm-b sf">
+    <div class="sf-sec"><div class="sf-l"><span class="n">1</span>เอกสาร${pool.length>1?`<label class="sf-all"><input type="checkbox" data-all ${S.sel.size===pool.length?'checked':''}> ทั้งหมด (${pool.length})</label>`:''}</div>
+      <div class="sf-items">${pool.map(x=>`<label class="sf-it ${S.sel.has(x.docNo)?'on':''}"><input type="checkbox" data-sel="${esc(x.docNo)}" ${S.sel.has(x.docNo)?'checked':''}><span class="ck"></span>
+        <div class="sf-d"><div><b>${esc(x.docNo)}</b> · <code>${esc(x.material)}</code> ${esc(x.desc)}</div><small>SO ${esc(x.so)}/${esc(x.item)} · Sloc ${esc(x.sloc||'-')}${x.whPrep&&!edit?` · 📌 ${esc(x.prepBy)}`:''}</small></div><b>${fmtN(x.qty)}<small> PC.</small></b></label>`).join('')}</div></div>
+    <div class="sf-sec"><div class="sf-l"><span class="n">2</span>ผู้รับผิดชอบ</div><div class="sf-ppl">
+      <div class="fld"><label for="sfPrep">👷 ผู้จัดเตรียม</label><input class="in" id="sfPrep" data-ac="whStaff" autocomplete="off" value="${esc(prep0)}" placeholder="ชื่อผู้จัดเตรียม"><div class="sf-q">${uniq([ME.nickname,...asg]).map(n=>`<button type="button" class="chip" data-fill="sfPrep" data-v="${esc(n)}">${n===ME.nickname?'ฉัน · ':''}${esc(n)}</button>`).join('')}</div></div>
+      <div class="fld"><label for="sfCheck">🔍 ผู้ตรวจสอบ <em>*</em></label><input class="in" id="sfCheck" data-ac="whStaff" autocomplete="off" value="${esc(chk0)}" placeholder="พิมพ์หรือเลือกชื่อผู้ตรวจสอบ"><div class="sf-err" id="sfErr"></div><div class="sf-q">${qchk.map(n=>`<button type="button" class="chip" data-fill="sfCheck" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>
+    </div><div class="hint">เลือกจากรายชื่อพนักงาน Warehouse ${facOf(r)?'ของโรงงาน '+esc(facOf(r)):''} หรือพิมพ์ชื่อเองก็ได้</div></div></div>
+   <div class="whm-f"><button class="btn ghost" data-a="back">← ${S.back?'กลับ':'ยกเลิก'}</button><span class="sp"></span><span class="sf-sum" id="sfSum"></span><button class="btn pri" data-a="go">${edit?'💾 บันทึก':'▶ เริ่มเตรียมงาน'}</button></div>`;sfSum()}
+function sfSum(){const S=WSTART,b=$('#modal [data-a=go]');$('#sfSum').innerHTML=`เลือก <b>${S.sel.size}</b> เอกสาร`;if(b)b.disabled=!S.sel.size;
+  $$('#modal .sf-it').forEach(l=>l.classList.toggle('on',$('input',l).checked));const all=$('#modal [data-all]');if(all)all.checked=S.sel.size===S.docs.length}
+async function sfGo(btn){const S=WSTART,prep=$('#sfPrep').value.trim(),check=$('#sfCheck').value.trim(),docs=[...S.sel];if(!docs.length)return;
+  if(!check){const c=$('#sfCheck');c.classList.add('err');$('#sfErr').textContent='กรุณาใส่ชื่อผู้ตรวจสอบก่อนเริ่มเตรียมงาน';c.focus();shakeEl(c);return}
+  if(prep&&prep.toLowerCase()===check.toLowerCase()&&!await uiConfirm('ผู้จัดเตรียมกับผู้ตรวจสอบเป็นคนเดียวกัน?',`<b>${esc(check)}</b> จะเป็นทั้งผู้จัดเตรียมและผู้ตรวจสอบ`,{ok:'ใช่ ยืนยัน'}))return;closePop();
+  const j=await whCall(btn,S.edit?'whPeople':'whStart',{docNos:docs,prep:personVal(prep),check:personVal(check)},j=>S.edit?`แก้ไขชื่อ <b>${j.records.length}</b> รายการแล้ว`:`▶ เริ่มเตรียม <b>${j.records.length}</b> เอกสาร · ผู้ตรวจสอบ <b>${esc(check)}</b>`);
+  if(!j||!j.records.length)return;pushCheck(check);docs.forEach(d=>WSEL.delete(d));
+  const back=S.back,one=docs.length===1?docs[0]:null;WSTART=null;if(!S.edit&&WTAB==='wait'){WTAB='prog';renderWH(true)}
+  if(back||one){openDoc(back||one)}else closeOverlays()}
 
 /** ส่งคำสั่ง WH แบบเบา (ไม่บังจอ): ปุ่มหมุน + แถบบนสุด */
 async function whCall(btn,action,payload,okMsg){if(btn){btn.disabled=true;btn.classList.add('busy')}topline(true);
@@ -2867,58 +2964,69 @@ async function whCall(btn,action,payload,okMsg){if(btn){btn.disabled=true;btn.cl
     if(j.conflicts&&j.conflicts.length)toast('บางรายการไม่ได้บันทึก: '+j.conflicts.map(c=>`#${esc(c.docNo)} ${esc(c.msg)}`).join(', '),'bad');
     else if(okMsg)toast(okMsg(j),'okk');saveSnap();return j}
   catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad');return null}
-  finally{topline(false);if(btn){btn.disabled=false;btn.classList.remove('busy')}renderWH(true);renderCounts()}}
-$('#whList').addEventListener('click',e=>{const c=e.target.closest('.jc');if(!c)return;const a=e.target.closest('[data-a]'),k=c.dataset.k;
-  if(a&&a.dataset.a==='start'){const g=whGroup(k)||[];return openWHSheet(k,'s',g.filter(x=>x.status==='รอเตรียม').map(x=>x.docNo))}
-  openWHSheet(k,'d')});
-$('#whList').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('jc')){e.preventDefault();openWHSheet(e.target.dataset.k,'d')}});
-$('#whTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){WTAB=b.dataset.t;renderWH()}};
+  finally{topline(false);if(btn&&btn.isConnected){btn.disabled=false;btn.classList.remove('busy')}renderWH(true);renderCounts()}}
+async function whUndo(doc,btn){const r=rec(doc);if(!r)return;const to=r.status==='กำลังเตรียม'?'รอเตรียม':'กำลังเตรียม';
+  if(!await uiConfirm('ย้อนสถานะ WH?',`เอกสาร #${esc(doc)} จะกลับไปเป็น "${to}" (ข้อมูลและรูปที่บันทึกไว้ยังอยู่)`,{ok:'ย้อนสถานะ',danger:true}))return;
+  await whCall(btn,'whUndo',{docNo:doc},()=>`ย้อน #${esc(doc)} กลับเป็น ${to} แล้ว`);if(DRDOC)openDetail(DRDOC)}
+
+/* ---- events ---- */
+$('#whList').addEventListener('click',e=>{const c=e.target.closest('.dc');if(!c)return;const doc=c.dataset.doc;
+  const ck=e.target.closest('[data-sel]');if(ck){ck.checked?WSEL.add(doc):WSEL.delete(doc);c.classList.toggle('sel',ck.checked);return renderWHSel()}
+  if(e.target.closest('.dc-ck'))return;
+  const a=e.target.closest('[data-a]');if(a&&a.dataset.a==='start')return openStart([doc]);openDoc(doc)});
+$('#whList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('dc'))openDoc(e.target.dataset.doc)});
+$('#whTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){WTAB=b.dataset.t;WSEL.clear();renderWH()}};
 $('#whFac').onclick=e=>{const b=e.target.closest('[data-f]');if(b){WFAC=b.dataset.f;renderWH()}};
 $('#whSearch').addEventListener('input',()=>renderWH(true));$('#whDue').addEventListener('change',()=>renderWH());
+/** พิมพ์ / สแกนเลขที่เอกสารแล้วกด Enter → เปิดเอกสารนั้นเลย */
+$('#whSearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=e.target.value.trim();if(!v)return;
+  const r=R.find(x=>x.docNo===v||x.docNo.replace(/-/g,'')===v.replace(/-/g,''))||(WLIST.length===1?rec(WLIST[0]):null);
+  if(!r)return toast(`ไม่พบเลขที่เอกสาร ${esc(v)}`,'wh');if(!whMine(r))return toast(`#${esc(r.docNo)} อยู่นอกโรงงานที่คุณดูแล`,'wh');
+  const t=r.status==='รอเตรียม'?'wait':r.status==='กำลังเตรียม'?'prog':whDoneToday(r)?'done':WTAB;if(t!==WTAB){WTAB=t;e.target.value='';renderWH(true)}openDoc(r.docNo)});
 $('#whMineL').onclick=()=>{WMINE=!WMINE;renderWH()};
-const inWHM=()=>WSH&&$('#modal').classList.contains('whm');
-$('#modal').addEventListener('input',e=>{if(!inWHM())return;const el=e.target;
-  if(el.dataset.rm!==undefined){WHD[el.closest('.qi').dataset.doc]=el.value;el.classList.remove('err');return}
-  if(el.id==='sfPrep')WSH.prep=el.value;if(el.id==='sfCheck'){WSH.check=el.value;el.classList.remove('err');$('#sfErr').textContent=''}});
-$('#modal').addEventListener('change',e=>{if(!inWHM()||WSH.mode==='d')return;const el=e.target;
-  if(el.dataset.all!==undefined){$$('#modal [data-sel]').forEach(c=>{c.checked=el.checked;el.checked?WSH.sel.add(c.dataset.sel):WSH.sel.delete(c.dataset.sel)});return sfSum()}
-  if(el.dataset.sel){el.checked?WSH.sel.add(el.dataset.sel):WSH.sel.delete(el.dataset.sel);sfSum()}});
-$('#modal').addEventListener('keydown',e=>{if(!inWHM()||e.key!=='Enter')return;
-  if(e.target.dataset.rm!==undefined){e.preventDefault();const b=e.target.closest('.qi').querySelector('[data-act=done]');b&&b.click();return}
-  if((e.target.id==='sfCheck'||e.target.id==='sfPrep')&&!(POP.el&&POP.el.classList.contains('on')&&POP.hi>=0)){e.preventDefault();const b=$('#modal [data-a=go]');b&&!b.disabled&&b.click()}});
-async function whUndo(doc,btn){const r=rec(doc);if(!r)return;const to=r.status==='กำลังเตรียม'?'รอเตรียม':'กำลังเตรียม';
-  if(!await uiConfirm('ย้อนสถานะ WH?',`เอกสาร #${esc(doc)} จะกลับไปเป็น "${to}"`,{ok:'ย้อนสถานะ',danger:true}))return;
-  await whCall(btn,'whUndo',{docNo:doc},()=>`ย้อน #${esc(doc)} กลับเป็น ${to} แล้ว`);if(DRDOC)openDetail(DRDOC)}
-$('#modal').addEventListener('click',async e=>{if(!inWHM())return;
-  const f=e.target.closest('[data-fill]');if(f){const el=$('#'+f.dataset.fill);el.value=f.dataset.v;el.dispatchEvent(new Event('input',{bubbles:true}));closePop();el.focus();return}
-  const n=e.target.closest('[data-a]');if(n){const a=n.dataset.a;
-    if(a==='close')return closeOverlays();
-    if(a==='back'){WSH.mode='d';WSH.sel.clear();delete WSH.prep;delete WSH.check;closePop();return renderWHSheet()}
-    if(a==='go')return sfGo(n);return}
-  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const act=b.dataset.act,qi=b.closest('.qi'),doc=qi&&qi.dataset.doc,g=whGroup(WSH.k)||[];
-  if(act==='print')return printPick(g);
-  if(act==='undo')return whUndo(doc,b);
-  if(act==='start'){WSH.mode='s';WSH.sel=new Set([doc]);return renderWHSheet()}
-  if(act==='startAll'){WSH.mode='s';WSH.sel=new Set(g.filter(x=>x.status==='รอเตรียม').map(x=>x.docNo));return renderWHSheet()}
-  if(act==='people'){WSH.mode='e';WSH.sel=new Set(g.filter(x=>x.status==='กำลังเตรียม').map(x=>x.docNo));return renderWHSheet()}
-  if(act==='assign'){const ds=g.filter(x=>x.status==='รอเตรียม').map(x=>x.docNo),st=staffFor(g[0]);
-    return openList(b,[{v:'',t:'— ไม่ระบุ (ใครในโรงงานก็หยิบได้) —'},...st.map(s=>({v:s.emp,t:s.nickname+(ROLE_SH[s.role]?` (${ROLE_SH[s.role]})`:''),sub:s.dep}))],it=>whCall(b,'whAssign',{docNos:ds,emp:it.v},j=>it.v?`มอบหมาย ${j.records.length} รายการให้ <b>${esc(it.t)}</b> แล้ว`:'ยกเลิกการมอบหมายแล้ว'),220)}
-  if(act==='done'||act==='nostock'){const inp=$('[data-rm]',qi),v=inp.value.trim();
-    if(act==='nostock'&&!v){inp.classList.add('err');inp.placeholder='ระบุเหตุผล No stock เช่น ของไม่พอ ขาด 3 แผ่น';inp.focus();return}
-    qi.classList.add('leaving');const j=await whCall(b,'whDone',{items:[{docNo:doc,result:act==='done'?'done':'nostock',remark:v}]},()=>act==='done'?`✓ #${esc(doc)} เตรียมเสร็จ`:`#${esc(doc)} No stock`);
-    if(j&&j.records.length)delete WHD[doc];else qi.classList.remove('leaving');const nx=$('#modal [data-rm]');nx&&nx.focus({preventScroll:true});return}
-  if(act==='doneAll'){const its=$$('#modal .qi.s-p').map(q=>({docNo:q.dataset.doc,result:'done',remark:$('[data-rm]',q).value.trim()}));
-    if(!await uiConfirm(`ยืนยันเตรียมเสร็จ ${its.length} รายการ?`,'รายการที่กำลังเตรียมทั้งหมดในใบนี้จะเป็น Complete',{ok:'ยืนยันเสร็จ'}))return;
-    const j=await whCall(b,'whDone',{items:its},j=>`✓ เตรียมเสร็จ <b>${j.records.length}</b> รายการ`);if(j)j.records.forEach(r=>delete WHD[r.docNo])}});
+const inWD=()=>(WDOC||WSTART)&&$('#modal').classList.contains('wd')&&$('#modal').classList.contains('on');
+$('#modal').addEventListener('input',e=>{if(!inWD())return;const el=e.target;
+  if(el.dataset.wf){wdSet(WDOC,el.dataset.wf,el.value);el.classList.remove('err');const d=$('#modal [data-a=save]');if(d)d.disabled=!WD[WDOC];const ds=$('#modal .wd-dirty');if(!ds&&WD[WDOC]){const sp=$('#modal .whm-f .sp');if(sp)sp.insertAdjacentHTML('afterend','<span class="hint wd-dirty">● มีข้อมูลที่ยังไม่บันทึก</span>')}else if(ds&&!WD[WDOC])ds.remove();return}
+  if(WSTART&&el.id==='sfPrep')WSTART.prep=el.value;if(WSTART&&el.id==='sfCheck'){WSTART.check=el.value;el.classList.remove('err');$('#sfErr').textContent=''}});
+$('#modal').addEventListener('change',e=>{if(!inWD())return;const el=e.target;
+  if(el.dataset.up){const f=el.files[0];el.value='';if(f)addImg(WDOC,+el.dataset.up,f);return}
+  if(!WSTART)return;
+  if(el.dataset.all!==undefined){$$('#modal [data-sel]').forEach(c=>{c.checked=el.checked;el.checked?WSTART.sel.add(c.dataset.sel):WSTART.sel.delete(c.dataset.sel)});return sfSum()}
+  if(el.dataset.sel){el.checked?WSTART.sel.add(el.dataset.sel):WSTART.sel.delete(el.dataset.sel);sfSum()}});
+$('#modal').addEventListener('keydown',e=>{if(!inWD()||e.key!=='Enter')return;
+  if(WSTART&&(e.target.id==='sfCheck'||e.target.id==='sfPrep')&&!(POP.el&&POP.el.classList.contains('on')&&POP.hi>=0)){e.preventDefault();const b=$('#modal [data-a=go]');b&&!b.disabled&&b.click()}});
+$('#modal').addEventListener('click',async e=>{if(!inWD())return;const t=e.target;
+  const f=t.closest('[data-fill]');if(f){const el=$('#'+f.dataset.fill);el.value=f.dataset.v;el.dispatchEvent(new Event('input',{bubbles:true}));closePop();el.focus();return}
+  const z=t.closest('[data-zoom]');if(z)return zoomImg(z.src);
+  const dl=t.closest('[data-dl]');if(dl){const x=docImgs(WDOC)[+dl.dataset.dl-1];if(x)dlData(x.data,`${WDOC}_รูป${dl.dataset.dl}.jpg`);return}
+  const rm=t.closest('[data-rm]');if(rm){const no=+rm.dataset.rm,d=WD[WDOC]||(WD[WDOC]={f:{},im:{}}),saved=(IMGC[WDOC]||[]).some(x=>x.no===no);if(saved)d.im[no]={del:true};else delete d.im[no];wdClean(WDOC);return renderDoc(true)}
+  const rp=t.closest('[data-rp]');if(rp){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{if(i.files[0])addImg(WDOC,+rp.dataset.rp,i.files[0])};i.click();return}
+  const nv=t.closest('[data-nav]');if(nv){const i=WLIST.indexOf(WDOC)+ +nv.dataset.nav;if(WLIST[i])openDoc(WLIST[i]);return}
+  const b=t.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+  if(a==='close')return closeOverlays();
+  if(a==='back'){const bk=WSTART&&WSTART.back;WSTART=null;closePop();return bk?openDoc(bk):closeOverlays()}
+  if(a==='go')return sfGo(b);
+  if(a==='start')return openStart([WDOC]);
+  if(a==='people')return openStart([WDOC],true);
+  if(a==='print')return printPick([rec(WDOC)]);
+  if(a==='undo')return whUndo(WDOC,b);
+  if(a==='qtyeq'){wdSet(WDOC,'whQty',String(rec(WDOC).qty));return renderDoc(true)}
+  if(a==='unlock'){const d=WD[WDOC]||(WD[WDOC]={f:{},im:{}});d.edit=true;return renderDoc(true)}
+  if(a==='dlall'){docImgs(WDOC).forEach((x,i)=>{if(x)setTimeout(()=>dlData(x.data,`${WDOC}_รูป${x.no}.jpg`),i*400)});return}
+  if(a==='save')return saveDoc(b,'');if(a==='done')return saveDoc(b,'done');if(a==='nostock')return saveDoc(b,'nostock')});
+/** วางรูป (Ctrl+V) ขณะเปิดเอกสารที่กำลังเตรียม → ใส่ช่องรูปที่ว่าง */
+document.addEventListener('paste',e=>{if(!inWD()||WSTART||!WDOC)return;const r=rec(WDOC);if(!r||r.status!=='กำลังเตรียม'||!canWH())return;
+  const f=[...((e.clipboardData&&e.clipboardData.items)||[])].find(i=>i.type.startsWith('image/'));if(!f)return;e.preventDefault();e.stopPropagation();
+  const ims=docImgs(WDOC),no=!ims[0]?1:!ims[1]?2:0;if(!no)return toast('มีรูปครบ 2 รูปแล้ว — ลบรูปเดิมก่อน','wh');addImg(WDOC,no,f.getAsFile())},true);
 /** ใบจัดเตรียม (พิมพ์ A4 แนวนอน) */
 function printPick(g){if(!g||!g.length)return;const r=g[0],rs=[...new Set(g.map(x=>x.remark).filter(Boolean))],ac=g.filter(x=>x.status!=='รอเตรียม'),pp=uniq(ac.map(x=>x.prepBy)),cc=uniq(ac.map(x=>x.checkBy));
-  const rows=g.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.docNo)}</td><td>${esc(x.item)}</td><td>${esc(x.material)}</td><td>${esc(x.desc)}</td><td class="r"><b>${fmtN(x.qty)}</b></td><td>${esc(x.grade)}</td><td>${esc(x.batch)}</td><td>${esc(x.sloc)}</td><td>${esc(x.itemCat)}</td><td>${esc(x.qaRemark)}</td><td>${rs.length>1?esc(x.remark):''}</td><td></td><td></td></tr>`).join('');
+  const rows=g.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.docNo)}</td><td>${esc(x.item)}</td><td>${esc(x.material)}</td><td>${esc(x.desc)}</td><td class="r"><b>${fmtN(x.qty)}</b></td><td>${esc(x.grade)}</td><td>${esc(x.batch)}</td><td>${esc(x.sloc)}</td><td>${esc(x.itemCat)}</td><td>${esc(x.qaRemark)}</td><td>${rs.length>1?esc(x.remark):''}</td><td>${esc(x.whHeat||'')}${x.whLoc?'<br><small>'+esc(x.whLoc)+'</small>':''}</td><td class="r">${x.whQty!==''&&x.whQty!=null?fmtN(x.whQty):''}</td></tr>`).join('');
   const html=`<!doctype html><html><head><meta charset="utf-8"><title>ใบจัดเตรียม SO ${esc(r.so)}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:10mm}body{font-family:Kanit,Tahoma,sans-serif;font-size:11px;color:#111;margin:0}
    h1{font-size:18px;margin:0;color:#0F2A4A}.hd{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #F37021;padding-bottom:8px}.big{font-size:15px}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #9aa7b8;padding:5px 6px;vertical-align:top}th{background:#EEF3FA;font-weight:500;text-align:left}.r{text-align:right}
    .box{border:1px solid #F3B38A;background:#FFF6EE;padding:6px 10px;margin-top:8px;white-space:pre-line}.sig{display:flex;gap:40px;margin-top:34px}.sig div{flex:1;border-top:1px solid #333;padding-top:4px;text-align:center}</style></head><body>
    <div class="hd"><div><h1>ใบจัดเตรียมสินค้า · Warehouse</h1><div class="big">SO <b>${esc(r.so)}</b> · ${esc(r.custName)} (${esc(r.custCode)})</div><div>โรงงาน <b>${esc(facOf(r)||'ไม่ระบุ')}</b>${divOf(r)?' · '+esc(divOf(r)):''}</div></div><div style="text-align:right">วันขึ้นของ <b class="big">${r.shipDate?fmtD(r.shipDate):'-'}</b><br>สั่งโดย ${esc(r.creator)} · ทีม ${esc(r.team||'-')}<br>พิมพ์โดย ${esc(ME.nickname)} · ${new Date().toLocaleString('th-TH')}</div></div>
    ${rs.length===1?`<div class="box"><b>Remark SV:</b> ${esc(rs[0])}</div>`:''}
-   <table><thead><tr><th>#</th><th>เลขที่เอกสาร</th><th>Item</th><th>Material</th><th>Description</th><th class="r">จำนวน</th><th>เกรด</th><th>Batch</th><th>Sloc</th><th>Item Cat.</th><th>QA</th><th>${rs.length>1?'Remark SV':''}</th><th style="width:120px">Coil/Heat ที่จ่าย</th><th style="width:36px">✓</th></tr></thead><tbody>${rows}</tbody></table>
+   <table><thead><tr><th>#</th><th>เลขที่เอกสาร</th><th>Item</th><th>Material</th><th>Description</th><th class="r">จำนวน</th><th>เกรด</th><th>Batch</th><th>Sloc</th><th>Item Cat.</th><th>QA</th><th>${rs.length>1?'Remark SV':''}</th><th style="width:120px">Coil/Heat · กอง</th><th style="width:60px">จ่ายจริง</th></tr></thead><tbody>${rows}</tbody></table>
    <div class="sig"><div>ผู้จัดเตรียม${pp.length?'<br><b>'+esc(pp.join(', '))+'</b>':''}</div><div>ผู้ตรวจสอบ${cc.length?'<br><b>'+esc(cc.join(', '))+'</b>':''}</div><div>ผู้รับสินค้า / คนขับ</div></div></body></html>`;
   const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
   const d=f.contentDocument;d.open();d.write(html);d.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>f.remove(),2000)},700)}
@@ -2996,12 +3104,13 @@ function openDetail(doc){const r=rec(doc);if(!r)return;DRDOC=doc;$('#drTitle').t
   $('#drBody').innerHTML=`<div class="dr-top">${stTag(r.status)}${OPEN.includes(r.status)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:''}<span class="sp"></span>${canEdit(r)?`<button class="btn sm" id="drEdit">✎ แก้ไข</button>`:''}</div>
    <div class="dr-stp">${S.map(([t,c,h],i)=>`<div class="ds ${c}" style="--i:${i}"><b></b><span>${t}</span><small>${esc(h||'—')}</small></div>`).join('')}</div>
    <dl class="kv"><dt>ลูกค้า</dt><dd>${esc(r.custName)} <span class="mut">(${esc(r.custCode)})</span></dd><dt>SO / Item</dt><dd>${esc(r.so)} / ${esc(r.item)}</dd><dt>Material</dt><dd><code>${esc(r.material)}</code><br>${esc(r.desc)}</dd><dt>จำนวน</dt><dd><b>${fmtN(r.qty)}</b> PC.</dd><dt>Sloc / Item Cat.</dt><dd>${esc(r.sloc||'-')}${facOf(r)?' · '+esc(facOf(r)):''} / ${esc(r.itemCat||'-')}</dd><dt>เกรด / Batch</dt><dd>${esc(r.grade||'-')} / ${esc(r.batch||'-')}</dd><dt>กลุ่มสินค้า</dt><dd>${[r.gsale,r.gprod,r.type].filter(Boolean).map(esc).join(' · ')||'-'}</dd><dt>วันที่ขึ้นของ</dt><dd>${r.shipDate?fmtThai(r.shipDate):'-'}</dd><dt>Remark SV</dt><dd>${esc(r.remark||'-')}</dd>
-   ${r.qaRemark?`<dt>Remark QA</dt><dd>${esc(r.qaRemark)}</dd>`:''}${r.whRemark?`<dt>หมายเหตุ WH</dt><dd>${esc(r.whRemark)}</dd>`:''}${r.cancelReason?`<dt>เหตุผลยกเลิก</dt><dd>${esc(r.cancelReason)} · ${esc(r.cancelBy||'')}</dd>`:''}
+   ${r.qaRemark?`<dt>Remark QA</dt><dd>${esc(r.qaRemark)}</dd>`:''}${r.whRemark?`<dt>หมายเหตุ WH</dt><dd>${esc(r.whRemark)}</dd>`:''}${r.whQty!==''&&r.whQty!=null?`<dt>จ่ายจริง</dt><dd><b>${fmtN(r.whQty)}</b> PC.</dd>`:''}${r.whHeat?`<dt>Coil / Heat No.</dt><dd>${esc(r.whHeat)}</dd>`:''}${r.whLoc?`<dt>ตำแหน่งกอง</dt><dd>${esc(r.whLoc)}</dd>`:''}${r.cancelReason?`<dt>เหตุผลยกเลิก</dt><dd>${esc(r.cancelReason)} · ${esc(r.cancelBy||'')}</dd>`:''}
    <dt>ผู้จัดทำ</dt><dd>${esc(r.creator)} · ${esc(r.team||'-')} · ${fmtDT(r.svTime)}</dd></dl>
    <div class="row" style="margin-top:22px">${canCancel(r)?`<button class="btn bad" id="drCancel">SV Cancel — ยกเลิกรายการนี้</button>`:''}${canUndo(r)?`<button class="btn" id="drUndo">↺ ย้อนผล QA</button>`:''}</div>`;
   const c=$('#drCancel');if(c)c.onclick=()=>cancelDocs([r.docNo]);
   const u=$('#drUndo');if(u)u.onclick=()=>undoQA(r.docNo);
   const ed=$('#drEdit');if(ed)ed.onclick=()=>openEdit(r.docNo);
+  if(imgN(r)){$('#drBody .kv').insertAdjacentHTML('afterend','<h4 style="color:var(--n8);margin:16px 0 8px">รูปการจัดเตรียม</h4><div id="drImgs" class="dr-imgs"><span class="spin"></span></div>');drImgs(doc);loadImgs(doc)}
   $('#drawer').classList.add('on');$('#scrim').classList.add('on')}
 
 /* ---- แก้ไขใบสั่งงานที่ส่งแล้ว: แก้ได้ทุกช่องที่ SV กรอกเอง · ช่องอัตโนมัติระบบเติมให้ ---- */
@@ -3079,6 +3188,10 @@ function openEditGroup(g){const ok=g.filter(canEdit),r=g[0];if(!ok.length)return
       catch(er){if(er.code!=='AUTH')toast(esc(er.message),'bad');b.disabled=false}finally{topline(false)}});
     $('#egCu').addEventListener('change',e=>{st.custName=e.target.value;draw()});$('#egCu').addEventListener('input',e=>{st.custName=e.target.value});
     $('#egDt').onclick=e=>{e.stopPropagation();openCal(e.currentTarget,st.shipDate,v=>{st.shipDate=v;draw()})}};draw()}
+/** รูปการจัดเตรียมในหน้ารายละเอียด (ดู / ดาวน์โหลด) */
+function drImgs(doc){const el=$('#drImgs');if(!el||DRDOC!==doc||!IMGC[doc])return;
+  el.innerHTML=IMGC[doc].map(x=>`<figure><img src="${x.data}" alt="รูป ${x.no}"><figcaption>รูป ${x.no}${x.kb?` · ${x.kb} KB`:''}<button type="button" class="lnk" data-dl="${x.no}">⤓ ดาวน์โหลด</button></figcaption></figure>`).join('')||'<span class="hint">ไม่มีรูป</span>';
+  el.onclick=e=>{const b=e.target.closest('[data-dl]');if(b){const x=IMGC[doc].find(i=>i.no==b.dataset.dl);if(x)dlData(x.data,`${doc}_รูป${x.no}.jpg`);return}const im=e.target.closest('img');if(im)zoomImg(im.src)}}
 function cancelDocs(docs){openForm(`<h3>ยกเลิกเอกสาร (SV Cancel)</h3><p class="mut" style="margin-top:0">${docs.map(d=>'#'+d).join(', ')}</p><label class="hint">เหตุผลที่ยกเลิก *</label><textarea class="in" id="cxReason" placeholder="เช่น ลูกค้ายกเลิกออเดอร์ / สั่งซ้ำ / แก้ไขจำนวน"></textarea>`,'ยืนยันยกเลิก',async()=>{
   const reason=$('#cxReason').value.trim();if(!reason){$('#cxReason').classList.add('err');return}
   closeOverlays();
@@ -3129,7 +3242,7 @@ $('#usAdd').onclick=()=>openForm(`<h3>เพิ่มผู้ใช้</h3><p c
 function openModal(){$('#modal').classList.add('on');$('#scrim').classList.add('on')}
 function openForm(html,okLabel,onOk,kind){$('#modal').className='modal form';$('#modal').innerHTML=html+`<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn" id="fmX">ยกเลิก</button><button class="btn ${kind==='bad'?'bad':'pri'}" id="fmOk">${okLabel}</button></div>`;
   openModal();$('#fmX').onclick=closeOverlays;$('#fmOk').onclick=()=>onOk($('#fmOk'));setTimeout(()=>{const f=$('#modal input,#modal textarea');f&&f.focus()},60)}
-function closeOverlays(){closePop();WSH=null;ED=null;$('#modal').classList.remove('on');$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');DRDOC=null}
+function closeOverlays(){closePop();WSH=null;ED=null;WDOC=null;WSTART=null;$('#modal').classList.remove('on');$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');DRDOC=null}
 $('#scrim').onclick=()=>{closeOverlays();document.body.classList.remove('navopen')};$('#drX').onclick=closeOverlays;
 function toast(html,type=''){const old=$$('#toasts .toast:not(.out)');if(old.length>=3)old[0].remove();const t=document.createElement('div');t.className='toast '+type;t.innerHTML=`<div>${html}</div><button class="x">✕</button>`;$('#toasts').appendChild(t);
   const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)};t.querySelector('.x').onclick=kill;setTimeout(kill,type==='bad'||/data-(undo|x)/.test(html)?6500:3800);return t}
