@@ -761,6 +761,44 @@ select.popon,input.popon,.datebtn.popon{border-color:var(--o4)!important;box-sha
 #itemsBody select.hl{animation:selHl 1.6s var(--ease)}
 @keyframes selHl{0%,40%{box-shadow:0 0 0 3px rgba(243,112,33,.5);border-color:var(--o5)}100%{box-shadow:none}}
 
+/* ---- เปิดซ้ำ ---- */
+.dup-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 18px 12px;padding:10px 14px;border-radius:13px;background:linear-gradient(135deg,#FFF1F1,#FFE6E6);border:1px solid #F5C2C2;animation:fadeUp .35s var(--ease)}
+.dup-bar[hidden]{display:none!important}
+.db-t{display:flex;flex-direction:column;flex:1 1 260px;font-size:13px;color:#A12626}.db-t span{font-size:12px;color:#B24D4D}
+.db-l{display:flex;flex-wrap:wrap;gap:5px;flex:2 1 320px}
+.db-i{font-size:12px;padding:3px 9px;border-radius:9px;background:#fff;border:1px solid #F2BCBC;color:#8E2A2A;cursor:pointer;transition:all .15s}
+.db-i:hover{border-color:var(--bad);transform:translateY(-1px)}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}.btn.bad:hover{filter:brightness(1.08)}
+.items tr.dup td{background:#FFF3F3!important}
+.items tr.dup td.idx{box-shadow:inset 3px 0 0 var(--bad)}
+.items tr.dup td.idx span::after{content:" ซ้ำ";color:var(--bad);font-weight:500;font-size:10.5px}
+.items tr.flash td{animation:rowFlash 1.2s var(--ease)}
+@keyframes rowFlash{0%,40%{background:#FFD9D9}}
+
+/* ---- ปุ่ม Remark ด่วน: แก้ไข ---- */
+.chip-edit{font:inherit;font-size:12.5px;cursor:pointer;border:1px dashed var(--o3,#FFB27A)!important;background:#FFF8F2!important;color:#B65310!important;display:inline-flex;align-items:center;gap:4px}
+.chip-edit .i{width:13px;height:13px}
+.chip-edit:hover{background:var(--o5)!important;color:#fff!important;border-style:solid!important}
+.modal.chipx{width:min(620px,95vw);padding:22px 22px 16px}
+.cx-tabs{display:flex;gap:6px;padding:4px;border-radius:12px;background:var(--n05);border:1px solid var(--line);margin-bottom:10px}
+.cx-tabs button{flex:1;border:0;background:transparent;font:inherit;font-size:13.5px;padding:8px;border-radius:9px;cursor:pointer;color:var(--n7);transition:all .2s}
+.cx-tabs button i{font-style:normal;font-size:10.5px;padding:1px 7px;border-radius:9px;background:#EAF8F1;color:#167A52;margin-left:4px}
+.cx-tabs button.on{background:#fff;color:var(--n8);font-weight:500;box-shadow:0 2px 8px rgba(10,30,60,.1)}
+.cx-ro{font-size:12.5px;color:#8A5A12;background:#FFF7E6;border:1px solid #F5DDAE;border-radius:10px;padding:7px 11px;margin-bottom:8px}
+.cx-l{display:grid;gap:5px;max-height:44vh;overflow:auto;padding:2px}
+.cx-i{display:grid;grid-template-columns:18px 22px minmax(0,1fr) 30px 30px 30px;align-items:center;gap:6px;padding:5px 6px;border-radius:11px;border:1px solid var(--line2);background:#fff;transition:all .15s}
+.cx-i.off{opacity:.55}.cx-i.off .in{text-decoration:line-through}
+.cx-i.drag{opacity:.4}.cx-i.over{border-color:var(--o5);box-shadow:0 0 0 3px rgba(243,112,33,.15)}
+.cx-i .hd{cursor:grab;color:var(--muted2);font-size:13px;letter-spacing:-2px;text-align:center;user-select:none}
+.cx-i .in{padding:6px 10px}
+.ib{height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--n7);font:inherit;font-size:13px;transition:all .15s}
+.ib:hover:not(:disabled){border-color:var(--o3);background:var(--o1);color:#B65310}
+.ib.bad:hover:not(:disabled){border-color:#F2BCBC;background:var(--bad1);color:var(--bad)}
+.ib:disabled{opacity:.35;cursor:default}
+.cx-add{display:flex;gap:6px;margin-top:8px}.cx-add .in{flex:1}
+.cx-pv{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:12px;padding:10px;border-radius:12px;background:var(--n05);border:1px dashed var(--line)}
+.cx-pv .chip{font-size:12px;pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -892,6 +930,7 @@ select.popon,input.popon,.datebtn.popon{border-color:var(--o4)!important;box-sha
         <div class="card items-card fx" style="--i:2" id="itemsCard">
           <div class="card-h"><span class="st">3</span><div><h3>รายการที่จะสั่งงาน</h3><p>ติ๊ก ☑ หลายแถว (Shift = เลือกเป็นช่วง) แล้วใส่ เกรด · Batch · Item Cat. · Remark พร้อมกัน · ช่องสีฟ้าเติมจากชีท Materials</p></div>
             <div class="sp row"><button class="btn sm" id="btnAddRow"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>เพิ่มแถว</button></div></div>
+          <div class="dup-bar" id="dupBar" hidden></div>
           <div class="gridwrap"><table class="items"><thead><tr id="itemsHead"></tr></thead><tbody id="itemsBody"></tbody></table></div>
           <div class="sumbar" id="sumbar"></div>
         </div>
@@ -993,7 +1032,7 @@ function parseDate(v){v=String(v).trim();let m=v.match(/^(\d{1,2})[.\/-](\d{1,2}
   if(y<100)y+=2000;if(y>2400)y-=543;if(mo<1||mo>12||d<1||d>31)return null;return `${y}-${pad(mo)}-${pad(d)}`}
 function dueClass(iso){if(!iso)return '';const t=todayISO();return iso<t?'late':iso===t?'today':''}
 function dueText(iso){if(!iso)return 'ไม่ระบุวัน';const t=todayISO();if(iso<t)return 'เลยกำหนด '+fmtD(iso);if(iso===t)return 'ขึ้นของวันนี้';if(iso===addDays(1))return 'ขึ้นของพรุ่งนี้';return 'ขึ้นของ '+fmtD(iso)}
-const IC={
+const IC={edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
   qa:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11l1.8 1.8 3.4-3.6"/>',
   wh:'<path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M7 20v-7h10v7M7 16h10"/>',
@@ -1063,6 +1102,8 @@ async function api(action,data={},onBytes){
     j=JSON.parse(txt)}catch(e){throw Object.assign(new Error('เซิร์ฟเวอร์ตอบกลับผิดรูปแบบ (ตรวจการ Deploy Web App)'),{code:'NET'})}
   if(!j.ok){if(j.code==='AUTH'&&action!=='login')toLogin(j.msg);throw Object.assign(new Error(j.msg||'เกิดข้อผิดพลาด'),{code:j.code,data:j})}
   return j}
+/** เรียงเลขเอกสารได้ทั้งแบบเดิม 2612000001 และแบบใหม่ 26-12-0001 */
+const docSort=d=>{d=String(d||'');const m=d.match(/^(\d{2})-(\d{2})-(\d+)$/);return m?m[1]+m[2]+m[3].padStart(6,'0'):d};
 function merge(recs){(recs||[]).forEach(r=>{const i=R.findIndex(x=>x.docNo===r.docNo);if(i>=0)R[i]=r;else R.push(r)})}
 async function refresh(silent){if(syncing||!TOKEN||!ME)return;syncing=true;$('#sync').className='sync ing';$('#btnRefresh').classList.add('spin');topline(true);
   try{const j=await api('list',{days:CFG.listDays});R=j.records;lastSync=Date.now();saveSnap();$('#sync').className='sync';afterSync();if(!silent)toast('อัปเดตข้อมูลล่าสุดแล้ว','okk')}
@@ -1108,8 +1149,8 @@ function showLogin(msg){$('#login').classList.remove('hide');$('#lgErr').textCon
 function toLogin(msg){$('#toasts').innerHTML='';TOKEN='';ME=null;R=[];LS.del('svwh_tok');LS.del('svwh_snap');$('#shell').hidden=true;$('#dock').classList.remove('on');closeOverlays();LD.hide();showLogin(msg)}
 /* ---------- เปิดเร็ว: เก็บ Master + ข้อมูลล่าสุดไว้ในเครื่อง · Master ส่งซ้ำเฉพาะเมื่อมีการแก้ชีท ---------- */
 const mvLocal=()=>(LS.get('svwh_master')||{}).v||'';
-function saveSnap(){if(!ME)return;if(!LS.set('svwh_snap',{emp:ME.emp,ME,CFG,R,t:lastSync}))LS.del('svwh_snap')}
-function applyBoot(j){ME=j.user;CFG=Object.assign(CFG,j.cfg||{});ROLES=CFG.roles||{};R=j.records||[];
+function saveSnap(){if(!ME)return;if(!LS.set('svwh_snap',{emp:ME.emp,ME,CFG,R,PREFS,t:lastSync}))LS.del('svwh_snap')}
+function applyBoot(j){ME=j.user;CFG=Object.assign(CFG,j.cfg||{});ROLES=CFG.roles||{};R=j.records||[];PREFS=j.prefs||{me:{},team:{}};renderChips();
   if(j.master){setMaster(j.master);if(!LS.set('svwh_master',{v:j.mv,d:j.master}))LS.del('svwh_master')}
   else if(!MATKEYS.length&&!Object.keys(D.cust).length){const mc=LS.get('svwh_master');setMaster(mc&&mc.d)}
   lastSync=Date.now();saveSnap()}
@@ -1127,7 +1168,7 @@ $('#lgForm').addEventListener('submit',async e=>{e.preventDefault();const emp=$(
 async function resume(){
   const s=LS.get('svwh_snap'),mc=LS.get('svwh_master');
   if(s&&s.ME&&mc&&mc.d){                         // เปิดทันทีจากข้อมูลในเครื่อง แล้วอัปเดตเบื้องหลัง
-    ME=s.ME;CFG=Object.assign(CFG,s.CFG||{});ROLES=CFG.roles||{};R=s.R||[];setMaster(mc.d);lastSync=s.t||0;startApp();bgBoot();return}
+    ME=s.ME;CFG=Object.assign(CFG,s.CFG||{});ROLES=CFG.roles||{};R=s.R||[];PREFS=s.PREFS||{me:{},team:{}};renderChips();setMaster(mc.d);lastSync=s.t||0;startApp();bgBoot();return}
   LD.show('กำลังโหลดข้อมูล','',['เชื่อมต่อเซิร์ฟเวอร์','รับข้อมูลลูกค้า · Material · ใบสั่งงาน','จัดเตรียมหน้าจอ'],[.62,.3,.08]);
   try{const j=await api('bootstrap',{days:CFG.listDays,mv:''},byteProg(LD,1));LD.step(2);await frame();applyBoot(j);startApp();await LD.ok('พร้อมใช้งาน')}
   catch(e){LD.hide();if(e.code!=='AUTH')showLogin(e.message)}}
@@ -1180,7 +1221,7 @@ function renderCounts(){if(!ME)return;const t=todayISO();
   const np=myNoPass().length;$('#bellN').textContent=np||'';moveInd()}
 function countTo(el,to){const from=+el.textContent||0,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/600);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const myNoPass=()=>{const wk=addDays(-7);return R.filter(r=>r.creatorEmp===ME.emp&&r.status==='No pass'&&(r.qaTime||'').slice(0,10)>=wk)};
-function renderBell(){const np=myNoPass(),mine=R.filter(r=>r.creatorEmp===ME.emp).sort((a,b)=>String(b.docNo).localeCompare(String(a.docNo)));
+function renderBell(){const np=myNoPass(),mine=R.filter(r=>r.creatorEmp===ME.emp).sort((a,b)=>docSort(b.docNo).localeCompare(docSort(a.docNo)));
   $('#noticeBox').hidden=!np.length;
   $('#notices').innerHTML=np.map(r=>`<div class="notice" data-doc="${r.docNo}"><b>✕</b><div><b>${r.docNo}</b> QA ไม่ผ่าน · ${esc(r.material)}<br><span>${esc(r.qaRemark)} — ${esc(r.qaBy)}</span></div></div>`).join('');
   $('#recentSV').innerHTML=mine.length?mine.slice(0,15).map(x=>`<div class="it" data-doc="${x.docNo}"><div class="d"><div><b>${x.docNo}</b> · ${esc(x.material)}</div><div class="hint">${esc(short(x.custName,34))}</div></div>${stTag(x.status)}</div>`).join(''):'<div class="hint" style="padding:6px">ยังไม่มีใบสั่งงาน</div>'}
@@ -1321,7 +1362,26 @@ function fillMaster(l){const m=D.mat[l.material];l.auto=l.auto||{};
   put('desc',m&&m[0]);put('sloc',m&&m[1]);put('type',m&&m[2]);put('gsale',m&&m[3]);put('gprod',m&&m[4])}
 function setCust(code){code=String(code).trim();H.custCode=code;const c=D.cust[code];if(c)H.custName=c[0]}
 function setQA(on){H.qa=on;L.forEach(l=>l.qa=on)}
-function lineErrs(l){const e=[];if(!l.material)e.push('material');const q=toNum(l.qty);if(!(q>0))e.push('qty');if(!soOf(l))e.push('so');return e}
+/* ---- กันเปิดซ้ำ: SO + Item ที่มีใบสั่งงานอยู่แล้ว (ยกเว้นยกเลิก / No pass / No stock) ---- */
+const REOPEN_OK=['SV Cancel','No pass','No stock'];
+const dupKey=(so,item,mat)=>String(so||'').trim()+'|'+(String(item||'').trim()?'I'+(parseInt(item,10)||String(item).trim()):'M'+String(mat||'').trim().toUpperCase());
+let DUPS={},dupT=0,dupSeq=0;
+function localDups(){const open={};R.forEach(r=>{if(REOPEN_OK.includes(r.status)||!r.so)return;open[dupKey(r.so,r.item,r.material)]={docNo:r.docNo,status:r.status}});
+  const seen={},o={};L.forEach((l,i)=>{const so=soOf(l);if(!so||(!l.material&&!l.item))return;const k=dupKey(so,l.item,l.material);if(open[k])o[l.id]=open[k];else if(seen[k]!=null)o[l.id]={inBatch:seen[k]+1};else seen[k]=i});return o}
+/** ตรวจทันทีจากข้อมูลในเครื่อง แล้วยืนยันกับเซิร์ฟเวอร์ (ครอบคลุมทุกเอกสาร ไม่จำกัดวัน) */
+function checkDups(now){DUPS=localDups();renderDup();clearTimeout(dupT);if(!L.length||!ME)return;
+  dupT=setTimeout(async()=>{const seq=++dupSeq,ls=L.slice();try{const j=await api('checkDup',{keys:ls.map(l=>({so:soOf(l),item:l.item,material:l.material}))});if(seq!==dupSeq)return;
+    const o={};(j.dups||[]).forEach(d=>{const l=ls[d.i];if(l&&L.includes(l))o[l.id]=d.inBatch?{inBatch:d.first+1}:{docNo:d.docNo,status:d.status}});DUPS=o;renderDup()}catch(e){}},now?0:500)}
+function renderDup(){$$('#itemsBody tr[data-id]').forEach(tr=>{const d=DUPS[+tr.dataset.id];tr.classList.toggle('dup',!!d);tr.title=d?(d.inBatch?`ซ้ำกับแถว ${d.inBatch} ในใบนี้`:`SO / Item นี้เปิดแล้ว: ${d.docNo} (${d.status})`):''});
+  const ids=Object.keys(DUPS),bar=$('#dupBar');
+  if(!ids.length){bar.hidden=true;bar.innerHTML=''}else{bar.hidden=false;
+    bar.innerHTML=`<div class="db-t"><b>⚠ เปิดซ้ำไม่ได้ ${ids.length} รายการ</b><span>SO + Item นี้มีใบสั่งงานอยู่แล้ว (ยกเว้นที่ยกเลิก / No pass / No stock)</span></div>
+      <div class="db-l">${L.map((l,i)=>{const d=DUPS[l.id];return d?`<span class="db-i" data-id="${l.id}">แถว ${i+1} · SO ${esc(soOf(l))} / ${l.item?'Item '+esc(l.item):esc(l.material)} → ${d.inBatch?`ซ้ำกับแถว ${d.inBatch}`:`<b>${esc(d.docNo)}</b> ${esc(d.status)}`}</span>`:''}).join('')}</div>
+      <button type="button" class="btn sm bad" id="dupDel">ลบแถวที่ซ้ำ</button>`}
+  renderDock()}
+$('#dupBar').addEventListener('click',e=>{if(e.target.closest('#dupDel')){const n=Object.keys(DUPS).length;L=L.filter(l=>!DUPS[l.id]);DUPS={};renderItems();checkDups();toast(`ลบแถวที่ซ้ำ ${n} แถวแล้ว`,'okk');return}
+  const i=e.target.closest('.db-i');if(i){const tr=$(`#itemsBody tr[data-id="${i.dataset.id}"]`);if(tr){tr.scrollIntoView({behavior:'smooth',block:'center'});tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash')}}});
+function lineErrs(l){const e=[];if(!l.material)e.push('material');const q=toNum(l.qty);if(!(q>0))e.push('qty');if(!soOf(l))e.push('so');if(DUPS[l.id])e.push('dup');return e}
 function lineWarn(l){const w=[];if(!l.sloc)w.push('sloc');if(!l.desc)w.push('desc');if(!l.itemCat)w.push('itemCat');return w}
 
 /* ================= classify / parse ================= */
@@ -1485,7 +1545,7 @@ function importPV(){if(!PV)return;let n=0;
     if(!lf.material&&!lf.desc&&!lf.qty)return;
     newLine(lf);n++});
   PV=null;renderPreview();renderSV();
-  toast(n?`นำเข้า <b>${n}</b> รายการแล้ว ✓`:'ไม่พบรายการที่นำเข้าได้',n?'okk':'bad');
+  toast(n?`นำเข้า <b>${n}</b> รายการแล้ว ✓`:'ไม่พบรายการที่นำเข้าได้',n?'okk':'bad');if(n)checkDups(true);
   if(n)setTimeout(()=>$('#itemsCard').scrollIntoView({behavior:'smooth',block:'start'}),150)}
 
 /* ================= OCR — อ่านตารางจากรูป (ทำงานในเครื่องผู้ใช้) ================= */
@@ -1520,7 +1580,7 @@ function detectGrid(g,W,H){const R=3,T=8,GAP=3;
 function cellCanvas(g,W,[x0,x1],[y0,y1],S){const w=x1-x0+1,h=y1-y0+1;if(w<3||h<3)return null;const v=new Float32Array(w*h);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)v[y*w+x]=g[(y0+y)*W+x0+x];
   const s=Float32Array.from(v).sort(),bg=s[Math.floor(s.length*.8)],ink=s[Math.floor(s.length*.02)];if(bg-ink<40)return null;
-  const n=v.map(p=>Math.max(0,Math.min(1,(p-ink)/(bg-ink)))),dk=new Array(h).fill(0);
+  const n=v.map(p=>Math.pow(Math.max(0,Math.min(1,(p-ink)/(bg-ink))),1.8)),dk=new Array(h).fill(0);   // gamma: เส้นตัวอักษรหนาขึ้น
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(n[y*w+x]<.5)dk[y]++;
   for(let y=0;y<h;y++)if(dk[y]>w*.6&&!(dk[y-2]>w*.6)&&!(dk[y+2]>w*.6))for(let x=0;x<w;x++)n[y*w+x]=1;
   const c=document.createElement('canvas');c.width=w;c.height=h;const cx=c.getContext('2d'),d=cx.createImageData(w,h);
@@ -1528,12 +1588,46 @@ function cellCanvas(g,W,[x0,x1],[y0,y1],S){const w=x1-x0+1,h=y1-y0+1;if(w<3||h<3
   const o=document.createElement('canvas');o.width=w*S+40;o.height=h*S+40;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);
   ox.imageSmoothingEnabled=true;ox.imageSmoothingQuality='high';ox.drawImage(c,20,20,w*S,h*S);return o}
 /* คำภาษาไทยที่พบบ่อย — ใช้แก้คำที่อ่านเพี้ยน (เพิ่มคำจาก Description ในชีท Materials อัตโนมัติ) */
-const OCR_TH=['เหล็กแผ่นดำ','เหล็กแผ่นขาว','เหล็กแผ่นลาย','เหล็กแผ่นกัลวาไนซ์','เหล็กแผ่นสังกะสี','เหล็กฉาก','เหล็กรูปพรรณ','เหล็กท่อ','เหล็กท่อดำ','เหล็กท่อกลม','เหล็กท่อเหลี่ยม','เหล็กกล่อง','เหล็กแบน','เหล็กตัวซี','เหล็กตัวยู','เหล็กรางน้ำ','เหล็กไวด์แฟลนจ์','เหล็กเอชบีม','เหล็กไอบีม','เหล็กเพลา','เหล็กเส้น','เหล็กเส้นกลม','เหล็กข้ออ้อย','เหล็กตะแกรง','เหล็ก','แผ่น','ดำ','ขาว','ท่อ','ฉาก','กลม','เหลี่ยม'];
+const OCR_TH=['เหล็กแผ่นดำ','เหล็กแผ่นขาว','เหล็กแผ่นลาย','เหล็กแผ่นกัลวาไนซ์','เหล็กแผ่นสังกะสี','เหล็กฉาก','เหล็กรูปพรรณ','เหล็กท่อ','เหล็กท่อดำ','เหล็กท่อกลม','เหล็กท่อเหลี่ยม','เหล็กกล่อง','เหล็กแบน','เหล็กตัวซี','เหล็กตัวยู','เหล็กรางน้ำ','เหล็กไวด์แฟลนจ์','เหล็กเอชบีม','เหล็กไอบีม','เหล็กเพลา','เหล็กเส้น','เหล็กเส้นกลม','เหล็กข้ออ้อย','เหล็กตะแกรง','เหล็ก','แผ่น','ดำ','ขาว','ท่อ','ฉาก','กลม','เหลี่ยม','ตัวซี','ตัวซีมีขอบ','ตัวยู','มอก','ตรง','รางน้ำ','เส้นกลม','ข้ออ้อย','แบน','ลาย','กัลวาไนซ์','ไม่ตรง','ชุบ','ดิบ'];
 let THV=null;
 function thVocab(){if(THV)return THV;const s=new Set(OCR_TH);DESCSET.forEach(d=>(String(d||'').match(/[฀-๿]+/g)||[]).forEach(w=>{if(w.length>=2)s.add(w)}));return THV=[...s]}
-function thFix(seg){seg=seg.replace(/ํา/g,'ำ');const V=thVocab();if(V.includes(seg))return seg;let best=null,bd=99;
+function thFixD(seg){seg=seg.replace(/ํา/g,'ำ');const V=thVocab();if(V.includes(seg))return [seg,0];let best=null,bd=99;
   V.forEach(w=>{if(Math.abs(w.length-seg.length)>2)return;const d=lev(w,seg);if(d<bd||(d===bd&&best&&w.length>best.length)){bd=d;best=w}});
-  return best&&bd<=Math.max(1,Math.floor(best.length*.25))?best:seg}
+  return best&&bd<=Math.max(1,Math.floor(best.length*.25))?[best,bd]:[seg,99]}
+const thFix=s=>thFixD(s)[0];
+/** ตัวอักษรทีละตัวจากผล Tesseract (มีตำแหน่ง + ลำดับคำ) */
+function ocrSyms(d){const o=[];let wi=0;(d.blocks||[]).forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(w=>{wi++;(w.symbols||[]).forEach(s=>o.push({c:s.text,x0:s.bbox.x0,x1:s.bbox.x1,y0:s.bbox.y0,y1:s.bbox.y1,w:wi,wc:w.confidence}))}))));
+  const tx=String(d.text||'');let k=0;o.forEach(s=>{const j=tx.indexOf(s.c,k);if(j<0)return;k=j+s.c.length;let sp=false;while(k<tx.length&&/\s/.test(tx[k])){sp=true;k++}s.sp=sp});   // มีเว้นวรรคหลังตัวนี้ไหม (ตามข้อความที่อ่านได้)
+  return o}
+/** รวมผลระดับตัวอักษร: คำไทยจากตัวอ่านไทย (ที่ผ่านการตรวจ) + ที่เหลือจากตัวอ่านอังกฤษ ตามตำแหน่งในภาพ
+ *  ตัดคำไทยปลอมที่เกิดจากอ่าน "mm" เป็น "ทาทา/กากา" (ติดหลังตัวเลข หรือรูปแบบซ้ำ) และสระ/วรรณยุกต์ลอย */
+function ocrMergeSym(es,ts,en){const TH=/[฀-๿]/,BASE=/[ก-ฮเ-ไ]/g;
+  if(!ts.some(s=>TH.test(s.c)))return en;
+  const cw=es.map(s=>s.x1-s.x0).filter(x=>x>0).sort((a,b)=>a-b),aw=cw[cw.length>>1]||20,cl=[];let cur=null;
+  ts.forEach((s,i)=>{if(TH.test(s.c)){if(cur&&s.x0<=cur.x1+aw*.6){cur.t+=s.c;cur.x1=Math.max(cur.x1,s.x1);cur.ix.push(i)}else{cur={t:s.c,x0:s.x0,x1:s.x1,prev:ts[i-1],ix:[i]};cl.push(cur)}}else cur=null});
+  const acc=cl.filter(c=>{const t=c.t.replace(/ํา/g,'ำ'),nb=(t.match(BASE)||[]).length,[fx,d]=thFixD(t),pv=c.prev;
+    const glued=pv&&/[\d.]/.test(pv.c)&&c.x0-pv.x1<aw*.6,rep=/^(?:[ก-ฮ]า){2,}ะ?$/.test(t.replace(/^[ัิ-ฺ็-๎]+/,''));
+    c.t=d<99?fx:t;return nb>=2&&(d<99||!(glued||rep))});
+  if(!acc.length)return en;
+  const inC=cx=>acc.some(c=>c.x0<=cx&&cx<c.x1-aw*.5),aset=new Set(acc.flatMap(c=>c.ix)),lat=ts.filter((s,i)=>!aset.has(i));
+  const wt=new Set(es.filter(s=>inC((s.x0+s.x1)/2)).map(s=>s.w));
+  const km=new Set();lat.forEach(l=>{let bj=-1,bi=0;es.forEach((s,j)=>{if(!wt.has(s.w)||inC((s.x0+s.x1)/2))return;const ov=Math.min(s.x1,l.x1)-Math.max(s.x0,l.x0);if(ov<=0)return;const iou=ov/(Math.max(s.x1,l.x1)-Math.min(s.x0,l.x0));if(iou>bi){bi=iou;bj=j}});if(bj>=0)km.add(bj)});
+  const seq=es.filter((s,j)=>!inC((s.x0+s.x1)/2)&&(!wt.has(s.w)||km.has(j))).map(s=>({e:1,s}));   // คำอังกฤษที่ทับคำไทย: เก็บเฉพาะตัวที่ตรงกับตัวอักษรละตินที่ตัวอ่านไทยเห็น (จับคู่ 1:1 ตามตำแหน่ง)
+  acc.sort((a,b)=>a.x0-b.x0).forEach(c=>{const cc=(c.x0+c.x1)/2;let k=seq.findIndex(o=>o.e&&(o.s.x0+o.s.x1)/2>cc);if(k<0)k=seq.length;seq.splice(k,0,{c})});
+  const spA=c=>{const s=ts[c.ix[c.ix.length-1]];return s&&s.sp!=null?s.sp:null},spB=c=>{const s=ts[c.ix[0]-1];return s&&s.sp!=null?s.sp:null};
+  let out='',pv=null;seq.forEach(o=>{if(pv){let sp;if(o.e&&pv.e)sp=o.s.w!==pv.s.w;else if(o.e&&/^[.,;:)]$/.test(o.s.c))sp=false;
+      else{const f=pv.c?spA(pv.c):spB(o.c);sp=f!=null?f:((o.e?o.s.x0:o.c.x0)-(pv.e?pv.s.x1:pv.c.x1))>aw*.4}if(sp)out+=' '}out+=o.e?o.s.c:o.c.t;pv=o});
+  return out.replace(/([\u0E00-\u0E7F])[a-z](?=[A-Z0-9])/g,'$1').replace(/\s+/g,' ').trim()}   // ตัด a-z ตัวเดียวที่ติดระหว่างคำไทยกับรหัส
+/** คำอังกฤษตัวเล็กสั้น ๆ ที่ความมั่นใจต่ำ (เช่น "uan.") อาจเป็นคำไทย → อ่านซ้ำเฉพาะคำด้วยตัวอ่านไทยล้วน รับเฉพาะคำที่รู้จัก */
+let OCRTH1=null;
+async function fixLatinThai(cv,es,out){const ws={};es.forEach(s=>{const w=ws[s.w]=ws[s.w]||{t:'',x0:1e9,y0:1e9,x1:0,y1:0,c:s.wc};w.t+=s.c;w.x0=Math.min(w.x0,s.x0);w.y0=Math.min(w.y0,s.y0);w.x1=Math.max(w.x1,s.x1);w.y1=Math.max(w.y1,s.y1)});
+  for(const w of Object.values(ws)){if(!/^[a-z@]{2,6}\.?$/.test(w.t)||w.c>=85||!out.includes(w.t))continue;
+    try{OCRTH1=OCRTH1||ocrWorker('tha','');const wk=await OCRTH1,pad=Math.round((w.y1-w.y0)*.5),c=document.createElement('canvas');c.width=w.x1-w.x0+pad*2;c.height=w.y1-w.y0+pad*2;
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,w.x0-pad,w.y0-pad,c.width,c.height,0,0,c.width,c.height);
+      const r=String((await wk.recognize(c)).data.text||'').replace(/\s+/g,''),th=(r.match(/[฀-๿]+/g)||[]).join(''),[fx,d]=thFixD(th);
+      if(th&&d<=1)out=out.replace(w.t,fx+(w.t.endsWith('.')?'.':''))}catch(e){}}
+  return out}
+
 /** รวมผลอ่าน 2 แบบ: คำไทยจากตัวอ่านไทย + ตัวเลข/อังกฤษท้ายข้อความจากตัวอ่านอังกฤษ (แม่นกว่า เช่น SS400 ไม่กลายเป็น 55400) */
 function ocrMerge(th,en){const TH=/[฀-๿]/,tk=[];
   String(th||'').replace(/ํา/g,'ำ').split(/\s+/).forEach(w=>{if(!w)return;if(!TH.test(w)){tk.push({t:w});return}
@@ -1545,16 +1639,17 @@ function ocrMerge(th,en){const TH=/[฀-๿]/,tk=[];
 async function ocrCells(gi,ld){const {g,W,grid}=gi,nr=grid.rows.length,nc=grid.cols.length;
   const rowH=median(grid.rows.map(([a,b])=>b-a+1))||20,S=Math.max(2,Math.min(5,Math.round(70/rowH)));
   const cells=grid.rows.map(r=>grid.cols.map(c=>cellCanvas(g,W,c,r,S)));
-  const E=grid.rows.map(()=>Array(nc).fill('')),T=grid.rows.map(()=>Array(nc).fill(null));let done=0,extra=0,conf=0,cn=0,thChain=Promise.resolve();
+  const E=grid.rows.map(()=>Array(nc).fill('')),T=grid.rows.map(()=>Array(nc).fill(null)),ES=grid.rows.map(()=>Array(nc).fill(null)),TS=grid.rows.map(()=>Array(nc).fill(null));let done=0,extra=0,conf=0,cn=0,thChain=Promise.resolve();
   const tick=()=>ld.prog(done/(nr*nc+extra));
   for(let ci=0;ci<nc;ci++){ld.sub(`พบตาราง ${nr} แถว × ${nc} คอลัมน์ · อ่านคอลัมน์ ${ci+1}/${nc}`);
-    let nx=0;const lane=async w=>{for(let ri;(ri=nx++)<nr;){const cv=cells[ri][ci];LD.cell(ri,ci);if(cv){const {data}=await w.recognize(cv);E[ri][ci]=String(data.text||'').replace(/\s+/g,' ').trim();conf+=data.confidence||0;cn++}done++;tick()}};
+    let nx=0;const lane=async w=>{for(let ri;(ri=nx++)<nr;){const cv=cells[ri][ci];LD.cell(ri,ci);if(cv){const {data}=await w.recognize(cv,{},{blocks:true,text:true});E[ri][ci]=String(data.text||'').replace(/\s+/g,' ').trim();ES[ri][ci]=ocrSyms(data);conf+=data.confidence||0;cn++}done++;tick()}};
     await Promise.all([OCRW,OCRW2].filter(Boolean).map(lane));                       // อ่าน 2 ช่องพร้อมกัน
     const vals=E.map(r=>r[ci]).filter(Boolean),num=vals.filter(v=>/^[\d.,]+$/.test(v)).length,code=vals.filter(v=>/^[0-9A-Z][0-9A-Z\-./]{2,}$/.test(v)).length;
     if(vals.length&&num<vals.length*.6&&code<vals.length*.6){extra+=nr;const col=ci;     // คอลัมน์ข้อความ → อ่านภาษาไทยเพิ่ม (ทำคู่ขนาน)
-      thChain=thChain.then(async()=>{const w=await thaiWorker();for(let ri=0;ri<nr;ri++){const cv=cells[ri][col];if(cv){const {data}=await w.recognize(cv);T[ri][col]=String(data.text||'').replace(/\s+/g,' ').trim()}done++;tick()}})}}
+      thChain=thChain.then(async()=>{const w=await thaiWorker();for(let ri=0;ri<nr;ri++){const cv=cells[ri][col];if(cv){const {data}=await w.recognize(cv,{},{blocks:true,text:true});TS[ri][col]=ocrSyms(data);
+        T[ri][col]=await fixLatinThai(cv,ES[ri][col]||[],ocrMergeSym(ES[ri][col]||[],TS[ri][col],E[ri][col]))}done++;tick()}})}}
   LD.cell(nr,nc-1);ld.sub('อ่านคำภาษาไทย…');await thChain;
-  let rows=E.map((r,ri)=>r.map((v,ci)=>fixOcr(T[ri][ci]!=null?ocrMerge(T[ri][ci],v):v))).filter(r=>r.filter(Boolean).length>=2);
+  let rows=E.map((r,ri)=>r.map((v,ci)=>fixOcr(T[ri][ci]!=null?T[ri][ci]:v))).filter(r=>r.filter(Boolean).length>=2);
   const used=Array.from({length:nc},(_,i)=>rows.some(r=>r[i]));rows=rows.map(r=>r.filter((_,i)=>used[i]));
   return {rows,conf:Math.round(conf/Math.max(1,cn))}}
 /** รูปที่ไม่มีเส้นตาราง: ขยาย + ขาวดำ แล้วอ่านทั้งภาพ */
@@ -1587,7 +1682,7 @@ async function ocrFile(file){
     const inf=inferMap(rows);
     await LD.ok(`อ่านได้ ${inf.body.length} แถว`);
     setPV(inf,{img:th.toDataURL('image/jpeg',.85),conf});
-  }catch(e){LD.hide();toast(esc(e.message||String(e)),'bad');if(/load|โหลด/i.test(e.message||'')){OCRW=OCRW2=OCRTP=null}}
+  }catch(e){LD.hide();toast(esc(e.message||String(e)),'bad');if(/load|โหลด/i.test(e.message||'')){OCRW=OCRW2=OCRTP=OCRTH1=null}}
   finally{OCR_BUSY=false}}
 let OCR_BUSY=false;
 /** แปลงผล OCR (ตำแหน่งคำ) → ตารางแถว/คอลัมน์ */
@@ -1611,7 +1706,7 @@ function ocrToRows(data){
   const used=cols.map((_,i)=>rows.some(r=>r[i]));rows=rows.map(r=>r.filter((_,i)=>used[i]));
   return rows.filter(r=>r.filter(Boolean).length>=2)}
 function fixOcr(s){s=String(s).replace(/[|¦]/g,' ').replace(/[“”"']/g,'').replace(/\s+/g,' ').trim();
-  if(/[A-Za-z\u0E00-\u0E7F]/.test(s))s=s.replace(/\$/g,'S').replace(/(^|[\s\u0E00-\u0E7F])[S5]{2}(\d{3}[A-Z]?)(?=\s|$)/g,'$1SS$2');   // เกรดเหล็ก SS400 ที่อ่านเป็น $5400 / 55400
+  if(/[A-Za-z\u0E00-\u0E7F]/.test(s))s=s.replace(/\$/g,'S').replace(/(^|[\s\u0E00-\u0E7F])[S5]{2,3}(\d{3}[A-Z]?)(?=\s|$)/g,'$1SS$2');   // เกรดเหล็ก SS400 ที่อ่านเป็น $5400 / 55400
   if(/^[\dOoIlSB,.\s]+$/.test(s)&&/\d/.test(s))s=s.replace(/[Oo]/g,'0').replace(/[Il]/g,'1').replace(/\s/g,'');
   if(/^[0-9A-Z]{2,}(-[0-9A-Z0OIl]{2,})+$/i.test(s.replace(/\s/g,'')))s=fixMat(s.replace(/\s/g,'').toUpperCase());
   return s}
@@ -1637,16 +1732,16 @@ const rmPh=l=>H.remark?(useRm(l)?'+ เพิ่มเฉพาะแถวน�
 /** Remark ที่บันทึกจริง = Remark หัวใบ (ถ้าแถวนี้ใช้) + Remark เฉพาะแถว */
 const finalRemark=l=>[useRm(l)?H.remark:'',l.remarkOwn?l.remark:''].map(s=>String(s||'').trim()).filter(Boolean).join('\n');
 let SEL=new Set(),selLast=-1;
-function rowHTML(l,i){const s=SEL.has(l.id);return `<tr data-id="${l.id}" class="${l.isNew?'new':''} ${s?'sel':''}"><td class="idx"><label class="ck"><input type="checkbox" data-sel ${s?'checked':''}><i></i><span>${i+1}</span></label></td>${GF.map(([k])=>`<td class="${k==='qa'?'qa-c':''}">${cellHTML(l,k)}</td>`).join('')}<td><button class="del" data-del title="ลบแถว">${ic('trash')}</button></td></tr>`}
+function rowHTML(l,i){const s=SEL.has(l.id);return `<tr data-id="${l.id}" class="${l.isNew?'new':''} ${s?'sel':''} ${DUPS[l.id]?'dup':''}"><td class="idx"><label class="ck"><input type="checkbox" data-sel ${s?'checked':''}><i></i><span>${i+1}</span></label></td>${GF.map(([k])=>`<td class="${k==='qa'?'qa-c':''}">${cellHTML(l,k)}</td>`).join('')}<td><button class="del" data-del title="ลบแถว">${ic('trash')}</button></td></tr>`}
 function renderItems(){const tb=$('#itemsBody');
   tb.innerHTML=L.length?L.map(rowHTML).join(''):`<tr><td colspan="${GF.length+2}"><div class="empty">${ic('empty')}<div>ยังไม่มีรายการ — วางข้อมูลจาก SAP ที่ขั้นตอน 2 หรือกด "เพิ่มแถว"</div></div></td></tr>`;
-  L.forEach(l=>l.isNew=false);SEL=new Set([...SEL].filter(id=>L.some(l=>l.id===id)));renderSel();renderSum()}
+  L.forEach(l=>l.isNew=false);SEL=new Set([...SEL].filter(id=>L.some(l=>l.id===id)));Object.keys(DUPS).forEach(id=>{if(!L.some(l=>l.id==id))delete DUPS[id]});renderSel();renderSum();renderDup()}
 function renderSum(){renderCat();const n=L.length,qa=L.filter(l=>l.qa).length,bad=L.filter(l=>lineErrs(l).length).length,noCat=L.filter(l=>!l.itemCat).length,qty=L.reduce((s,l)=>s+(toNum(l.qty)||0),0);
   const sos=new Set(L.map(soOf).filter(Boolean)).size;
   $('#sumbar').innerHTML=n?`<span class="s"><b>${n}</b>รายการ</span><span class="s"><b>${sos}</b>SO</span><span class="s"><b>${fmtN(qty)}</b>PC.</span><span class="s"><b style="color:var(--qa)">${qa}</b>ไป QA ก่อน</span><span class="s"><b style="color:var(--o5)">${n-qa}</b>ไป WH โดยตรง</span>${bad?`<span class="s" style="color:var(--bad)"><b style="color:var(--bad)">${bad}</b>รายการข้อมูลไม่ครบ (ช่องสีแดง)</span>`:''}${noCat?`<span class="s" style="color:#B7791F"><b style="color:#B7791F">${noCat}</b>ยังไม่เลือก Item Cat.</span>`:''}`:'<span class="hint">ยังไม่มีรายการ</span>';
   renderDock();saveDraft();renderCounts()}
-function renderDock(){const n=L.length,bad=L.filter(l=>lineErrs(l).length).length;$('#bulk').classList.toggle('on',SEL.size>0&&!!ME&&curView==='sv');
-  const miss=[];if(!H||!H.custCode)miss.push('Sold-to pt');if(H&&!H.custName)miss.push('ชื่อลูกค้า');if(H&&!H.shipDate)miss.push('วันที่ขึ้นของ');if(bad)miss.push(`${bad} รายการไม่ครบ`);
+function renderDock(){const n=L.length,bad=L.filter(l=>lineErrs(l).some(x=>x!=='dup')).length,dn=Object.keys(DUPS).length;$('#bulk').classList.toggle('on',SEL.size>0&&!!ME&&curView==='sv');
+  const miss=[];if(!H||!H.custCode)miss.push('Sold-to pt');if(H&&!H.custName)miss.push('ชื่อลูกค้า');if(H&&!H.shipDate)miss.push('วันที่ขึ้นของ');if(bad)miss.push(`${bad} รายการไม่ครบ`);if(dn)miss.push(`${dn} รายการเปิดซ้ำ`);
   $('#dock').classList.toggle('on',!!ME&&curView==='sv'&&n>0);$('#dockN').textContent=n;
   if(n)$('#dockMsg').innerHTML=`ลูกค้า <b>${esc(short(H.custName||H.custCode||'-',30))}</b> · ขึ้นของ <b>${H.shipDate?fmtD(H.shipDate):'-'}</b><br>`+(miss.length?`<span class="e">ยังขาด: ${miss.join(', ')}</span>`:'<span class="okt">พร้อมส่ง ✓ · กด Ctrl+Enter ได้</span>')}
 function renderHeader(){const a=document.activeElement;
@@ -1711,7 +1806,53 @@ async function saveNewCust(){const cust={code:$('#ncCode').value.trim(),name:$('
 $('#custHint').addEventListener('click',e=>{if(e.target.closest('[data-addcust]'))openAddCust()});
 
 /* ---- SV events ---- */
-$('#rmChips').innerHTML=RM_CHIPS.map(c=>`<span class="chip" data-rm="${esc(c)}">+ ${esc(c)}</span>`).join('');
+/* ---- ปุ่ม Remark ด่วน: ตั้งค่าได้ทั้งของตัวเอง และของทีม (ของตัวเองมาก่อน) ---- */
+let PREFS={me:{},team:{}};
+const chipSrc=()=>PREFS.me&&PREFS.me.rmChips?'me':PREFS.team&&PREFS.team.rmChips?'team':'def';
+const chipList=s=>{s=s||chipSrc();const v=s==='me'?PREFS.me.rmChips:s==='team'?PREFS.team.rmChips:null;return (v||RM_CHIPS.map(t=>({t,on:true}))).map(x=>({t:x.t,on:x.on!==false}))};
+const rmChips=()=>chipList().filter(x=>x.on).map(x=>x.t);
+const canTeamPref=()=>!!ME&&['SV_SUP','ADMIN'].includes(ME.role)&&!!ME.dep;
+function renderChips(){$('#rmChips').innerHTML=rmChips().map(c=>`<span class="chip" data-rm="${esc(c)}">+ ${esc(c)}</span>`).join('')+
+  `<button type="button" class="chip chip-edit" id="rmEdit" title="แก้ไขปุ่มด่วน — ของฉัน / ของทีม">${ic('edit')}แก้ไข</button>`}
+renderChips();
+function openChipEditor(){const src=chipSrc();let scope=src==='team'&&canTeamPref()?'team':'me',work=chipList(scope==='me'?(PREFS.me.rmChips?'me':src):(PREFS.team.rmChips?'team':'def')),dirty=false;
+  $('#modal').className='modal form chipx';
+  const draw=()=>{const ro=scope==='team'&&!canTeamPref(),srcTxt={me:'ชุดของฉัน',team:`ชุดของทีม ${esc(ME.dep||'')}`,def:'ค่าเริ่มต้นของระบบ'}[chipSrc()];
+    $('#modal').innerHTML=`<h3>ปุ่ม Remark ด่วน</h3><p class="hint" style="margin:2px 0 12px">ตอนนี้คุณใช้: <b>${srcTxt}</b> · ชุดของฉันจะใช้ก่อนชุดของทีม</p>
+     <div class="cx-tabs"><button type="button" class="${scope==='me'?'on':''}" data-sc="me">👤 ของฉัน${PREFS.me.rmChips?' <i>ตั้งแล้ว</i>':''}</button><button type="button" class="${scope==='team'?'on':''}" data-sc="team">👥 ทีม ${esc(ME.dep||'-')}${PREFS.team.rmChips?' <i>ตั้งแล้ว</i>':''}${canTeamPref()?'':' 🔒'}</button></div>
+     ${ro?'<div class="cx-ro">🔒 ดูได้อย่างเดียว — เฉพาะหัวหน้าทีม (SV_SUP) / ผู้ดูแลระบบที่แก้ชุดของทีมได้</div>':''}
+     <div class="cx-l" id="cxL">${work.map((x,i)=>`<div class="cx-i ${x.on?'':'off'}" data-i="${i}" draggable="${!ro}"><span class="hd" title="ลากเพื่อเรียง">⋮⋮</span>
+       <label class="ck" title="แสดง / ซ่อน"><input type="checkbox" data-k="on" ${x.on?'checked':''} ${ro?'disabled':''}><i></i></label>
+       <input class="in" data-k="t" value="${esc(x.t)}" maxlength="80" ${ro?'disabled':''}>
+       <button type="button" class="ib" data-mv="-1" ${ro||!i?'disabled':''} title="เลื่อนขึ้น">↑</button><button type="button" class="ib" data-mv="1" ${ro||i===work.length-1?'disabled':''} title="เลื่อนลง">↓</button><button type="button" class="ib bad" data-del ${ro?'disabled':''} title="ลบ">✕</button></div>`).join('')||'<div class="hint" style="padding:10px">ยังไม่มีปุ่ม</div>'}</div>
+     ${ro?'':`<div class="cx-add"><input class="in" id="cxNew" placeholder="เพิ่มปุ่มใหม่ เช่น ห้ามมีรอยเชื่อม แล้วกด Enter" maxlength="80"><button type="button" class="btn sm" id="cxAddB">+ เพิ่ม</button></div>`}
+     <div class="cx-pv"><span class="hint">ตัวอย่าง:</span>${work.filter(x=>x.on&&x.t.trim()).map(x=>`<span class="chip">+ ${esc(x.t)}</span>`).join('')||'<span class="hint">— ไม่แสดงปุ่ม —</span>'}</div>
+     <div class="m-f">${ro?'':`<button type="button" class="btn sm ghost" id="cxReset">${scope==='me'?(PREFS.me.rmChips?'ลบชุดของฉัน (กลับไปใช้ชุดทีม)':'เริ่มจากค่าเริ่มต้น'):(PREFS.team.rmChips?'ลบชุดของทีม (กลับค่าเริ่มต้น)':'เริ่มจากค่าเริ่มต้น')}</button>`}
+       <span style="flex:1"></span><button type="button" class="btn ghost" id="cxX">${ro?'ปิด':'ยกเลิก'}</button>${ro?'':`<button type="button" class="btn pri" id="cxOk">บันทึก${scope==='team'?'ให้ทั้งทีม':'ของฉัน'}</button>`}</div>`;
+    bind()};
+  const sync=()=>{$$('#cxL .cx-i').forEach(r=>{const x=work[+r.dataset.i];x.t=$('[data-k=t]',r).value;x.on=$('[data-k=on]',r).checked})};
+  const add=()=>{const v=$('#cxNew').value.replace(/\s+/g,' ').trim();if(!v)return;if(work.some(x=>x.t===v)){toast('มีปุ่มนี้แล้ว','wh');return}sync();work.push({t:v,on:true});dirty=true;draw();setTimeout(()=>{$('#cxNew').focus();const l=$('#cxL');l.scrollTop=l.scrollHeight},30)};
+  function bind(){
+    $$('.cx-tabs [data-sc]').forEach(b=>b.onclick=()=>{if(b.dataset.sc===scope)return;sync();scope=b.dataset.sc;work=chipList(scope==='me'?(PREFS.me.rmChips?'me':chipSrc()):(PREFS.team.rmChips?'team':'def'));dirty=false;draw()});
+    $('#cxX').onclick=closeOverlays;
+    const L2=$('#cxL');
+    L2.oninput=e=>{dirty=true;if(e.target.dataset.k==='on'){e.target.closest('.cx-i').classList.toggle('off',!e.target.checked)}sync();const pv=$('.cx-pv');pv.innerHTML='<span class="hint">ตัวอย่าง:</span>'+(work.filter(x=>x.on&&x.t.trim()).map(x=>`<span class="chip">+ ${esc(x.t)}</span>`).join('')||'<span class="hint">— ไม่แสดงปุ่ม —</span>')};
+    L2.onchange=L2.oninput;
+    L2.onclick=e=>{const r=e.target.closest('.cx-i');if(!r)return;const i=+r.dataset.i,b=e.target.closest('button');if(!b||b.disabled)return;sync();
+      if(b.dataset.del!=null)work.splice(i,1);else{const j=i+ +b.dataset.mv;[work[i],work[j]]=[work[j],work[i]]}dirty=true;draw()};
+    let dragI=-1;L2.ondragstart=e=>{const r=e.target.closest('.cx-i');if(!r)return;dragI=+r.dataset.i;r.classList.add('drag');e.dataTransfer.effectAllowed='move'};
+    L2.ondragover=e=>{if(dragI<0)return;e.preventDefault();const r=e.target.closest('.cx-i');$$('#cxL .cx-i').forEach(x=>x.classList.toggle('over',x===r))};
+    L2.ondrop=e=>{e.preventDefault();const r=e.target.closest('.cx-i');if(r&&dragI>=0){sync();const j=+r.dataset.i,[m]=work.splice(dragI,1);work.splice(j,0,m);dirty=true}dragI=-1;draw()};
+    L2.ondragend=()=>{dragI=-1;$$('#cxL .cx-i').forEach(x=>x.classList.remove('drag','over'))};
+    if($('#cxNew')){$('#cxNew').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};$('#cxAddB').onclick=add}
+    if($('#cxReset'))$('#cxReset').onclick=async()=>{const has=scope==='me'?!!PREFS.me.rmChips:!!PREFS.team.rmChips;
+      if(!has){work=RM_CHIPS.map(t=>({t,on:true}));dirty=true;draw();return}
+      if(!await uiConfirm(scope==='me'?'ลบชุดของฉัน?':'ลบชุดของทีม?',scope==='me'?'จะกลับไปใช้ชุดของทีม (หรือค่าเริ่มต้น)':'ทุกคนในทีมที่ไม่ได้ตั้งของตัวเอง จะกลับไปใช้ค่าเริ่มต้น',{ok:'ลบ',danger:true}))return;savePref(scope,null)};
+    if($('#cxOk'))$('#cxOk').onclick=()=>{sync();const v=work.map(x=>({t:x.t.replace(/\s+/g,' ').trim(),on:x.on})).filter(x=>x.t);savePref(scope,v)}}
+  draw();openModal()}
+async function savePref(scope,value){closeOverlays();
+  const r=await task(value?'กำลังบันทึกปุ่ม Remark':'กำลังลบการตั้งค่า',['บันทึกลง Google Sheet (ชีท Prefs)'],()=>api('savePrefs',{scope,name:'rmChips',value}),'บันทึกแล้ว');
+  if(r){PREFS=r.prefs||PREFS;saveSnap();renderChips();toast(value?`บันทึกปุ่ม Remark ${scope==='team'?'ของทีม '+esc(ME.dep):'ของฉัน'} แล้ว (${value.filter(x=>x.on).length} ปุ่ม)`:'ลบการตั้งค่าแล้ว','okk')}}
 $('#hCust').addEventListener('input',e=>{const v=e.target.value.trim();if(!D.cust[v]&&NAME2CODE[v]){setCust(NAME2CODE[v]);e.target.value=H.custCode}else{H.custCode=v;if(D.cust[v])setCust(v)}renderHeader();renderSum()});
 $('#hCustName').addEventListener('input',e=>{const v=e.target.value;H.custName=v;const t=v.trim();
   if(NAME2CODE[t]){H.custCode=NAME2CODE[t];renderHeader()}                              // พิมพ์/เลือกชื่อ → รหัสขึ้นเอง
@@ -1720,7 +1861,7 @@ $('#hCustName').addEventListener('input',e=>{const v=e.target.value;H.custName=v
 $('#hShip').addEventListener('click',e=>{e.stopPropagation();if(POP.anchor===e.currentTarget){closePop();return}openCal(e.currentTarget,H.shipDate,v=>{H.shipDate=v;renderHeader();renderSum()})});
 $('#hRemark').addEventListener('input',e=>{H.remark=e.target.value;renderItemsKeepFocus()});
 $$('.date-chips .chip').forEach(ch=>ch.onclick=()=>{H.shipDate=addDays(+ch.dataset.dd);renderHeader();renderSum()});
-$('#rmChips').onclick=e=>{const c=e.target.closest('[data-rm]');if(!c)return;const lines=H.remark.split('\n').filter(x=>x.trim());lines.push(`${lines.length+1}.${c.dataset.rm}`);H.remark=lines.join('\n');renderHeader();renderItemsKeepFocus()};
+$('#rmChips').onclick=e=>{if(e.target.closest('#rmEdit'))return openChipEditor();const c=e.target.closest('[data-rm]');if(!c)return;const lines=H.remark.split('\n').filter(x=>x.trim());lines.push(`${lines.length+1}.${c.dataset.rm}`);H.remark=lines.join('\n');renderHeader();renderItemsKeepFocus()};
 $('#qaSwitch').onclick=()=>{setQA(!H.qa);renderSV()};
 async function clearForm(){if(L.length&&!await uiConfirm('ล้างข้อมูลใบนี้ทั้งหมด?',`รายการ ${L.length} แถว และข้อมูลหัวใบจะถูกล้าง`,{ok:'ล้างข้อมูล',danger:true}))return;H=freshH();L=[];PV=null;renderPreview();renderSV()}
 $('#btnClear').onclick=clearForm;$('#btnDockClear').onclick=clearForm;
@@ -1733,7 +1874,7 @@ const tbody=$('#itemsBody');
 tbody.addEventListener('input',e=>{const el=e.target,tr=el.closest('tr'),l=tr&&L.find(x=>x.id==tr.dataset.id);if(!l||!el.dataset.f)return;
   const k=el.dataset.f;if(k==='remark'){l.remark=el.value;l.remarkOwn=el.value!==''}else if(k==='item'){l.item=el.value;l.itemAuto=false}else l[k]=el.value;
   if(l.auto)delete l.auto[k];el.classList.remove('auto');renderSum()});
-tbody.addEventListener('change',e=>{const el=e.target,tr=el.closest('tr'),l=tr&&L.find(x=>x.id==tr.dataset.id);if(!l||!el.dataset.f)return;
+tbody.addEventListener('change',e=>{const el=e.target,tr=el.closest('tr'),l=tr&&L.find(x=>x.id==tr.dataset.id);if(!l||!el.dataset.f)return;if(/^(so|item|material)$/.test(el.dataset.f))setTimeout(()=>checkDups(),0);
   const k=el.dataset.f;if(k==='material'){l.material='';setLF(l,'material',el.value)}else setLF(l,k,el.value);refreshRow(tr,l);renderSum()});
 tbody.addEventListener('click',e=>{const tr=e.target.closest('tr');const l=tr&&L.find(x=>x.id==tr.dataset.id);if(!l)return;
   if(e.target.closest('[data-del]')){tr.classList.add('leaving');setTimeout(()=>{L=L.filter(x=>x!==l);renderItems()},280)}
@@ -1753,7 +1894,7 @@ $('#bulk').addEventListener('click',async e=>{const b=e.target.closest('[data-bk
   if(k==='clr'){SEL.clear();renderSel();return}
   if(k==='rmOn')return bulkSet(l=>l.rmUse=true,'ใช้ Remark หัวใบ');
   if(k==='rmOff')return bulkSet(l=>l.rmUse=false,'ไม่ใช้ Remark หัวใบ');
-  if(k==='rmAdd')return popInput(b,{title:`Remark เฉพาะ ${n} แถวที่เลือก`,ph:'เช่น ตัดตามแบบ / แยกแพ็ค',area:true,chips:RM_CHIPS},v=>bulkSet(l=>{l.remark=l.remarkOwn&&l.remark?l.remark+'\n'+v:v;l.remarkOwn=true},'เพิ่ม Remark เฉพาะแถว'));
+  if(k==='rmAdd')return popInput(b,{title:`Remark เฉพาะ ${n} แถวที่เลือก`,ph:'เช่น ตัดตามแบบ / แยกแพ็ค',area:true,chips:rmChips()},v=>bulkSet(l=>{l.remark=l.remarkOwn&&l.remark?l.remark+'\n'+v:v;l.remarkOwn=true},'เพิ่ม Remark เฉพาะแถว'));
   if(k==='grade'||k==='batch')return popInput(b,{title:`${k==='grade'?'เกรด':'Batch'} ของ ${n} แถวที่เลือก`,ph:k==='grade'?'เช่น SS400':'เช่น AKSS400',val:(selLines()[0]||{})[k]||'',up:true},v=>bulkSet(l=>{l[k]=v;if(l.auto)delete l.auto[k]},`ใส่${k==='grade'?'เกรด':' Batch'} ${esc(v||'(ว่าง)')}`));
   if(k==='itemCat')return openList(b,['',...(CFG.itemCats||[])].map(v=>({v,t:v||'— ล้างค่า —'})),it=>bulkSet(l=>l.itemCat=it.v,`Item Cat. ${esc(it.v||'(ว่าง)')}`),150);
   if(k==='qa')return openList(b,[{v:1,t:'ส่ง QA คัดสภาพก่อน'},{v:0,t:'ไม่ต้อง QA — ส่ง WH เลย'}],it=>bulkSet(l=>l.qa=!!it.v,it.v?'ตั้งส่ง QA':'ตั้งไม่ต้อง QA'),200);
@@ -1823,7 +1964,7 @@ document.addEventListener('keydown',e=>{if(ME&&curView==='sv'&&(e.ctrlKey||e.met
 const CUST_ASKED=new Set();
 async function submit(){if(!has('create')||$('#ld').classList.contains('on'))return;
   const miss=[];if(!H.custCode)miss.push('Sold-to pt');if(!H.custName)miss.push('ชื่อลูกค้า');if(!H.shipDate)miss.push('วันที่ขึ้นของ');if(!L.length)miss.push('รายการ');
-  const bad=L.filter(l=>lineErrs(l).length);if(bad.length)miss.push(`${bad.length} รายการที่ช่องสีแดง`);
+  const bad=L.filter(l=>lineErrs(l).some(x=>x!=='dup')),dn=Object.keys(DUPS).length;if(bad.length)miss.push(`${bad.length} รายการที่ช่องสีแดง`);if(dn)miss.push(`${dn} รายการเปิดซ้ำ (กด "ลบแถวที่ซ้ำ")`);
   if(miss.length){toast('ยังส่งไม่ได้ — กรุณาตรวจ: '+miss.join(', '),'bad');const c=!H.shipDate||!H.custCode||!H.custName?$('#hdrCard'):$('#itemsCard');shakeEl(c);c.scrollIntoView({behavior:'smooth',block:'center'});
     if(!H.shipDate)$('#hShip').classList.add('err');if(!H.custCode)$('#hCust').classList.add('err');if(!H.custName)$('#hCustName').classList.add('err');setTimeout(()=>$$('.in.err').forEach(x=>x.classList.remove('err')),2500);return}
   if(!D.cust[H.custCode]&&!CUST_ASKED.has(H.custCode)){const a=await uiConfirm('ลูกค้านี้ยังไม่อยู่ในฐานข้อมูล',`<b>${esc(H.custCode)}</b> · ${esc(short(H.custName,40))}<br>เพิ่มเข้าชีท Customers ไว้ใช้ครั้งหน้าไหม?`,{ok:'เพิ่มเข้าฐานข้อมูล',cancel:'ส่งโดยไม่เพิ่ม'});
@@ -1831,8 +1972,8 @@ async function submit(){if(!has('create')||$('#ld').classList.contains('on'))ret
   const noCat=L.filter(l=>!l.itemCat).length;if(noCat&&!await uiConfirm('ยังไม่ได้เลือก Item Cat.',`มี ${noCat} รายการที่ช่อง Item Cat. ว่าง — ส่งต่อเลยหรือไม่?`,{ok:'ส่งเลย',cancel:'กลับไปเลือก'}))return;
   const lines=L.map(l=>({so:soOf(l),custCode:l.custCode,custName:l.custName,item:l.item,material:l.material,desc:l.desc,qty:toNum(l.qty),grade:l.grade,batch:l.batch,sloc:l.sloc,itemCat:l.itemCat,gsale:l.gsale,gprod:l.gprod,type:l.type,remark:finalRemark(l),qa:!!l.qa}));
   const j=await task('กำลังส่งใบสั่งงาน',['ตรวจความครบถ้วน','บันทึกลง Google Sheet','ออกเลขที่เอกสาร'],async ld=>{ld.step(1,`${lines.length} รายการ`);const r=await api('create',{header:{custCode:H.custCode,custName:H.custName,so:H.so,shipDate:H.shipDate,remark:H.remark},lines});ld.step(2);return r},r=>`ออกเลขที่เอกสาร ${r.records.length} ใบแล้ว`);
-  if(!j)return;
-  merge(j.records);H=freshH();L=[];LS.del('svwh_draft_'+ME.emp);renderSV();renderCounts();showDone(j.records)}
+  if(!j){checkDups(true);return}
+  merge(j.records);H=freshH();L=[];DUPS={};LS.del('svwh_draft_'+ME.emp);renderSV();renderCounts();showDone(j.records)}
 function showDone(out){const qa=out.filter(r=>r.qaReq==='YES').length;
   $('#modal').className='modal';
   $('#modal').innerHTML=`<svg class="okc" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><path d="M25 41l10 10 20-21"/></svg><h3>ส่งใบสั่งงานแล้ว ${out.length} รายการ</h3><div class="hint">บันทึกลง Google Sheet และออกเลขที่เอกสารแล้ว</div>
@@ -1968,7 +2109,7 @@ function renderTK(fromSync){
   const mx=Math.max(1,...K.map(x=>x[1]));
   if(!fromSync||!$('#kpis').children.length)$('#kpis').innerHTML=K.map(([a],i)=>`<div class="card kpi fx" style="--i:${i}" data-st="${K[i][3]}"><span class="glow" style="background:${K[i][2]}"></span><div class="t">${a}</div><div class="v">0</div><div class="bar2"><i style="background:${K[i][2]}"></i></div></div>`).join('');
   $$('#kpis .kpi').forEach((el,i)=>{countTo($('.v',el),K[i][1]);requestAnimationFrame(()=>$('.bar2 i',el).style.width=(K[i][1]/mx*100)+'%');el.classList.toggle('on',st&&st===K[i][3])});
-  const rows=base.filter(r=>(!st||r.status===st)&&(!tm||r.team===tm)&&(!cr||r.creator===cr)&&matchQ(r,q)).sort((a,b)=>String(b.docNo).localeCompare(String(a.docNo)));
+  const rows=base.filter(r=>(!st||r.status===st)&&(!tm||r.team===tm)&&(!cr||r.creator===cr)&&matchQ(r,q)).sort((a,b)=>docSort(b.docNo).localeCompare(docSort(a.docNo)));
   TKROWS=rows;
   $('#tkBody').innerHTML=rows.slice(0,500).map(r=>`<tr data-doc="${r.docNo}"><td><b>${r.docNo}</b></td><td>${esc(r.so)}<span class="mut">/${esc(r.item)}</span></td><td class="desc" title="${esc(r.custName)}">${esc(r.custName)}</td><td class="desc" title="${esc(r.desc)}"><code>${esc(r.material)}</code><div class="hint">${esc(r.desc)}</div></td><td style="text-align:right">${fmtN(r.qty)}</td><td><span class="due ${OPEN.includes(r.status)?dueClass(r.shipDate):''}">${fmtD(r.shipDate)}</span></td><td>${esc(r.creator)}</td><td class="mut">${esc(r.team||'-')}</td><td>${r.qaReq==='YES'?`<span class="qa-note">${esc(short(r.qaRemark||'รอ',16))}</span>`:'<span class="mut">-</span>'}</td><td>${stTag(r.status)}</td></tr>`).join('')||`<tr><td colspan="10"><div class="empty">${ic('empty')}<div>ไม่พบข้อมูล</div></div></td></tr>`;
   $('#tkFoot').textContent=`แสดง ${Math.min(rows.length,500)} จาก ${rows.length} รายการ · งานค้างทั้งหมด + งานที่ปิดแล้วใน ${CFG.listDays} วันล่าสุด (เก่ากว่านั้นดูใน Google Sheet)`}
