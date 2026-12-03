@@ -1034,7 +1034,7 @@ function setMaster(m){m=m||{};D={cust:{},mat:{}};
   else{Object.entries(m.cust||{}).forEach(([c,v])=>D.cust[c]=[v[0],v[1]?[[v[1],'']]:[]]);Object.entries(m.mat||{}).forEach(([c,v])=>D.mat[c]=[v[0],v[1],v[2],'',''])}
   DESCSET=new Set(Object.values(D.mat).map(x=>x[0]));NAME2CODE={};Object.entries(D.cust).forEach(([c,v])=>{if(v[0]&&!NAME2CODE[v[0]])NAME2CODE[v[0]]=c});MATKEYS=Object.keys(D.mat);
   const uniq=i=>[...new Set(Object.values(D.mat).map(x=>x[i]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th'));
-  TYPES=uniq(2);GSL=uniq(3);GPL=uniq(4);
+  TYPES=uniq(2);GSL=uniq(3);GPL=uniq(4);THV=null;
 }
 /** กลุ่มของลูกค้า — ถ้ามีหลายทีม เลือกทีมเดียวกับผู้ใช้ก่อน */
 function custGroups(code){const c=D.cust[code];if(!c)return [];const g=c[1].slice();if(ME)g.sort((a,b)=>(b[1]===ME.dep)-(a[1]===ME.dep));return g}
@@ -1431,6 +1431,7 @@ function importPV(){if(!PV)return;let n=0;
     const lf={};if(f.so)lf.so=f.so;['custCode','custName'].forEach(k=>{if(f[k]&&f[k]!==H[k])lf[k]=f[k]});
     ['item','material','desc','qty','grade','batch','sloc','itemCat','gsale','gprod','type'].forEach(k=>{if(f[k])lf[k]=f[k]});
     if(f.remark&&f.remark!==H.remark)lf.remark=f.remark;
+    if(PV.img&&lf.material&&D.mat[fixMat(lf.material.toUpperCase())])delete lf.desc;   // จากรูป: ใช้ Description จากชีท Materials (แม่นกว่า)
     if(!lf.material&&!lf.desc&&!lf.qty)return;
     newLine(lf);n++});
   PV=null;renderPreview();renderSV();
@@ -1438,76 +1439,101 @@ function importPV(){if(!PV)return;let n=0;
   if(n)setTimeout(()=>$('#itemsCard').scrollIntoView({behavior:'smooth',block:'start'}),150)}
 
 /* ================= OCR — อ่านตารางจากรูป (ทำงานในเครื่องผู้ใช้) ================= */
-let OCRW=null,OCRCOL=null;
+let OCRW=null,OCRW2=null,OCRTP=null;
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('โหลดตัวอ่านรูปไม่สำเร็จ — ตรวจอินเทอร์เน็ต'));document.head.appendChild(s)})}
-/** เตรียมรูป: ขยาย 2 เท่า · แปลงขาวดำ · หาเส้นตาราง (ถ้ามี) แล้วลบเส้นออก เพื่อให้อ่านทีละคอลัมน์ได้แม่นขึ้น */
-function prepImage(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
-  im.onload=()=>{try{
-    const sc=im.width<1800?2:1,c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
-    const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);
-    const W=c.width,H=c.height,d=x.getImageData(0,0,W,H),a=d.data,gray=new Uint8Array(W*H);
-    for(let i=0,p=0;i<a.length;i+=4,p++)gray[p]=.299*a[i]+.587*a[i+1]+.114*a[i+2];
-    // หาเส้นตารางจากรูปขนาดจริง (ก่อนขยาย เส้นจะคมกว่า) แล้วคูณพิกัดกลับ
-    const c1=document.createElement('canvas');c1.width=im.width;c1.height=im.height;const x1=c1.getContext('2d',{willReadFrequently:true});x1.fillStyle='#fff';x1.fillRect(0,0,im.width,im.height);x1.drawImage(im,0,0);
-    const a1=x1.getImageData(0,0,im.width,im.height).data,g1=new Uint8Array(im.width*im.height);for(let i=0,p=0;i<a1.length;i+=4,p++)g1[p]=.299*a1[i]+.587*a1[i+1]+.114*a1[i+2];
-    const g0=detectGrid(g1,im.width,im.height),S=([p,q])=>[Math.round(p*sc),Math.round((q+1)*sc)-1];
-    const grid={vs:g0.vs.map(S),hs:g0.hs.map(S),cols:g0.cols.map(S),rows:g0.rows.map(S)};
-    for(let i=0,p=0;i<a.length;i+=4,p++){let g=gray[p];g=g>205?255:g<70?0:(g-70)*255/135;a[i]=a[i+1]=a[i+2]=g}
-    x.putImageData(d,0,0);x.fillStyle='#fff';
-    grid.vs.forEach(([p,q])=>x.fillRect(p-sc,0,q-p+1+2*sc,H));grid.hs.forEach(([p,q])=>x.fillRect(0,p-sc,W,q-p+1+2*sc));
-    const th=document.createElement('canvas'),ts=Math.min(1,900/im.width);th.width=im.width*ts;th.height=im.height*ts;th.getContext('2d').drawImage(im,0,0,th.width,th.height);
-    URL.revokeObjectURL(u);ok({canvas:c,thumb:th.toDataURL('image/jpeg',.85),grid,W,H})}catch(e){no(e)}};
-  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('เปิดไฟล์รูปนี้ไม่ได้'))};im.src=u})}
-/** หาเส้นตั้ง/เส้นนอนของตาราง (เส้นบาง ยาวเกิน 55% ของรูป) */
-function detectGrid(gray,W,H){const sc=1,DARK=222,MAXT=4,vx=[],hy=[];
-  for(let xx=0;xx<W;xx++){let n=0;for(let y=0;y<H;y++)if(gray[y*W+xx]<DARK)n++;if(n>=H*.55)vx.push(xx)}
-  for(let y=0;y<H;y++){let n=0;const o=y*W;for(let xx=0;xx<W;xx++)if(gray[o+xx]<DARK)n++;if(n>=W*.55)hy.push(y)}
-  const grp=arr=>{const o=[];arr.forEach(v=>{const l=o[o.length-1];if(l&&v-l[1]<=1)l[1]=v;else o.push([v,v])});return o.filter(([p,q])=>q-p<=MAXT)};
-  const vs=grp(vx),hs=grp(hy);
-  const edges=[0,...vs.flatMap(([p,q])=>[p,q]),W-1],cols=[];
-  for(let i=0;i<edges.length;i+=2){const p=edges[i]+(i?2*sc:0),q=edges[i+1]-(i+1<edges.length-1?2*sc:0);if(q-p>=10*sc)cols.push([p,q])}
-  const hedges=[0,...hs.flatMap(([p,q])=>[p,q]),H-1],rows=[];
-  for(let i=0;i<hedges.length;i+=2){const p=hedges[i],q=hedges[i+1];if(q-p>=6*sc)rows.push([p,q])}
+async function ocrWorker(langs,label){const w=await Tesseract.createWorker(langs,1,Object.assign({logger:m=>{if(LD.on&&LD.i===0&&/loading|initializ/i.test(m.status||'')){LD.step(0,label);if(m.progress!=null)LD.prog(m.progress)}}},OCR.options));
+  await w.setParameters({tessedit_pageseg_mode:'7',preserve_interword_spaces:'1'});return w}
+/** ตัวอ่านภาษาไทย (โหลดคู่ขนานกับตัวอ่านอังกฤษ ใช้เฉพาะคอลัมน์ข้อความ เช่น Description) */
+function thaiWorker(){return OCRTP||(OCRTP=ocrWorker('tha+eng','ดาวน์โหลดข้อมูลภาษาไทย (ครั้งแรกเท่านั้น)').catch(e=>{OCRTP=null;throw e}))}
+function loadImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('เปิดไฟล์รูปนี้ไม่ได้'))};im.src=u})}
+function grayOf(im){const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
+  const a=x.getImageData(0,0,c.width,c.height).data,g=new Float32Array(c.width*c.height);for(let i=0,p=0;i<a.length;i+=4,p++)g[p]=.299*a[i]+.587*a[i+1]+.114*a[i+2];return g}
+/** หาเส้นตาราง: พิกเซลที่เข้มกว่าพื้นรอบข้าง (±3px) และต่อเนื่องเกือบทั้งตาราง — ใช้ได้กับเส้นจาง ๆ บนพื้นสี (SAP ALV)
+ *  ตัวอักษรที่ตรงกันหลายแถวจะไม่ถูกนับเป็นเส้น เพราะมีช่องว่างระหว่างแถวคั่น */
+function detectGrid(g,W,H){const R=3,T=8,GAP=3;
+  const run=(n,get)=>{let best=0,cur=0,miss=0;for(let i=0;i<n;i++){if(get(i)){cur+=1+miss;miss=0}else if(++miss>GAP){cur=0;miss=0}if(cur>best)best=cur}return best};
+  const hy=[],vx=[];
+  for(let y=0;y<H;y++){const o=y*W,lo=Math.max(0,y-R),hi=Math.min(H-1,y+R);
+    if(run(W,x=>{let m=0;for(let k=lo;k<=hi;k++){const v=g[k*W+x];if(v>m)m=v}return m-g[o+x]>=T})>=W*.5)hy.push(y)}
+  const grp=a=>{const o=[];a.forEach(v=>{const l=o[o.length-1];if(l&&v-l[1]<=1)l[1]=v;else o.push([v,v])});return o.filter(([p,q])=>q-p<=4)};
+  const hs=grp(hy),ext=hs.length>=2?hs[hs.length-1][1]-hs[0][0]:H,need=Math.max(H*.4,ext*.75);
+  for(let x=0;x<W;x++){const lo=Math.max(0,x-R),hi=Math.min(W-1,x+R);
+    if(run(H,y=>{const o=y*W;let m=0;for(let k=lo;k<=hi;k++){const v=g[o+k];if(v>m)m=v}return m-g[o+x]>=T})>=need)vx.push(x)}
+  const vs=grp(vx),cols=[],rows=[];
+  const ve=[-1,...vs.flatMap(([p,q])=>[p,q]),W];for(let i=0;i<ve.length;i+=2){const p=ve[i]+2,q=ve[i+1]-2;if(q-p>=8)cols.push([p,q])}
+  if(hs.length>=2){const he=[-1,...hs.flatMap(([p,q])=>[p,q]),H];for(let i=0;i<he.length;i+=2){const p=he[i]+1,q=he[i+1]-1;if(q-p>=7)rows.push([p,q])}}
+  else{// ไม่มีเส้นนอน → แบ่งแถวจากบรรทัดตัวอักษร
+    const ink=y=>{let n=0;const o=y*W;for(let x=0;x<W;x++)if(g[o+x]<120)n++;return n>2};let st=-1;
+    for(let y=0;y<=H;y++){const on=y<H&&ink(y);if(on&&st<0)st=y;else if(!on&&st>=0){if(y-st>=5)rows.push([Math.max(0,st-3),Math.min(H-1,y+2)]);st=-1}}}
   return {vs,hs,cols,rows}}
-/** อ่านทีละคอลัมน์ (เมื่อรูปมีเส้นตาราง) แล้วจับคู่แถวด้วยตำแหน่งแนวตั้ง */
-async function ocrByColumns(img,onCol){const {grid,H}=img,items=[];let conf=0;
-  for(let ci=0;ci<grid.cols.length;ci++){onCol(ci,grid.cols.length);const [x0,x1]=grid.cols[ci];
-    const {data}=await OCRW.recognize(img.canvas,{rectangle:{left:x0,top:0,width:x1-x0+1,height:H}});conf+=data.confidence||0;
-    (data.lines||[]).forEach(l=>{const t=l.words?l.words.filter(w=>w.confidence>15).map(w=>w.text).join(' '):l.text;if(!String(t).trim())return;items.push({c:ci,y0:l.bbox.y0,y1:l.bbox.y1,yc:(l.bbox.y0+l.bbox.y1)/2,t:String(t).trim()})})}
-  let bands;
-  if(grid.rows.length>=2)bands=grid.rows.map(([p,q])=>({p,q,cells:[]}));
-  else{const hgt=median(items.map(i=>i.y1-i.y0))||20;bands=[];items.slice().sort((a,b)=>a.yc-b.yc).forEach(i=>{const b=bands[bands.length-1];if(b&&i.yc-b.yc<hgt*.6){b.q=Math.max(b.q,i.y1);b.yc=(b.yc+i.yc)/2}else bands.push({p:i.y0,q:i.y1,yc:i.yc,cells:[]})})}
-  if(!bands.length)return {rows:[],conf:0};
-  items.forEach(i=>{let b=bands.find(b=>i.yc>=b.p&&i.yc<=b.q);if(!b)b=bands.reduce((m,x)=>Math.abs((x.p+x.q)/2-i.yc)<Math.abs((m.p+m.q)/2-i.yc)?x:m,bands[0]);b.cells.push(i)});
-  const nc=grid.cols.length;
-  let rows=bands.map(b=>{const r=Array(nc).fill('');b.cells.sort((a,c)=>a.y0-c.y0).forEach(i=>r[i.c]+=(r[i.c]?' ':'')+i.t);return r.map(fixOcr)}).filter(r=>r.filter(Boolean).length>=2);
+/** ตัดเซลล์ → ปรับความต่างสีตามพื้นของเซลล์เอง · ลบเส้นใต้ (เช่น SO ที่เป็นลิงก์) · ขยายให้ตัวอักษรสูง ~35px */
+function cellCanvas(g,W,[x0,x1],[y0,y1],S){const w=x1-x0+1,h=y1-y0+1;if(w<3||h<3)return null;const v=new Float32Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)v[y*w+x]=g[(y0+y)*W+x0+x];
+  const s=Float32Array.from(v).sort(),bg=s[Math.floor(s.length*.8)],ink=s[Math.floor(s.length*.02)];if(bg-ink<40)return null;
+  const n=v.map(p=>Math.max(0,Math.min(1,(p-ink)/(bg-ink)))),dk=new Array(h).fill(0);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(n[y*w+x]<.5)dk[y]++;
+  for(let y=0;y<h;y++)if(dk[y]>w*.6&&!(dk[y-2]>w*.6)&&!(dk[y+2]>w*.6))for(let x=0;x<w;x++)n[y*w+x]=1;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const cx=c.getContext('2d'),d=cx.createImageData(w,h);
+  for(let i=0;i<n.length;i++){const q=n[i]*255;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=q;d.data[i*4+3]=255}cx.putImageData(d,0,0);
+  const o=document.createElement('canvas');o.width=w*S+40;o.height=h*S+40;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);
+  ox.imageSmoothingEnabled=true;ox.imageSmoothingQuality='high';ox.drawImage(c,20,20,w*S,h*S);return o}
+/* คำภาษาไทยที่พบบ่อย — ใช้แก้คำที่อ่านเพี้ยน (เพิ่มคำจาก Description ในชีท Materials อัตโนมัติ) */
+const OCR_TH=['เหล็กแผ่นดำ','เหล็กแผ่นขาว','เหล็กแผ่นลาย','เหล็กแผ่นกัลวาไนซ์','เหล็กแผ่นสังกะสี','เหล็กฉาก','เหล็กรูปพรรณ','เหล็กท่อ','เหล็กท่อดำ','เหล็กท่อกลม','เหล็กท่อเหลี่ยม','เหล็กกล่อง','เหล็กแบน','เหล็กตัวซี','เหล็กตัวยู','เหล็กรางน้ำ','เหล็กไวด์แฟลนจ์','เหล็กเอชบีม','เหล็กไอบีม','เหล็กเพลา','เหล็กเส้น','เหล็กเส้นกลม','เหล็กข้ออ้อย','เหล็กตะแกรง','เหล็ก','แผ่น','ดำ','ขาว','ท่อ','ฉาก','กลม','เหลี่ยม'];
+let THV=null;
+function thVocab(){if(THV)return THV;const s=new Set(OCR_TH);DESCSET.forEach(d=>(String(d||'').match(/[฀-๿]+/g)||[]).forEach(w=>{if(w.length>=2)s.add(w)}));return THV=[...s]}
+function thFix(seg){seg=seg.replace(/ํา/g,'ำ');const V=thVocab();if(V.includes(seg))return seg;let best=null,bd=99;
+  V.forEach(w=>{if(Math.abs(w.length-seg.length)>2)return;const d=lev(w,seg);if(d<bd||(d===bd&&best&&w.length>best.length)){bd=d;best=w}});
+  return best&&bd<=Math.max(1,Math.floor(best.length*.25))?best:seg}
+/** รวมผลอ่าน 2 แบบ: คำไทยจากตัวอ่านไทย + ตัวเลข/อังกฤษท้ายข้อความจากตัวอ่านอังกฤษ (แม่นกว่า เช่น SS400 ไม่กลายเป็น 55400) */
+function ocrMerge(th,en){const TH=/[฀-๿]/,tk=[];
+  String(th||'').replace(/ํา/g,'ำ').split(/\s+/).forEach(w=>{if(!w)return;if(!TH.test(w)){tk.push({t:w});return}
+    let k=w.length;while(k>0&&!TH.test(w[k-1]))k--;tk.push({t:thFix(w.slice(0,k)),th:1});if(k<w.length)tk.push({t:w.slice(k)})});
+  if(!tk.some(x=>x.th))return en;
+  const eb=String(en||'').split(/\s+/).filter(Boolean);for(let i=1;i<=tk.length&&i<=eb.length&&!tk[tk.length-i].th;i++)tk[tk.length-i].t=eb[eb.length-i];
+  return tk.map(x=>x.t).join(' ')}
+/** อ่านทีละเซลล์ (รูปที่มีเส้นตาราง) */
+async function ocrCells(gi,ld){const {g,W,grid}=gi,nr=grid.rows.length,nc=grid.cols.length;
+  const rowH=median(grid.rows.map(([a,b])=>b-a+1))||20,S=Math.max(2,Math.min(5,Math.round(70/rowH)));
+  const cells=grid.rows.map(r=>grid.cols.map(c=>cellCanvas(g,W,c,r,S)));
+  const E=grid.rows.map(()=>Array(nc).fill('')),T=grid.rows.map(()=>Array(nc).fill(null));let done=0,extra=0,conf=0,cn=0,thChain=Promise.resolve();
+  const tick=()=>ld.prog(done/(nr*nc+extra));
+  for(let ci=0;ci<nc;ci++){ld.sub(`พบตาราง ${nr} แถว × ${nc} คอลัมน์ · อ่านคอลัมน์ ${ci+1}/${nc}`);
+    let nx=0;const lane=async w=>{for(let ri;(ri=nx++)<nr;){const cv=cells[ri][ci];if(cv){const {data}=await w.recognize(cv);E[ri][ci]=String(data.text||'').replace(/\s+/g,' ').trim();conf+=data.confidence||0;cn++}done++;tick()}};
+    await Promise.all([OCRW,OCRW2].filter(Boolean).map(lane));                       // อ่าน 2 ช่องพร้อมกัน
+    const vals=E.map(r=>r[ci]).filter(Boolean),num=vals.filter(v=>/^[\d.,]+$/.test(v)).length,code=vals.filter(v=>/^[0-9A-Z][0-9A-Z\-./]{2,}$/.test(v)).length;
+    if(vals.length&&num<vals.length*.6&&code<vals.length*.6){extra+=nr;const col=ci;     // คอลัมน์ข้อความ → อ่านภาษาไทยเพิ่ม (ทำคู่ขนาน)
+      thChain=thChain.then(async()=>{const w=await thaiWorker();for(let ri=0;ri<nr;ri++){const cv=cells[ri][col];if(cv){const {data}=await w.recognize(cv);T[ri][col]=String(data.text||'').replace(/\s+/g,' ').trim()}done++;tick()}})}}
+  ld.sub('อ่านคำภาษาไทย…');await thChain;
+  let rows=E.map((r,ri)=>r.map((v,ci)=>fixOcr(T[ri][ci]!=null?ocrMerge(T[ri][ci],v):v))).filter(r=>r.filter(Boolean).length>=2);
   const used=Array.from({length:nc},(_,i)=>rows.some(r=>r[i]));rows=rows.map(r=>r.filter((_,i)=>used[i]));
-  return {rows,conf:Math.round(conf/Math.max(1,nc))}}
+  return {rows,conf:Math.round(conf/Math.max(1,cn))}}
+/** รูปที่ไม่มีเส้นตาราง: ขยาย + ขาวดำ แล้วอ่านทั้งภาพ */
+function enhanced(im,g){const sc=im.width<900?3:im.width<1800?2:1,c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;
+  const s=document.createElement('canvas');s.width=im.width;s.height=im.height;const sx=s.getContext('2d'),d=sx.createImageData(im.width,im.height);
+  for(let i=0;i<g.length;i++){let v=g[i];v=v>205?255:v<70?0:(v-70)*255/135;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}sx.putImageData(d,0,0);
+  const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,c.width,c.height);return c}
 async function ocrFile(file){
   if(!has('create'))return;
   if(!file||!/^image\//.test(file.type))return toast('รองรับเฉพาะไฟล์รูปภาพ (PNG / JPG)','bad');
   if(file.size>15e6)return toast('รูปใหญ่เกินไป (เกิน 15 MB)','bad');
-  LD.show('กำลังอ่านตารางจากรูป','อ่านในเครื่องของคุณ ไม่ส่งรูปออกไปที่อื่น',['โหลดตัวอ่านรูป','ปรับรูปให้คมชัด + หาเส้นตาราง','อ่านข้อความในรูป','จัดเป็นตาราง']);
+  LD.show('กำลังอ่านตารางจากรูป','อ่านในเครื่องของคุณ ไม่ส่งรูปออกไปที่อื่น',['โหลดตัวอ่านรูป','ปรับรูปให้คมชัด + หาเส้นตาราง','อ่านข้อความในรูป','จัดเป็นตาราง'],[.25,.1,.6,.05]);
   try{
     if(!window.Tesseract)await loadScript(OCR.script);
-    if(!OCRW){
-      OCRW=await Tesseract.createWorker(OCR.langs,1,Object.assign({logger:m=>{
-        if(/loading|initializ/i.test(m.status||'')){LD.step(0,/language/i.test(m.status)?'ดาวน์โหลดข้อมูลภาษา ไทย+อังกฤษ (ครั้งแรกเท่านั้น)':'เตรียมตัวอ่านรูป');if(m.progress!=null)LD.prog(m.progress)}
-        else if(m.status==='recognizing text'){LD.step(2);LD.prog(OCRCOL?(OCRCOL.i+(m.progress||0))/OCRCOL.n:m.progress)}}},OCR.options));
-      await OCRW.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'})}
-    LD.step(1,'ขยายรูป ปรับความคมชัด และหาเส้นตาราง');LD.prog(null);
-    const img=await prepImage(file);
-    LD.step(2,'กำลังอ่าน…');LD.prog(0);
-    let rows,conf;
-    if(img.grid.cols.length>=3){OCRCOL={i:0,n:img.grid.cols.length};
-      try{const r=await ocrByColumns(img,(i,n)=>{OCRCOL={i,n};LD.sub(`พบตาราง ${n} คอลัมน์ · กำลังอ่านคอลัมน์ ${i+1}/${n}`)});rows=r.rows;conf=r.conf}finally{OCRCOL=null}}
-    else{const {data}=await OCRW.recognize(img.canvas);rows=ocrToRows(data);conf=Math.round(data.confidence||0)}
+    const tp=thaiWorker();tp.catch(()=>{});                                   // โหลดตัวอ่านไทยคู่ขนาน
+    if(!OCRW)[OCRW,OCRW2]=await Promise.all([ocrWorker('eng','เตรียมตัวอ่านรูป (ครั้งแรกจะดาวน์โหลดข้อมูลภาษา)'),(navigator.hardwareConcurrency||2)>=4?ocrWorker('eng','เตรียมตัวอ่านรูป').catch(()=>null):null]);
+    LD.step(1,'หาเส้นตาราง และปรับความคมชัดทีละช่อง');LD.prog(null);await frame();
+    const im=await loadImg(file),g=grayOf(im),grid=detectGrid(g,im.width,im.height);
+    const th=document.createElement('canvas'),ts=Math.min(1,900/im.width);th.width=im.width*ts;th.height=im.height*ts;th.getContext('2d').drawImage(im,0,0,th.width,th.height);
+    LD.step(2,'กำลังอ่าน…');LD.prog(0);let rows,conf;
+    if(grid.cols.length>=3&&grid.rows.length>=1){const r=await ocrCells({g,W:im.width,grid},LD);rows=r.rows;conf=r.conf}
+    if(!rows||!rows.length){LD.sub('ไม่พบเส้นตาราง — อ่านทั้งภาพ');const w=await tp;await w.setParameters({tessedit_pageseg_mode:'6'});
+      try{const {data}=await w.recognize(enhanced(im,g));rows=ocrToRows(data);conf=Math.round(data.confidence||0)}finally{await w.setParameters({tessedit_pageseg_mode:'7'})}}
     LD.step(3,'จัดตำแหน่งคอลัมน์');LD.prog(null);
     if(!rows.length||Math.max(...rows.map(r=>r.length))<2)throw new Error('อ่านเป็นตารางไม่ได้ — กด "รูปแบบที่รองรับ" เพื่อดูวิธีจับภาพที่อ่านได้ดี');
     const inf=inferMap(rows);
     await LD.ok(`อ่านได้ ${inf.body.length} แถว`);
-    setPV(inf,{img:img.thumb,conf});
-  }catch(e){LD.hide();toast(esc(e.message||String(e)),'bad');if(/load|โหลด/i.test(e.message||''))OCRW=null}}
+    setPV(inf,{img:th.toDataURL('image/jpeg',.85),conf});
+  }catch(e){LD.hide();toast(esc(e.message||String(e)),'bad');if(/load|โหลด/i.test(e.message||'')){OCRW=OCRW2=OCRTP=null}}}
 /** แปลงผล OCR (ตำแหน่งคำ) → ตารางแถว/คอลัมน์ */
 function ocrToRows(data){
   let lines=data.lines;if(!lines&&data.blocks){lines=[];data.blocks.forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>lines.push(l))))}
@@ -1529,6 +1555,7 @@ function ocrToRows(data){
   const used=cols.map((_,i)=>rows.some(r=>r[i]));rows=rows.map(r=>r.filter((_,i)=>used[i]));
   return rows.filter(r=>r.filter(Boolean).length>=2)}
 function fixOcr(s){s=String(s).replace(/[|¦]/g,' ').replace(/[“”"']/g,'').replace(/\s+/g,' ').trim();
+  if(/[A-Za-z\u0E00-\u0E7F]/.test(s))s=s.replace(/\$/g,'S').replace(/(^|[\s\u0E00-\u0E7F])[S5]{2}(\d{3}[A-Z]?)(?=\s|$)/g,'$1SS$2');   // เกรดเหล็ก SS400 ที่อ่านเป็น $5400 / 55400
   if(/^[\dOoIlSB,.\s]+$/.test(s)&&/\d/.test(s))s=s.replace(/[Oo]/g,'0').replace(/[Il]/g,'1').replace(/\s/g,'');
   if(/^[0-9A-Z]{2,}(-[0-9A-Z0OIl]{2,})+$/i.test(s.replace(/\s/g,'')))s=fixMat(s.replace(/\s/g,'').toUpperCase());
   return s}
@@ -1778,7 +1805,7 @@ function openGuide(tab){$('#modal').className='modal wide';
        <div><h4>🖼️ จากไฟล์รูป</h4><ol><li>กด "อ่านจากไฟล์รูป" แล้วเลือกไฟล์</li><li>หรือลากไฟล์รูปมาวางในกรอบส้ม</li><li>รองรับ PNG / JPG</li></ol></div>
        <div><h4>🔍 ตรวจก่อนนำเข้า</h4><ol><li>ระบบแสดงภาพต้นฉบับเทียบกับตาราง</li><li>ตรวจตัวเลข 0/O และ 1/l</li><li>Material ที่ใกล้เคียงชีท Materials ระบบแก้ให้เอง</li></ol></div>
      </div>
-     <div class="tips"><div class="good">✅ ซูม SAP 100% ขึ้นไป ตัวหนังสือคมชัด</div><div class="no">❌ รูปเบลอ / ถ่ายจากมือถือเอียง ๆ / มีแสงสะท้อน</div><div class="good">✅ ครอปเฉพาะตาราง ไม่เกิน ~30 แถวต่อรูป</div><div class="no">❌ มีหน้าต่างอื่นหรือเมาส์บังตาราง</div><div class="good">✅ คอลัมน์เรียงตามลำดับมาตรฐาน ซ้าย→ขวา</div><div class="no">❌ พื้นหลังสีเข้ม หรือแถวที่ถูกไฮไลต์สีทึบ</div></div>
+     <div class="tips"><div class="good">✅ แคปจากตาราง SAP ได้ตรง ๆ — พื้นสีฟ้า/เขียว เส้นตารางจาง เลข SO ขีดเส้นใต้ ระบบจัดการให้</div><div class="good">✅ จำนวนแบบ SAP เช่น <b>2.000</b> ระบบแปลงเป็น 2 ให้เอง</div><div class="good">✅ ซูม SAP 100% ขึ้นไป ตัวหนังสือคมชัด</div><div class="no">❌ รูปเบลอ / ถ่ายจากมือถือเอียง ๆ / มีแสงสะท้อน</div><div class="good">✅ ครอปเฉพาะตาราง ไม่เกิน ~30 แถวต่อรูป</div><div class="no">❌ มีหน้าต่างอื่นหรือเมาส์บังตาราง</div><div class="good">✅ คอลัมน์เรียงตามลำดับมาตรฐาน ซ้าย→ขวา</div><div class="no">❌ พื้นหลังสีเข้ม หรือแถวที่ถูกไฮไลต์สีทึบ</div></div>
    </div>
   </div>`;
   openModal();const sw=g=>{$$('#modal [data-g]').forEach(x=>x.classList.toggle('on',x.dataset.g===g))};sw(tab||'cols');
