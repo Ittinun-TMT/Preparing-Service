@@ -339,7 +339,7 @@ body.navmini .me{justify-content:center;padding:6px}
 /* items */
 .items-card .card-h{position:sticky;top:65px;z-index:5;background:#fff;border-radius:var(--r) var(--r) 0 0}
 .gridwrap{overflow:auto;max-height:calc(100vh - 230px);min-height:220px}
-table.items{border-collapse:separate;border-spacing:0;width:100%;min-width:1320px;font-size:13.5px}
+table.items{border-collapse:separate;border-spacing:0;width:100%;min-width:1240px;font-size:13.5px}
 .items th{position:sticky;top:0;background:#F6F8FC;color:var(--muted);font-weight:400;text-align:left;padding:9px 8px;font-size:12.5px;z-index:2;white-space:nowrap;border-bottom:1px solid var(--line)}
 .items td{border-bottom:1px solid var(--line2);padding:3px 4px;vertical-align:middle;background:#fff;transition:background .3s}
 .items tr:hover td{background:#FAFCFF}
@@ -1060,6 +1060,21 @@ select.popon,input.popon,.datebtn.popon{border-color:var(--o4)!important;box-sha
 .is-cat .is-q{font-size:12.5px;color:var(--muted);margin-left:6px}.is-cat .is-q.ok{color:var(--ok)}
 .is-cat .chip{cursor:pointer}
 .is-l u{text-decoration:none;font-size:12px;color:#0B7A50;background:var(--ok1);border-radius:7px;text-align:center;padding:1px 0}.is-l u.no{color:#A86A12;background:#FFF4E0}
+.qa-sw.qa-bar{margin:0;border-radius:0;border:0;border-bottom:1px solid var(--line2);padding:10px 18px;background:#FBFAFF}
+.qa-sw.qa-bar.on{background:var(--qa1)}
+.qa-sw.qa-bar>div{flex:1;min-width:0}
+.qa-cnt{font-style:normal;font-size:12.5px;color:var(--muted);white-space:nowrap;margin-left:auto}.qa-cnt b{color:var(--qa);font-weight:500}
+.qa-sw.part .tg{background:linear-gradient(90deg,#B9A3F5,#D8DEE8)}.qa-sw.part .tg::after{transform:translateX(9px)}
+@media(max-width:600px){.qa-sw.qa-bar{flex-wrap:wrap;padding:10px 12px}.qa-cnt{width:100%;margin-left:48px}}
+.qa-sw .qa-cnt b{display:inline;font-size:12.5px;color:var(--qa)}
+.slb em{font-style:normal;font-size:10.5px;background:var(--n1);color:var(--n6);border-radius:7px;padding:0 6px;margin-left:auto}
+.slb.warn{background:#FFF8EC;border-color:#F6D9A9}
+.grp{width:100%;display:flex;align-items:center;gap:4px;border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 6px;cursor:pointer;text-align:left;overflow:hidden;white-space:nowrap;min-height:30px;transition:all .2s}
+.grp:hover{border-color:var(--line);background:#fff}
+.grp span{font-size:12px;line-height:1.5;padding:0 7px;border-radius:7px;background:var(--n05);color:var(--n7);flex:none;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.grp span.g0{font-weight:500}
+.grp.auto span{background:#EEF3FC;color:var(--n5)}
+.grp em{font-style:normal;font-size:12px;color:var(--muted2)}
 
 </style>
 </head>
@@ -1195,7 +1210,6 @@ select.popon,input.popon,.datebtn.popon{border-color:var(--o4)!important;box-sha
                   <div class="date-chips"><span class="chip" data-dd="0">วันนี้</span><span class="chip" data-dd="1">พรุ่งนี้</span><span class="chip" data-dd="2">+2</span><span class="chip" data-dd="3">+3</span></div></div>
               </div>
               <div class="cust-hint" id="custHint"></div>
-              <div class="qa-sw" id="qaSwitch"><span class="tg"></span><div><b>ส่ง QA คัดสภาพก่อน</b><span>ทุกรายการในใบไป QA ก่อน แล้วส่ง WH อัตโนมัติ (ปรับทีละรายการได้ในขั้นตอนที่ 3)</span></div></div>
             </div>
           </div>
         </div>
@@ -1205,6 +1219,7 @@ select.popon,input.popon,.datebtn.popon{border-color:var(--o4)!important;box-sha
           <div class="card items-card fx" id="itemsCard">
             <div class="card-h"><span class="st">3</span><div><h3>รายการที่จะสั่งงาน</h3><p>เลือก <b>Sloc</b> และใส่ <b>Remark SV</b> ของแต่ละรายการ · ติ๊ก ☑ หลายแถว (Shift = เป็นช่วง) เพื่อใส่ค่าพร้อมกัน</p></div>
               <div class="sp row"><button class="btn sm" id="btnSlocAll" title="ตั้ง Sloc ให้ทุกรายการ"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Sloc ทุกรายการ ▾</button><button class="btn sm" id="btnAddRow"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>เพิ่มแถว</button></div></div>
+            <div class="qa-sw qa-bar" id="qaSwitch"><span class="tg"></span><div><b>ส่ง QA คัดสภาพก่อน</b><span id="qaSwS">เปิด = ทุกรายการไป QA ก่อน แล้วส่ง WH อัตโนมัติ · ปรับทีละรายการได้ที่คอลัมน์ QA</span></div><em class="qa-cnt" id="qaCnt"></em></div>
             <div class="rm-bar"><span class="rm-bl">💬 Remark ด่วน</span><div class="chips" id="rmChips"></div><span class="rm-tg" id="rmTarget"></span></div>
             <div class="dup-bar" id="dupBar" hidden></div>
             <div class="gridwrap"><table class="items"><thead><tr id="itemsHead"></tr></thead><tbody id="itemsBody"></tbody></table></div>
@@ -1395,15 +1410,17 @@ setInterval(()=>{if(TOKEN&&ME&&document.visibilityState==='visible'&&!$('#ld').c
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ME&&Date.now()-lastSync>15000)refresh(true)});
 
 /* ================= master ================= */
-let D={cust:{},mat:{}},DESCSET=new Set(),NAME2CODE={},MATKEYS=[];
+let D={cust:{},mat:{},msl:{}},DESCSET=new Set(),NAME2CODE={},MATKEYS=[];
 /** ข้อมูลจากชีท Customers / Materials
  *  D.cust[code] = [ชื่อ, [[แผนก, Sales Team], ...]]   (รหัสซ้ำได้หลายทีม)
  *  D.mat[code]  = [Description, Sloc, Product Type, Group Sale, Group Product] */
 let FACS=[];
-function setMaster(m){m=m||{};D={cust:{},mat:{},fac:{}};FACS=[];(m.fac||[]).forEach(([s,f,d])=>{D.fac[String(s).toUpperCase()]=[f,d];if(f&&!FACS.includes(f))FACS.push(f)});
+/** Sloc ที่ใช้กับ Material นี้ได้ (ชีท Materials · Material ซ้ำหลายแถว หรือใส่หลาย Sloc ในช่องเดียว คั่นด้วย , / เว้นวรรค) */
+function addMsl(c,s){String(s||'').toUpperCase().split(/[\s,;/|]+/).filter(x=>/^[0-9A-Z]{4}$/.test(x)).forEach(x=>{const a=D.msl[c]||(D.msl[c]=[]);if(!a.includes(x))a.push(x)})}
+function setMaster(m){m=m||{};D={cust:{},mat:{},fac:{},msl:{}};FACS=[];(m.fac||[]).forEach(([s,f,d])=>{D.fac[String(s).toUpperCase()]=[f,d];if(f&&!FACS.includes(f))FACS.push(f)});
   if(Array.isArray(m.cust)){m.cust.forEach(([c,n,d,t])=>{const x=D.cust[c]||(D.cust[c]=[n,[]]);if(!x[0]&&n)x[0]=n;if(d||t)x[1].push([d,t])});
-    (m.mat||[]).forEach(([c,d,s,t,gs,gp])=>{D.mat[c]=[d,s,t,(m.v>=3?gs:''),gp]})}
-  else{Object.entries(m.cust||{}).forEach(([c,v])=>D.cust[c]=[v[0],v[1]?[[v[1],'']]:[]]);Object.entries(m.mat||{}).forEach(([c,v])=>D.mat[c]=[v[0],v[1],v[2],'',''])}
+    (m.mat||[]).forEach(([c,d,s,t,gs,gp])=>{if(!D.mat[c])D.mat[c]=[d,s,t,(m.v>=3?gs:''),gp];addMsl(c,s)})}
+  else{Object.entries(m.cust||{}).forEach(([c,v])=>D.cust[c]=[v[0],v[1]?[[v[1],'']]:[]]);Object.entries(m.mat||{}).forEach(([c,v])=>{D.mat[c]=[v[0],v[1],v[2],'',''];addMsl(c,v[1])})}
   DESCSET=new Set(Object.values(D.mat).map(x=>x[0]));NAME2CODE={};Object.entries(D.cust).forEach(([c,v])=>{if(v[0]&&!NAME2CODE[v[0]])NAME2CODE[v[0]]=c});MATKEYS=Object.keys(D.mat);
   const uniq=i=>[...new Set(Object.values(D.mat).map(x=>x[i]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th'));
   TYPES=uniq(2);GSL=uniq(3);GPL=uniq(4);THV=null;
@@ -1646,6 +1663,7 @@ function setLF(l,k,v){
     case 'material':l.material=fixMat(v.toUpperCase());fillMaster(l);break;
     case 'itemCat':l.itemCat=fixCat(v);break;
     case 'sloc':l.sloc=fixSloc(v.toUpperCase());delete l.auto.sloc;break;
+    case 'grp':break;
     case 'remark':l.remark=v;l.remarkOwn=v!=='';break;
     case 'custCode':l.custCode=v;if(D.cust[v]&&!l.custName)l.custName=D.cust[v][0];break;
     default:l[k]=v;delete l.auto[k];
@@ -1654,7 +1672,7 @@ function setLF(l,k,v){
 function fixCat(v){v=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!v)return '';const C=CFG.itemCats||['TAC','KTAC','TAN'];if(C.includes(v))return v;
   const nv=v.replace(/G/g,'C').replace(/[MH]/g,'N').replace(/0/g,'O').replace(/[1L]/g,'I'),nC=C.find(x=>x.replace(/G/g,'C').replace(/[MH]/g,'N').replace(/0/g,'O').replace(/[1L]/g,'I')===nv);if(nC)return nC;   // อ่านเพี้ยนบ่อย C↔G, N↔M/H
   if(/^Z[A-Z0-9]{2,3}$/.test(v))return v;const c=C.filter(x=>lev(x,v)<=1);if(c.length===1&&v.length>=3)return c[0];return /^K?TA[A-Z]$/.test(v)?v:''}
-function knownSloc(){const k=new Set([...Object.keys(SLOC_TYPE),...Object.keys(D.fac||{})]);Object.values(D.mat).forEach(m=>{if(m[1])k.add(m[1])});return k}
+function knownSloc(){const k=new Set([...Object.keys(SLOC_TYPE),...Object.keys(D.fac||{})]);Object.values(D.msl||{}).forEach(a=>a.forEach(x=>k.add(x)));return k}
 /** แก้ Sloc ที่อ่านจากรูปเพี้ยน เช่น 2001→2O01, 2503→2E03 (เทียบกับ Sloc ที่รู้จัก) */
 function fixSloc(s){const K=knownSloc();if(!/^\d{4}$/.test(s)||K.has(s))return s;const A={'0':'O','5':'ES','8':'B','6':'G','1':'IL','3':'E','2':'Z'};
   const c=(A[s[1]]||'').split('').map(ch=>s[0]+ch+s.slice(2)).filter(x=>K.has(x));return c.length===1?c[0]:s}
@@ -2020,18 +2038,37 @@ function fixOcr(s){s=String(s).replace(/[|¦]/g,' ').replace(/[“”"']/g,'').r
 /** ลำดับตาราง: ข้อมูลจาก SAP → ช่องที่กรอกเอง → ช่องที่เติมจากชีท Materials */
 const GF=[['so','SO',112],['item','Item',58],['material','Material',180],['desc','Material Description',250],['qty','จำนวน (PC.)',84],
   ['sloc','Sloc',128],['itemCat','Item Cat.',108],['grade','เกรด',80],['batch','Batch',96],['qa','QA',54],
-  ['gsale','Group Sale',104],['gprod','Group Product',116],['type','Product Type',124]];
+  ['grp','Group Sale · Product · Type',170]];
 const GF_MANUAL={sloc:1,grade:1,batch:1,itemCat:1,qa:1};
 $('#itemsHead').innerHTML='<th class="idx"><label class="ck" title="เลือกทั้งหมด"><input type="checkbox" id="selAll"><i></i></label></th>'+GF.map(([k,l,w])=>`<th style="min-width:${w}px" class="${GF_MANUAL[k]?'man':''}">${l}${k==='grade'?'<small>✍️ กรอกเอง</small>':k==='sloc'?'<small>✍️ เลือกเอง</small>':''}</th>`).join('')+'<th></th>';
-/** ตัวเลือก Sloc: จากชีท Factory (เรียงตามลำดับในชีท) — SV เลือกเอง */
-function slocOpts(cur){const F=D.fac||{},ks=Object.keys(F);let o=ks.length?ks.sort((a,b)=>FACS.indexOf(F[a][0])-FACS.indexOf(F[b][0])||a.localeCompare(b)):Object.keys(SLOC_TYPE);
-  if(cur&&!o.includes(cur))o=[cur,...o];return o.map(k=>({v:k,t:k,sub:F[k]?[F[k][0],F[k][1]].filter(Boolean).join(' · '):(SLOC_TYPE[k]||'ไม่อยู่ในชีท Factory')}))}
+/** Sloc ทั้งหมด (ชีท Factory เรียงตามลำดับในชีท) */
+function allSlocs(){const F=D.fac||{},ks=Object.keys(F);return ks.length?ks.sort((a,b)=>FACS.indexOf(F[a][0])-FACS.indexOf(F[b][0])||a.localeCompare(b)):Object.keys(SLOC_TYPE)}
+/** Sloc ที่เลือกได้ของรายการนี้: Material มี Sloc ในชีท Materials → เฉพาะนั้น · ไม่มี → ทุก Sloc */
+const slocsFor=l=>(l&&D.msl[String(l.material||'').toUpperCase()])||null;
+const slocOk=(l,v)=>{const a=slocsFor(l);return !a||a.includes(v)};
+const slocItem=(k,extra)=>{const F=D.fac||{};return {v:k,t:k,sub:(F[k]?[F[k][0],F[k][1]].filter(Boolean).join(' · '):(SLOC_TYPE[k]||'ไม่อยู่ในชีท Factory'))+(extra||'')}};
+const ALL_SLOC={v:'*all',t:'ดู Sloc ทั้งหมด…',sub:'กรณีพิเศษ — Sloc ที่ไม่อยู่ในข้อมูลของ Material นี้'};
+function slocOpts(l,all){const a=all?null:slocsFor(l),cur=l&&l.sloc;let o=a?a.slice():allSlocs();if(cur&&!o.includes(cur))o=[cur,...o];
+  const it=o.map(k=>slocItem(k,a&&cur===k&&!a.includes(k)?' · ไม่ตรงกับ Material':''));if(a)it.push(ALL_SLOC);return it}
+/** ตัวเลือกสำหรับหลายรายการ: รวม Sloc ของทุก Material ที่เลือก + บอกว่าใช้ได้กี่รายการ */
+function slocOptsMulti(ls,all){if(all||ls.some(l=>!slocsFor(l)))return allSlocs().map(k=>slocItem(k,ls.some(l=>slocsFor(l))?` · ใช้ได้ ${ls.filter(l=>slocOk(l,k)).length}/${ls.length}`:''));
+  const u=[];ls.forEach(l=>slocsFor(l).forEach(k=>{if(!u.includes(k))u.push(k)}));const ord=allSlocs();u.sort((a,b)=>(ord.indexOf(a)+1||999)-(ord.indexOf(b)+1||999));
+  return [...u.map(k=>slocItem(k,` · ใช้ได้ ${ls.filter(l=>slocOk(l,k)).length}/${ls.length} รายการ`)),ALL_SLOC]}
+/** ใส่ Sloc ให้หลายรายการ — เฉพาะรายการที่ Material ใช้ Sloc นั้นได้ (force = ใส่ทุกรายการ) */
+function applySloc(ls,v,force){let n=0;ls.forEach(l=>{if(force||slocOk(l,v)){l.sloc=v;n++}});return n}
+function pickSlocMulti(btn,ls,label){const go=(it,force)=>{const n=applySloc(ls,it.v,force);renderItems();toast(`Sloc <b>${esc(slocLab(it.v))}</b> ${n} รายการ${n<ls.length?` · <span style="color:#FFC9A3">ข้าม ${ls.length-n} รายการที่ Material ไม่มี Sloc นี้</span>`:''}`,n?'okk':'wh')};
+  openList(btn,slocOptsMulti(ls),it=>{if(it.v==='*all')return setTimeout(()=>openList(btn,slocOptsMulti(ls,true),it2=>go(it2,true),260),0);go(it,false)},260)}
 const slocLab=k=>{const f=(D.fac||{})[k];return f?`${k} · ${f[0]}`:k};
 function cellHTML(l,k){const er=lineErrs(l),wr=lineWarn(l);
   const cls=er.includes(k)?'err':wr.includes(k)?'warn':(l.auto&&l.auto[k])?'auto':'';
   if(k==='itemCat'){const o=[...(CFG.itemCats||['TAC','KTAC','TAN'])];if(l.itemCat&&!o.includes(l.itemCat))o.push(l.itemCat);return `<select data-f="itemCat" class="${l.itemCat?'':'warn'}">${['',...o].map(t=>`<option ${l.itemCat===t?'selected':''} value="${esc(t)}">${esc(t||'— เลือก —')}</option>`).join('')}</select>`}
-  if(k==='sloc')return `<button type="button" class="slb ${l.sloc?'':'err'}" data-sloc title="เลือก Sloc">${l.sloc?`<b>${esc(l.sloc)}</b><small>${esc(((D.fac||{})[l.sloc]||[])[0]||'')}</small>`:'<span>— เลือก —</span>'}<i>▾</i></button>`;
+  if(k==='sloc'){const a=slocsFor(l),bad=l.sloc&&!slocOk(l,l.sloc);return `<button type="button" class="slb ${l.sloc?(bad?'warn':''):'err'}" data-sloc title="${a?`Material นี้มี Sloc: ${esc(a.join(', '))}`:'Material นี้ไม่มีข้อมูล Sloc — เลือกได้ทุก Sloc'}${bad?' · Sloc ที่เลือกไม่ตรงกับ Material':''}">`+(l.sloc?`<b>${esc(l.sloc)}</b><small>${esc(((D.fac||{})[l.sloc]||[])[0]||'')}</small>`:`<span>— เลือก —</span>${a?`<em>${a.length===1?esc(a[0]):a.length+' ตัว'}</em>`:''}`)+`<i>▾</i></button>`}
   if(k==='qa')return `<span class="tg ${l.qa?'on':''}" data-f="qa" title="ต้อง QA คัดสภาพ"></span>`;
+  if(k==='grp'){const v=[l.gsale,l.gprod,l.type],au=['gsale','gprod','type'].some(x=>l.auto&&l.auto[x]);
+    return `<button type="button" class="grp ${au?'auto':''}" data-grp title="Group Sale: ${esc(l.gsale||'-')}
+Group Product: ${esc(l.gprod||'-')}
+Product Type: ${esc(l.type||'-')}
+(คลิกเพื่อแก้)">${v.some(Boolean)?v.map((x,i)=>`<span class="g${i}">${esc(x||'–')}</span>`).join(''):'<em>— ไม่มีในชีท —</em>'}</button>`}
   const ph=k==='so'?'ใส่ SO':k==='material'?'วาง/พิมพ์รหัส':'';
   const ac=['type','gsale','gprod'].includes(k)?k:'';
   return `<input data-f="${k}" ${ac?`data-ac="${ac}" autocomplete="off"`:''} class="${cls}" value="${esc(l[k])}" placeholder="${esc(short(ph,26))}" ${k==='qty'||k==='item'?'inputmode="decimal" style="text-align:right"':''}>`}
@@ -2051,7 +2088,7 @@ function rowHTML(l,i){const s=SEL.has(l.id);return `<tr data-id="${l.id}" class=
 function renderItems(){const tb=$('#itemsBody');
   tb.innerHTML=L.length?L.map(rowHTML).join(''):`<tr><td colspan="${GF.length+2}"><div class="empty">${ic('empty')}<div>ยังไม่มีรายการ — นำเข้าจาก SAP ที่ขั้นตอนที่ 1 หรือกด "เพิ่มแถว"</div></div></td></tr>`;
   L.forEach(l=>l.isNew=false);SEL=new Set([...SEL].filter(id=>L.some(l=>l.id===id)));Object.keys(DUPS).forEach(id=>{if(!L.some(l=>l.id==id))delete DUPS[id]});renderSel();renderSum();renderDup()}
-function renderSum(){renderCat();const n=L.length,qa=L.filter(l=>l.qa).length,bad=L.filter(l=>lineErrs(l).some(x=>x!=='sloc')).length,ns=L.filter(l=>!l.sloc).length,nr=L.filter(l=>finalRemark(l)).length,noCat=L.filter(l=>!l.itemCat).length,qty=L.reduce((s,l)=>s+(toNum(l.qty)||0),0);
+function renderSum(){renderCat();renderQASw();const n=L.length,qa=L.filter(l=>l.qa).length,bad=L.filter(l=>lineErrs(l).some(x=>x!=='sloc')).length,ns=L.filter(l=>!l.sloc).length,nr=L.filter(l=>finalRemark(l)).length,noCat=L.filter(l=>!l.itemCat).length,qty=L.reduce((s,l)=>s+(toNum(l.qty)||0),0);
   const sos=new Set(L.map(soOf).filter(Boolean)).size;
   $('#sumbar').innerHTML=n?`<span class="s"><b>${n}</b>รายการ</span><span class="s"><b>${sos}</b>SO</span><span class="s"><b>${fmtN(qty)}</b>PC.</span><span class="s"><b style="color:var(--qa)">${qa}</b>ไป QA ก่อน</span><span class="s"><b style="color:var(--o5)">${n-qa}</b>ไป WH โดยตรง</span><span class="s"><b>${nr}</b>มี Remark</span>${ns?`<span class="s" style="color:var(--bad)"><b style="color:var(--bad)">${ns}</b>ยังไม่เลือก Sloc</span>`:''}${bad?`<span class="s" style="color:var(--bad)"><b style="color:var(--bad)">${bad}</b>รายการข้อมูลไม่ครบ (ช่องสีแดง)</span>`:''}${noCat?`<span class="s" style="color:#B7791F"><b style="color:#B7791F">${noCat}</b>ยังไม่เลือก Item Cat.</span>`:''}`:'<span class="hint">ยังไม่มีรายการ</span>';
   renderDock();saveDraft();renderCounts()}
@@ -2097,7 +2134,6 @@ function renderDock(){const n=L.length,bad=L.filter(l=>lineErrs(l).some(x=>x!=='
 function renderHeader(){const a=document.activeElement;
   [['hCust','custCode'],['hCustName','custName']].forEach(([id,k])=>{const el=$('#'+id);if(el!==a)el.value=H[k]||''});
   $('#hShip').innerHTML=H.shipDate?`<b>${fmtThai(H.shipDate)}</b>`:'<span class="ph">เลือกวันที่</span>';
-  $('#qaSwitch').classList.toggle('on',!!H.qa);
   const c=D.cust[H.custCode],hint=$('#custHint');let hh;
   if(H.custCode&&c){const gs=custGroups(H.custCode);hh=`<span class="tag ok">พบในชีท Customers</span>`+gs.map((g,i)=>`<span class="who-chip" style="${i?'opacity:.7':''}">${g[0]?`แผนก <b>${esc(g[0])}</b>`:''}${g[0]&&g[1]?' · ':''}${g[1]?`Sales Team <b>${esc(g[1])}</b>`:''}${g[1]&&ME&&g[1]===ME.dep?' ✓':''}</span>`).join('')}
   else if(H.custCode||(H.custName||'').trim())hh=`<span class="tag wh">${H.custCode?'ไม่พบรหัสนี้':'ไม่พบชื่อนี้'}ในฐานข้อมูลลูกค้า</span>`+(has('create')?`<button type="button" class="btn sm add-cust" data-addcust>${ic('us')}+ เพิ่มลูกค้าใหม่เข้าฐานข้อมูล</button>`:'');
@@ -2214,7 +2250,10 @@ $('#rmChips').addEventListener('mousedown',e=>{if(e.target.closest('[data-rm]'))
 $('#rmChips').onclick=e=>{if(e.target.closest('#rmEdit'))return openChipEditor();const c=e.target.closest('[data-rm]');if(!c)return;const t=rmTargets();
   if(!L.length)return toast('ยังไม่มีรายการ','wh');if(!t.length){toast('คลิกช่อง 💬 Remark ของรายการที่ต้องการ หรือติ๊ก ☑ หลายแถวก่อน','wh');const el=$('#rmTarget');shakeEl(el);return}
   t.forEach(l=>addRm(l,c.dataset.rm));renderItemsKeepFocus(true);if(t.length>1)toast(`ใส่ "${esc(c.dataset.rm)}" ให้ <b>${t.length}</b> รายการ`,'okk')};
-$('#qaSwitch').onclick=()=>{setQA(!H.qa);renderSV()};
+/** สวิตช์ QA (ขั้นตอนที่ 3): เปิด = ทุกรายการ · ปิด = ไม่มี · บางรายการ = เลือกทีละแถวในคอลัมน์ QA */
+function renderQASw(){const el=$('#qaSwitch');if(!el)return;const n=L.length,q=L.filter(l=>l.qa).length,all=n?q===n:!!H.qa,part=n>0&&q>0&&q<n;
+  el.classList.toggle('on',all);el.classList.toggle('part',part);$('#qaCnt').innerHTML=n?(part?`บางรายการ · ไป QA <b>${q}</b>/${n}`:all?`ทุกรายการ <b>${n}</b> ไป QA`:`ไป WH โดยตรงทั้ง <b>${n}</b> รายการ`):''}
+$('#qaSwitch').onclick=()=>{const n=L.length,on=n?!L.every(l=>l.qa):!H.qa;setQA(on);renderItems();toast(on?`ส่ง QA คัดสภาพก่อน ${n?'ทุกรายการ':''}`:'ไม่ต้อง QA — ส่ง WH โดยตรง','okk')};
 async function clearForm(){if((L.length||H.custName)&&!await uiConfirm('เริ่มใบใหม่?',`รายการ ${L.length} แถว และข้อมูลหัวใบจะถูกล้าง`,{ok:'ล้างข้อมูล',danger:true}))return;H=freshH();L=[];PV=null;SEL.clear();RMFOCUS=null;renderPreview();setStep(1)}
 $('#btnClear').onclick=clearForm;
 $('#btnAddRow').onclick=()=>{const l=newLine();renderItems();const el=$(`tr[data-id="${l.id}"] input[data-f="material"]`);el&&el.focus()};
@@ -2236,7 +2275,8 @@ tbody.addEventListener('click',e=>{const tr=e.target.closest('tr');const l=tr&&L
   if(e.target.dataset.f==='qa'){l.qa=!l.qa;e.target.classList.toggle('on',l.qa);renderSum()}
   if(e.target.closest('[data-rmcp]')){const i=L.indexOf(l);l.remark=finalRemark(L[i-1]);l.remarkOwn=true;renderItemsKeepFocus(true);return}
   if(e.target.closest('[data-rmall]')){const v=finalRemark(l),t=L.filter(x=>x!==l&&!finalRemark(x));t.forEach(x=>{x.remark=v;x.remarkOwn=true});renderItems();toast(t.length?`ใส่ Remark ให้อีก <b>${t.length}</b> รายการ`:'ทุกรายการมี Remark แล้ว',t.length?'okk':'wh');return}
-  if(e.target.closest('[data-sloc]')){const b=e.target.closest('[data-sloc]');return openList(b,slocOpts(l.sloc),it=>{l.sloc=it.v;refreshSloc(l);checkSlocNext(l)},230)}
+  if(e.target.closest('[data-grp]'))return editGrp(l);
+  if(e.target.closest('[data-sloc]')){const b=e.target.closest('[data-sloc]'),pk=it=>{l.sloc=it.v;refreshSloc(l);checkSlocNext(l)};return openList(b,slocOpts(l),it=>{if(it.v==='*all')return setTimeout(()=>openList(b,slocOpts(l,true),pk,240),0);pk(it)},240)}
   const ck=e.target.closest('[data-sel]');if(ck){const i=L.indexOf(l);
     if(e.shiftKey&&selLast>=0){const [a,b]=[Math.min(i,selLast),Math.max(i,selLast)];for(let k=a;k<=b;k++)ck.checked?SEL.add(L[k].id):SEL.delete(L[k].id)}
     else ck.checked?SEL.add(l.id):SEL.delete(l.id);selLast=i;renderSel()}});
@@ -2250,21 +2290,27 @@ function bulkSet(f,msg){const ls=selLines();ls.forEach(f);renderItems();toast(`$
 $('#bulk').addEventListener('click',async e=>{const b=e.target.closest('[data-bk]');if(!b)return;const k=b.dataset.bk,n=SEL.size;
   if(k==='clr'){SEL.clear();renderSel();return}
   if(k==='rmSet'){const c=uniq(selLines().map(finalRemark));return popInput(b,{title:`Remark SV ของ ${n} แถวที่เลือก`,ph:'เช่น เน้นเหล็กไทย · เรียบสวย ไม่เป็นสนิม',val:c.length===1?c[0]:'',area:true,chips:rmChips()},v=>bulkSet(l=>{l.remark=String(v||'').replace(/\s*\n+\s*/g,' · ').trim();l.remarkOwn=!!l.remark},v?'ใส่ Remark':'ล้าง Remark'))}
-  if(k==='sloc')return openList(b,slocOpts(),it=>bulkSet(l=>l.sloc=it.v,`Sloc <b>${esc(slocLab(it.v))}</b>`),230);
+  if(k==='sloc')return pickSlocMulti(b,selLines());
   if(k==='grade'||k==='batch')return popInput(b,{title:`${k==='grade'?'เกรด':'Batch'} ของ ${n} แถวที่เลือก`,ph:k==='grade'?'เช่น SS400':'เช่น AKSS400',val:(selLines()[0]||{})[k]||'',up:true},v=>bulkSet(l=>{l[k]=v;if(l.auto)delete l.auto[k]},`ใส่${k==='grade'?'เกรด':' Batch'} ${esc(v||'(ว่าง)')}`));
   if(k==='itemCat')return openList(b,['',...(CFG.itemCats||[])].map(v=>({v,t:v||'— ล้างค่า —'})),it=>bulkSet(l=>l.itemCat=it.v,`Item Cat. ${esc(it.v||'(ว่าง)')}`),150);
   if(k==='qa')return openList(b,[{v:1,t:'ส่ง QA คัดสภาพก่อน'},{v:0,t:'ไม่ต้อง QA — ส่ง WH เลย'}],it=>bulkSet(l=>l.qa=!!it.v,it.v?'ตั้งส่ง QA':'ตั้งไม่ต้อง QA'),200);
   if(k==='del'){if(!await uiConfirm(`ลบ ${n} แถวที่เลือก?`,'',{ok:'ลบ',danger:true}))return;L=L.filter(l=>!SEL.has(l.id));SEL.clear();renderItems();toast(`ลบ ${n} แถวแล้ว`,'okk')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SEL.size&&curView==='sv'&&!(POP.el&&POP.el.classList.contains('on'))&&!$('#modal').classList.contains('on')){SEL.clear();renderSel()}});
+/** แก้ Group Sale / Group Product / Product Type (ปกติเติมจากชีท Materials) */
+function editGrp(l){openForm(`<h3>กลุ่มสินค้า · ${esc(l.material||'รายการ '+(L.indexOf(l)+1))}</h3><p class="hint" style="margin:0 0 14px">${esc(l.desc||'')}${D.mat[l.material]?' — ค่าสีฟ้ามาจากชีท Materials':''}</p><div class="form2">
+  <div class="full"><label>Group Sale</label><input class="in" id="gGs" data-ac="gsale" autocomplete="off" value="${esc(l.gsale)}"></div>
+  <div><label>Group Product</label><input class="in" id="gGp" data-ac="gprod" autocomplete="off" value="${esc(l.gprod)}"></div>
+  <div><label>Product Type</label><input class="in" id="gTy" data-ac="type" autocomplete="off" value="${esc(l.type)}"></div></div>`,'บันทึก',()=>{
+  [['gsale','#gGs'],['gprod','#gGp'],['type','#gTy']].forEach(([k,id])=>{const v=$(id).value.trim();if(v!==l[k]){l[k]=v;if(l.auto)delete l.auto[k]}});closeOverlays();renderItems()})}
 function refreshSloc(l){const tr=$(`#itemsBody tr.it[data-id="${l.id}"]`);if(tr)refreshRow(tr,l);renderSum()}
 /** เลือก Sloc แถวแรก → เสนอใช้กับรายการที่ยังว่าง */
-function checkSlocNext(l){const t=L.filter(x=>!x.sloc);if(!t.length)return;const el=toast(`Sloc <b>${esc(slocLab(l.sloc))}</b> · <button class="lnk" data-x>ใช้กับอีก ${t.length} รายการที่ยังว่าง</button>`,'okk');
-  const b=el&&el.querySelector('[data-x]');if(b)b.onclick=()=>{t.forEach(x=>{if(!x.sloc)x.sloc=l.sloc});renderItems();el.remove();toast(`ตั้ง Sloc ${esc(l.sloc)} ให้ ${t.length} รายการแล้ว`,'okk')}}
-$('#btnSlocAll').onclick=e=>{if(!L.length)return toast('ยังไม่มีรายการ','wh');openList(e.currentTarget,slocOpts(),it=>{L.forEach(l=>l.sloc=it.v);renderItems();toast(`Sloc <b>${esc(slocLab(it.v))}</b> ทั้ง ${L.length} รายการ`,'okk')},240)};
-function refreshRow(tr,l){GF.forEach(([k])=>{if(k==='qa')return;const el=tr.querySelector(k==='sloc'?'[data-sloc]':`[data-f="${k}"]`);if(!el||el===document.activeElement)return;
+function checkSlocNext(l){const t=L.filter(x=>!x.sloc&&slocOk(x,l.sloc));if(!t.length)return;const el=toast(`Sloc <b>${esc(slocLab(l.sloc))}</b> · <button class="lnk" data-x>ใช้กับอีก ${t.length} รายการที่ยังว่าง</button>`,'okk');
+  const b=el&&el.querySelector('[data-x]');if(b)b.onclick=()=>{t.forEach(x=>{if(!x.sloc&&slocOk(x,l.sloc))x.sloc=l.sloc});renderItems();el.remove();toast(`ตั้ง Sloc ${esc(l.sloc)} ให้ ${t.length} รายการแล้ว`,'okk')}}
+$('#btnSlocAll').onclick=e=>{if(!L.length)return toast('ยังไม่มีรายการ','wh');pickSlocMulti(e.currentTarget,L)};
+function refreshRow(tr,l){GF.forEach(([k])=>{if(k==='qa')return;const el=tr.querySelector(k==='sloc'?'[data-sloc]':k==='grp'?'[data-grp]':`[data-f="${k}"]`);if(!el||(el===document.activeElement&&k!=='sloc'))return;
   const er=lineErrs(l),wr=lineWarn(l);
   if(k==='itemCat'){el.value=l.itemCat;el.className=l.itemCat?'':'warn';return}
-  if(k==='sloc'){el.outerHTML=cellHTML(l,'sloc');return}
+  if(k==='sloc'||k==='grp'){el.outerHTML=cellHTML(l,k);return}
   el.value=l[k]??'';el.className=er.includes(k)?'err':wr.includes(k)?'warn':(l.auto&&l.auto[k])?'auto':''})}
 tbody.addEventListener('paste',e=>{const el=e.target;if(!el.dataset||!el.dataset.f)return;const text=(e.clipboardData||window.clipboardData).getData('text');
   if(!/[\t\n]/.test(text.trim()))return;e.preventDefault();
