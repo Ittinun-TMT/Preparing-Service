@@ -1743,6 +1743,31 @@ body.navmini .me .t{flex:0 0 0;overflow:hidden}
 .wd-wait.qwait small,.pd-wait.qwait small{color:#5B3FB8}
 #pTabs.ph-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #pTabs.ph-tabs span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* รายละเอียด: รูป QA / รูป WH แยกกล่อง */
+.dr-ims{display:grid;gap:12px;margin-top:16px}
+.dr-imb{border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;border-left:4px solid var(--c)}
+.dr-imb.qa{--c:var(--qa);background:linear-gradient(180deg,var(--qa1),rgba(241,235,255,.25))}
+.dr-imb.wh{--c:var(--o4);background:linear-gradient(180deg,var(--o1),rgba(255,241,230,.25))}
+.dr-imh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 8px}
+.dr-imh b{color:var(--n8);font-size:14px}.dr-imh span{font-size:12px;color:var(--muted)}
+.dr-imgs figcaption span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ===== แก้ UI ล้น / ข้อความถูกตัดจนอ่านไม่ออก ===== */
+/* การ์ด: ชื่อลูกค้า / รายละเอียด / Remark แสดงได้ 2 บรรทัด แล้วค่อย … (แทนตัดบรรทัดเดียว) */
+.dc-so{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45}
+body.phone .dc-so span{display:inline}
+.dc-mat span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45}
+.dc-rm,.dc-qa{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45}
+.dc-h{flex-wrap:wrap;row-gap:4px}
+/* แท็บหน้า Warehouse (4 แท็บ): จอแคบเรียง 2×2 ไม่ล้น */
+.wh-tool .seg button{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.wh-tool .seg,#whTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}}
+/* หน้าติดตามงาน: ปุ่มแก้หัวใบไม่ถูกตัด */
+.tkc-f{flex-wrap:wrap}
+.tkc-f .btn{white-space:normal;text-align:center;max-width:100%}
+@media (max-width:600px){.tkc-f{justify-content:stretch}.tkc-f .hint{flex-basis:100%}.tkc-f .btn{flex:1 1 100%}}
+/* หน้าต่างแก้ไข: แถบล่างตัดบรรทัดได้ */
+.ed-f{flex-wrap:wrap}.ed-n{overflow-wrap:anywhere}
+@media (max-width:420px){.ed-n{flex-basis:100%}}
 
 </style>
 </head>
@@ -2892,16 +2917,17 @@ function custLists(){const d=new Set(),tm=new Set();Object.values(D.cust).forEac
   DEPTS=[...d].sort((a,b)=>a.localeCompare(b,'th'));TEAMS=[...tm].sort((a,b)=>a.localeCompare(b,'th'))}
 /** แผนกที่ใช้บ่อยที่สุดของ Sales Team นั้น */
 function deptOfTeam(team){const n={};Object.values(D.cust).forEach(c=>c[1].forEach(([a,b])=>{if(a&&b===team)n[a]=(n[a]||0)+1}));return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||''}
-function openAddCust(){custLists();const team=ME.dep||'',code=H.custCode&&!D.cust[H.custCode]?H.custCode:'',name=code||!NAME2CODE[(H.custName||'').trim()]?(H.custName||'').trim():'';
+function openAddCust(){custLists();if(ME.group==='SV'&&ME.dep&&!TEAMS.includes(ME.dep)&&ME.role!=='ADMIN')TEAMS=[...TEAMS,ME.dep].sort((a,b)=>a.localeCompare(b,'th'));
+  const team=TEAMS.includes(ME.dep)?ME.dep:'',opt=(L2,v,ph)=>`<option value="">${ph}</option>`+L2.map(x=>`<option value="${esc(x)}" ${x===v?'selected':''}>${esc(x)}</option>`).join(''),code=H.custCode&&!D.cust[H.custCode]?H.custCode:'',name=code||!NAME2CODE[(H.custName||'').trim()]?(H.custName||'').trim():'';
   openForm(`<h3>เพิ่มลูกค้าใหม่</h3><p class="hint" style="margin:0 0 14px">บันทึกลงชีท <b>Customers</b> — ครั้งต่อไปพิมพ์รหัสหรือชื่อแล้วขึ้นเองทุกคน</p><div class="form2">
     <div><label>Sold-to pt *</label><input class="in" id="ncCode" value="${esc(code)}" inputmode="numeric" placeholder="เช่น 10000150" autocomplete="off"></div>
-    <div><label>Sales Team</label><input class="in" id="ncTeam" data-ac="custTeam" value="${esc(team)}" autocomplete="off" placeholder="เช่น Dealer 2"></div>
+    <div><label>Sales Team</label><select class="in" id="ncTeam">${opt(TEAMS,team,'— เลือก Sales Team —')}</select></div>
     <div class="full"><label>ชื่อลูกค้า (Sold-to party name) *</label><input class="in" id="ncName" value="${esc(name)}" placeholder="เช่น บริษัท ตัวอย่าง จำกัด" autocomplete="off"></div>
-    <div class="full"><label>แผนก</label><input class="in" id="ncDept" data-ac="custDept" value="${esc(deptOfTeam(team))}" autocomplete="off" placeholder="เช่น Dealer / Project / Export"></div>
+    <div class="full"><label>แผนก</label><select class="in" id="ncDept">${opt(DEPTS,deptOfTeam(team),'— เลือกแผนก —')}</select><small class="hint">ตัวเลือกมาจากชีท Customers · เลือก Sales Team แล้วระบบเลือกแผนกที่ใช้บ่อยให้</small></div>
     <div class="full nc-chk" id="ncChk"></div></div>`,'บันทึกลงฐานข้อมูล',saveNewCust);
   const chk=()=>{const c=$('#ncCode').value.trim(),ex=D.cust[c],el=$('#ncChk');
     el.innerHTML=ex?`<span class="tag wh">รหัสนี้มีแล้ว: ${esc(ex[0])} (${esc(ex[1].map(g=>g[1]).filter(Boolean).join(', ')||'-')}) — เพิ่มได้ถ้าเป็นคนละ Sales Team</span>`:c?'<span class="tag ok">รหัสใหม่ ✓</span>':''};
-  $('#ncCode').addEventListener('input',chk);$('#ncTeam').addEventListener('change',e=>{const d=deptOfTeam(e.target.value.trim());if(d&&!$('#ncDept').value.trim())$('#ncDept').value=d});chk();
+  $('#ncCode').addEventListener('input',chk);$('#ncTeam').addEventListener('change',e=>{const d=deptOfTeam(e.target.value.trim());if(d)$('#ncDept').value=d});chk();
   setTimeout(()=>(code?$('#ncName'):$('#ncCode')).focus(),80)}
 async function saveNewCust(){const cust={code:$('#ncCode').value.trim(),name:$('#ncName').value.replace(/\s+/g,' ').trim(),team:$('#ncTeam').value.trim(),dept:$('#ncDept').value.trim()};
   if(!/^[0-9A-Za-z-]{3,20}$/.test(cust.code)){toast('Sold-to pt ต้องเป็นตัวเลข/ตัวอักษร 3–20 ตัว','bad');return $('#ncCode').focus()}
@@ -3833,7 +3859,7 @@ function openDetail(doc){const r=rec(doc);if(!r)return;DRDOC=doc;$('#drTitle').t
   const c=$('#drCancel');if(c)c.onclick=()=>cancelDocs([r.docNo]);
   const u=$('#drUndo');if(u)u.onclick=()=>undoQA(r.docNo);
   const ed=$('#drEdit');if(ed)ed.onclick=()=>openEdit(r.docNo);
-  if(imgN(r)||qaImgN(r)){$('#drBody .kv').insertAdjacentHTML('afterend','<h4 style="color:var(--n8);margin:16px 0 8px">รูปภาพ (QA / WH)</h4><div id="drImgs" class="dr-imgs"><span class="spin"></span></div>');drImgs(doc);loadImgs(doc)}
+  if(imgN(r)||qaImgN(r)){$('#drBody .kv').insertAdjacentHTML('afterend','<div id="drImgs" class="dr-ims"><span class="spin"></span></div>');drImgs(doc);loadImgs(doc)}
   $('#drawer').classList.add('on');$('#scrim').classList.add('on')}
 
 /* ---- แก้ไขใบสั่งงานที่ส่งแล้ว: แก้ได้ทุกช่องที่ SV กรอกเอง · ช่องอัตโนมัติระบบเติมให้ ---- */
@@ -3912,8 +3938,13 @@ function openEditGroup(g){const ok=g.filter(canEdit),r=g[0];if(!ok.length)return
     $('#egCu').addEventListener('change',e=>{st.custName=e.target.value;draw()});$('#egCu').addEventListener('input',e=>{st.custName=e.target.value});
     $('#egDt').onclick=e=>{e.stopPropagation();openCal(e.currentTarget,st.shipDate,v=>{st.shipDate=v;draw()})}};draw()}
 /** รูปการจัดเตรียมในหน้ารายละเอียด (ดู / ดาวน์โหลด) */
-function drImgs(doc){const el=$('#drImgs');if(!el||DRDOC!==doc||!IMGC[doc])return;
-  el.innerHTML=IMGC[doc].slice().sort((a,b)=>(a.no>10?a.no-10:a.no+10)-(b.no>10?b.no-10:b.no+10)).map(x=>`<figure><img src="${x.data}" alt="รูป ${x.no}"><figcaption>${x.no>10?'QA รูป '+(x.no-10):'WH รูป '+x.no}${x.kb?` · ${x.kb} KB`:''}<button type="button" class="lnk" data-dl="${x.no}">⤓ ดาวน์โหลด</button></figcaption></figure>`).join('')||'<span class="hint">ไม่มีรูป</span>';
+/** รูปในหน้ารายละเอียด: แยก 2 กล่อง — รูป QA (ถ่ายตอนคัดสภาพ) · รูป WH (ถ่ายตอนจัดเตรียม) */
+function drImgs(doc){const el=$('#drImgs'),r=rec(doc);if(!el||!r||DRDOC!==doc||!IMGC[doc])return;
+  const fig=x=>`<figure><img src="${x.data}" alt="${x.no>10?'รูป QA '+(x.no-10):'รูป WH '+x.no}"><figcaption><span>รูป ${x.no>10?x.no-10:x.no}${x.kb?` · ${x.kb} KB`:''}</span><button type="button" class="lnk" data-dl="${x.no}">⤓ ดาวน์โหลด</button></figcaption></figure>`;
+  const box=(ttl,cls,who,list,n)=>n||list.length?`<section class="dr-imb ${cls}"><div class="dr-imh"><b>${ttl}</b><span>${who}</span></div><div class="dr-imgs">${list.length?list.map(fig).join(''):'<span class="hint">ไม่มีรูป</span>'}</div></section>`:'';
+  const qa=IMGC[doc].filter(x=>x.no>10).sort((a,b)=>a.no-b.no),wh=IMGC[doc].filter(x=>x.no<10).sort((a,b)=>a.no-b.no);
+  el.innerHTML=box('📷 รูป QA · ตอนคัดสภาพ','qa',[r.qaBy,r.qaTime&&fmtDT(r.qaTime)].filter(Boolean).map(esc).join(' · '),qa,qaImgN(r))
+    +box('📷 รูป WH · ตอนจัดเตรียม','wh',[r.checkBy&&'ตรวจ '+r.checkBy,r.whTime&&fmtDT(r.whTime)].filter(Boolean).map(esc).join(' · '),wh,imgN(r))||'<span class="hint">ไม่มีรูป</span>';
   el.onclick=e=>{const b=e.target.closest('[data-dl]');if(b){const x=IMGC[doc].find(i=>i.no==b.dataset.dl);if(x)dlData(x.data,`${doc}_${x.no>10?'QA_รูป'+(x.no-10):'WH_รูป'+x.no}.jpg`);return}const im=e.target.closest('img');if(im)zoomImg(im.src)}}
 function cancelDocs(docs){openForm(`<h3>ยกเลิกเอกสาร (SV Cancel)</h3><p class="mut" style="margin-top:0">${docs.map(d=>'#'+d).join(', ')}</p><label class="hint">เหตุผลที่ยกเลิก *</label><textarea class="in" id="cxReason" placeholder="เช่น ลูกค้ายกเลิกออเดอร์ / สั่งซ้ำ / แก้ไขจำนวน"></textarea>`,'ยืนยันยกเลิก',async()=>{
   const reason=$('#cxReason').value.trim();if(!reason){$('#cxReason').classList.add('err');return}
