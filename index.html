@@ -1963,6 +1963,88 @@ body.phone .st2-h{padding-top:calc(16px + env(safe-area-inset-top))}
 body.navmini .sb .nav-it,body.navmini .sb-row{width:52px}
 @media (max-width:900px){body.navmini .sb .nav-it,body.navmini .sb-row{width:224px}}
 body.phone.navmini .sb .nav-it,body.phone.navmini .sb-row{width:224px}
+/* ===== 1.11 · ผล QA + WH ยกเลิกงาน ===== */
+.qres{display:inline-flex;align-items:center;gap:3px;font-size:calc(11px*var(--fz,1));font-weight:600;line-height:1;padding:3px 7px;border-radius:999px;white-space:nowrap;margin-left:4px;flex:0 0 auto;border:1px solid transparent}
+.qres.ok{background:#E3F6EC;color:#13804B;border-color:#BFE6CF}
+.qres.bad{background:#FDE8E8;color:#B42323;border-color:#F5C2C2}
+.wcx{background:#FFF1F1!important;border:1px solid #F3C5C5!important;color:#8E1F1F!important}
+.wcx b{color:#B42323}.wcx small{color:#8A6A6A}
+.btn.wcx-b{color:#B42323;border-color:#F0C9C9}
+.btn.wcx-b:hover{background:#FFF1F1;border-color:#E59C9C;color:#9A1C1C}
+.wcx-ch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.wcx-ch .chip{font:inherit;font-size:calc(12.5px*var(--fz,1))}
+/* ===== 1.11 · แถบเมนู: ปุ่มย่อ/ขยายอยู่ด้านบน · การ์ดผู้ใช้แสดงข้อความครบ ===== */
+.sb{--ht:20px}
+.sb-head{position:relative;padding-top:var(--ht);padding-right:60px;transition:min-height .5s var(--soft),padding .5s var(--soft)}
+.sb-tg{position:absolute;top:calc(var(--ht) + 2px);left:194px;width:40px;height:40px;padding:0;border:0;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:#C9D6EA;
+  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);
+  transition:left .5s var(--soft),top .5s var(--soft),background-color .2s,color .2s,box-shadow .2s}
+.sb-tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--soft)}
+.sb-tg:hover{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(246,180,76,.45)}
+.sb-tg:active{transform:scale(.94)}
+.sb-tg:focus-visible{outline:2px solid #FFD08A;outline-offset:2px}
+body.navmini .sb-tg svg{transform:rotate(180deg)}
+body.navmini .sb-head{min-height:calc(var(--ht) + 110px)}
+body.navmini .sb-tg{left:18px;top:calc(var(--ht) + 58px)}
+@media (max-height:780px){.sb{--ht:14px}.sb-head{padding-top:var(--ht)}}
+@media (max-height:640px){.sb{--ht:12px}.sb-head{padding-top:var(--ht)}}
+/* การ์ดผู้ใช้: ไม่ตัดเป็น … ขึ้นบรรทัดใหม่แทน */
+.sb-me{align-items:center}
+.sb-me .t b,.sb-me .t small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.sb-me .t b{line-height:1.25}
+.sb-me .t small{line-height:1.35;margin-top:2px}
+.sb-me .t small span{display:block}
+.sb-me .t small span+span{color:#C9A66B}
+body.navmini .sb-me .t{position:absolute;left:56px;width:120px;top:8px}
+@media (max-width:900px){body.navmini .sb-me .t{position:static;width:auto}}
+body.phone.navmini .sb-me .t{position:static;width:auto}
+.pd-acts{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.sb-head{align-items:flex-start}.sb-bt{align-self:center}
+/* ===== เมนูแบ่งหมวด ===== */
+.sb .nav-grp{display:flex;align-items:center;gap:10px;height:30px;padding:10px 12px 0;font-size:calc(11.5px*var(--fz,1));color:#7F93B3;letter-spacing:.4px;white-space:nowrap;pointer-events:none}
+.sb .nav-grp:first-of-type{height:22px;padding-top:2px}
+.sb .nav-grp i{flex:none;width:14px;height:1px;background:linear-gradient(90deg,#F6B44C,rgba(246,180,76,.15));transition:width .5s var(--soft)}
+.sb .nav-grp span{transition:opacity .25s ease .18s}
+body.navmini .sb .nav-grp{padding-left:12px}
+body.navmini .sb .nav-grp i{width:28px;background:rgba(255,255,255,.16)}
+body.navmini .sb .nav-grp span{opacity:0;transition:opacity .12s ease}
+@media (max-width:900px){body.navmini .sb .nav-grp i{width:14px;background:linear-gradient(90deg,#F6B44C,rgba(246,180,76,.15))}body.navmini .sb .nav-grp span{opacity:1}}
+body.phone.navmini .sb .nav-grp i{width:14px}body.phone.navmini .sb .nav-grp span{opacity:1}
+@media (max-height:780px){.sb .nav-grp{height:24px;padding-top:6px}}
+/* ===== สรุปภาพรวม: หัวข้อหมวด + กราฟเพิ่ม ===== */
+.db-sh{display:flex;align-items:center;gap:12px;margin:22px 2px 12px}
+.db-sh:first-child{margin-top:4px}
+.db-sh>span{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#FF9A4D,#F37021);color:#fff;font-weight:600;font-size:calc(14px*var(--fz,1));box-shadow:0 6px 14px rgba(243,112,33,.28)}
+.db-sh h2{margin:0;font-size:calc(18px*var(--fz,1));font-weight:600;color:var(--n9,#0B2244);line-height:1.3}
+.db-sh p{margin:1px 0 0;font-size:calc(12.5px*var(--fz,1));color:var(--muted)}
+.db-tiles2{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.db-t .v .u{font-size:calc(14px*var(--fz,1));font-weight:500;color:var(--muted)}
+.db-br .bv small{font-size:calc(11.5px*var(--fz,1));color:var(--muted);font-weight:400;margin-left:4px}
+.db-hb .db-br{grid-template-columns:minmax(110px,170px) 1fr minmax(84px,auto)}
+.db-br.ok .bt i{background:#2BA36B}.db-br.warn .bt i{background:#E59A1A}.db-br.bad .bt i{background:#D64545}
+.db-br .bl{white-space:normal;line-height:1.3}
+.db-hm{display:grid;grid-template-columns:30px repeat(var(--cols),minmax(0,1fr)) 38px;gap:3px;align-items:center}
+.db-hm .hx{font-size:calc(10.5px*var(--fz,1));color:#7A879B;text-align:center;font-variant-numeric:tabular-nums}
+.db-hm .hy{font-size:calc(12px*var(--fz,1));color:var(--text)}
+.db-hm .ht{font-size:calc(12px*var(--fz,1));font-weight:500;text-align:right;color:var(--n9,#0B2244);font-variant-numeric:tabular-nums}
+.db-hm i{display:block;height:24px;border-radius:5px;cursor:default;transition:transform .15s var(--out),box-shadow .15s}
+.db-hm i:hover{transform:scale(1.12);box-shadow:0 0 0 2px #fff,0 0 0 3px #257de0;position:relative;z-index:1}
+.db-hm .l0,.db-hl .l0{background:#F0F3F7}.db-hm .l1,.db-hl .l1{background:#D9E8FA}.db-hm .l2,.db-hl .l2{background:#AFCFF3}
+.db-hm .l3,.db-hl .l3{background:#78ABEA}.db-hm .l4,.db-hl .l4{background:#3F86DD}.db-hm .l5,.db-hl .l5{background:#1D5FB8}
+.db-hl{display:flex;align-items:center;gap:4px;justify-content:flex-end;margin-top:10px;font-size:calc(11.5px*var(--fz,1));color:var(--muted)}
+.db-hl i{width:18px;height:10px;border-radius:3px;display:block}.db-hl span{margin:0 4px}
+.db-top td.nm{white-space:normal;min-width:180px}.db-top td.nm b{display:block;font-weight:500;color:var(--n9,#0B2244)}
+.db-top td.nm small{display:block;color:var(--muted);font-size:calc(11.5px*var(--fz,1));line-height:1.35}
+.db-top td.mut{color:var(--muted);width:24px}
+.db-more{margin:8px 0 0;font-size:calc(12px*var(--fz,1))}
+.db-late tr[data-doc]{cursor:pointer;transition:background-color .15s}
+.db-late tr[data-doc]:hover,.db-late tr[data-doc]:focus-visible{background:rgba(37,125,224,.06);outline:none}
+.db-late td.wr{white-space:normal;min-width:160px}
+@media (max-width:600px){.db-hm{grid-template-columns:26px repeat(var(--cols),minmax(0,1fr)) 30px;gap:2px}.db-hm .hx{font-size:calc(9px*var(--fz,1))}.db-hm i{height:20px;border-radius:3px}
+  .db-hb .db-br{grid-template-columns:minmax(92px,120px) 1fr auto;gap:8px}.db-sh h2{font-size:calc(16px*var(--fz,1))}}
+.db-grid1{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1700px){.db-grid1{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.db-hb .db-br{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.db-hb .db-br .bl{grid-column:1/-1}}
 
 </style>
 </head>
@@ -2027,8 +2109,8 @@ body.phone.navmini .sb .nav-it,body.phone.navmini .sb-row{width:224px}
     <div class="sb-head">
       <div class="sb-mark"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg></div>
       <div class="sb-bt"><b id="brandT">SV → WH</b><small>WAREHOUSE 2</small></div>
+      <button type="button" class="sb-tg" id="navToggle" data-tip="ย่อเมนู" aria-label="ย่อเมนู"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/><path d="M19 6.5 13.5 12l5.5 5.5" opacity=".45"/></svg></button>
     </div>
-    <div class="sb-sec"><i></i><span>เมนูหลัก</span></div>
     <nav class="nav-items" id="navItems"></nav>
     <div class="sb-foot">
       <div class="sb-tools">
@@ -2036,7 +2118,6 @@ body.phone.navmini .sb .nav-it,body.phone.navmini .sb-row{width:224px}
         <div class="sb-row sb-fz" id="fzRow" data-tip="ขนาดตัวอักษร"><button type="button" class="sb-ic" id="fzCyc" aria-label="เปลี่ยนขนาดตัวอักษร"><b>ก</b><small>+</small></button><span class="sb-tx" id="fzSide"></span></div>
         <button type="button" class="sb-row" id="btnTour" data-tip="คำแนะนำการใช้งาน"><span class="sb-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17.2h.01"/></svg></span><span class="sb-tx">คำแนะนำการใช้งาน</span></button>
         <button type="button" class="sb-row" id="btnUI" hidden data-tip="สลับหน้าจอ"></button>
-        <button type="button" class="sb-row" id="navToggle" data-tip="ขยายเมนู"><span class="sb-ic"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/><path d="M19 6.5 13.5 12l5.5 5.5" opacity=".45"/></svg></span><span class="sb-tx">ย่อเมนู</span></button>
       </div>
       <div class="sb-me me">
         <button type="button" class="av" id="meAv" aria-label="ข้อมูลผู้ใช้"></button>
@@ -2321,7 +2402,7 @@ function topline(on){const t=$('#topline');if(on){t.className='topline';void t.o
 /* ================= API ================= */
 let TOKEN=LS.get('svwh_tok',''),ME=null,CFG={refreshSec:45,listDays:30,itemCats:['TAC','KTAC','TAN']},R=[],ROLES={},lastSync=0,syncing=false,DV='';
 /** หน้าเว็บนี้ต้องใช้ Code.gs เวอร์ชันนี้ขึ้นไป — ถ้าเซิร์ฟเวอร์เก่ากว่า แจ้งให้ Deploy ใหม่ */
-const NEED_GS='1.10.0';
+const NEED_GS='1.11.0';
 function verCheck(v){if(!v)return;const n=x=>String(x).split('.').map(Number),a=n(v),b=n(NEED_GS);for(let i=0;i<3;i++){if((a[i]||0)>(b[i]||0))return;if((a[i]||0)<(b[i]||0)){setTimeout(()=>toast(`⚠️ Code.gs บนเซิร์ฟเวอร์ยังเป็นเวอร์ชัน ${esc(v)} — ต้องเป็น ${NEED_GS} ขึ้นไป · แจ้งผู้ดูแลให้ Deploy → New version`,'bad'),800);return}}}
 /** เรียก API · ถ้าเซิร์ฟเวอร์กำลังบันทึกงานของคนอื่น (BUSY) ลองใหม่ให้เองสูงสุด 3 ครั้ง */
 async function api(action,data={},onBytes){for(let i=0;;i++){try{return await api1(action,data,onBytes)}catch(e){if(e.code!=='BUSY'||i>=3)throw e;topline(true);await new Promise(r=>setTimeout(r,700+i*900+Math.random()*600))}}}
@@ -2376,8 +2457,10 @@ function deriveType(l){const m=D.mat[l.material];return m&&m[2]?m[2]:''}
 const RM_CHIPS=['เน้นเหล็กไทย','เรียบสวย ไม่เป็นสนิม','ระดับสนิมสเกลไม่เกิน 1.5','ใบเซอร์ค่าเคมีครบทุกช่อง','ห้ามพ่น / ห้ามติดสติ๊กเกอร์บนผิว','แพ็คละไม่เกิน 2 ตัน','ชั่งเตรียม','เตรียมแล้วโอนเข้า SO'];
 
 /* ================= status / perms ================= */
-const COLS=[['เลขที่เอกสาร','docNo'],['สถานะ','status'],['Sale Order','so'],['SO Item','item'],['Sold-to pt','custCode'],['ชื่อลูกค้า','custName'],['Material','material'],['Material Description','desc'],['จำนวน (PC.)','qty'],['เกรด','grade'],['Batch','batch'],['Sloc','sloc'],['Item Cat.','itemCat'],['Group Sale','gsale'],['Group Product','gprod'],['Product Type','type'],['วันที่ขึ้นของ','shipDate'],['Remark SV','remark'],['ต้อง QA','qaReq'],['ผู้จัดทำ','creator'],['ทีม','team'],['เวลาสั่งงาน','svTime'],['Remark QA','qaRemark'],['ผู้ตรวจ QA','qaBy'],['เวลาตรวจ QA','qaTime'],['ผู้จัดเตรียม WH','whPrep'],['ผู้ตรวจสอบ WH','whCheck'],['หมายเหตุ WH','whRemark'],['เวลาเตรียมเสร็จ WH','whTime'],['ผู้ยกเลิก','cancelBy'],['เหตุผลยกเลิก','cancelReason'],['เวลายกเลิก','cancelTime']];
-const ST={'รอ QA':['รอ QA คัดสภาพ','qa'],'รอเตรียม':['รอ WH จัดเตรียม','wh'],'กำลังเตรียม':['กำลังจัดเตรียม','prog'],'Complete':['Complete','ok'],'No pass':['No pass','bad'],'No stock':['No stock','bad'],'SV Cancel':['SV Cancel','muted']};
+const COLS=[['เลขที่เอกสาร','docNo'],['สถานะ','status'],['Sale Order','so'],['SO Item','item'],['Sold-to pt','custCode'],['ชื่อลูกค้า','custName'],['Material','material'],['Material Description','desc'],['จำนวน (PC.)','qty'],['เกรด','grade'],['Batch','batch'],['Sloc','sloc'],['Item Cat.','itemCat'],['Group Sale','gsale'],['Group Product','gprod'],['Product Type','type'],['วันที่ขึ้นของ','shipDate'],['Remark SV','remark'],['ต้อง QA','qaReq'],['ผล QA','qaResult'],['ผู้จัดทำ','creator'],['ทีม','team'],['เวลาสั่งงาน','svTime'],['Remark QA','qaRemark'],['ผู้ตรวจ QA','qaBy'],['เวลาตรวจ QA','qaTime'],['ผู้จัดเตรียม WH','whPrep'],['ผู้ตรวจสอบ WH','whCheck'],['หมายเหตุ WH','whRemark'],['เวลาเตรียมเสร็จ WH','whTime'],['ผู้ยกเลิก','cancelBy'],['เหตุผลยกเลิก','cancelReason'],['เวลายกเลิก','cancelTime']];
+const ST={'รอ QA':['รอ QA คัดสภาพ','qa'],'รอเตรียม':['รอ WH จัดเตรียม','wh'],'กำลังเตรียม':['กำลังจัดเตรียม','prog'],'Complete':['Complete','ok'],'No pass':['No pass','bad'],'No stock':['No stock','bad'],'SV Cancel':['SV Cancel','muted'],'WH Cancel':['WH Cancel','muted']};
+/** ป้ายผล QA (ผ่าน / ไม่ผ่าน) — แสดงคู่กับสถานะ */
+const qaResTag=r=>r&&r.qaResult?`<span class="qres ${r.qaResult==='ผ่าน'?'ok':'bad'}">${r.qaResult==='ผ่าน'?'✓ QA ผ่าน':'✕ QA ไม่ผ่าน'}</span>`:'';
 const OPEN=['รอ QA','รอเตรียม','กำลังเตรียม'];
 const stTag=s=>{const x=ST[s]||[s||'-','muted'];return `<span class="tag ${x[1]}">${esc(x[0])}</span>`};
 const has=p=>!!ME&&ME.perms.includes(p);
@@ -2426,7 +2509,7 @@ async function bgBoot(){syncing=true;setSync('ing');$('#syncT').textContent='ก
   finally{syncing=false;syncLabel();topline(false);$('#btnRefresh').classList.remove('spin')}}
 applyFz(LS.get('svwh_fz',1));
 function startApp(){$('#login').classList.add('hide');$('#shell').hidden=false;
-  $('#meAv').innerHTML=AV_IC;$('#meAv').title=ME.nickname||'';$('#meNick').textContent=ME.nickname;$('#meRole').textContent=ME.roleLabel+' · '+ME.dep;
+  $('#meAv').innerHTML=AV_IC;$('#meAv').title=ME.nickname||'';$('#meNick').textContent=ME.nickname;$('#meRole').innerHTML=`<span>${esc(ME.roleLabel||'')}</span>${ME.dep?`<span>${esc(ME.dep)}</span>`:''}`;$('#meRole').title=(ME.roleLabel||'')+' · '+(ME.dep||'');
   $('#svCreator').textContent=ME.creator;$('#svTeam').textContent=ME.dep;
   applyUI();   // WH_OP: มือถือเสมอ · QA / QA_LEAD: เลือกตามเครื่อง หรือสลับเองได้
   const pn=$('#pNav [data-n]');if(ME.group==='QA'){pn.dataset.n='qa';$('i',pn).textContent='🔍'}else{pn.dataset.n='wh';$('i',pn).textContent='📦'}
@@ -2510,12 +2593,12 @@ function renderDash(fromSync){if(!ME||!isDashRole())return;
   $('#dbGrp').innerHTML=[['team','ทีมขาย'],['fac','โรงงาน']].map(([k,l])=>`<button type="button" data-g="${k}" class="${DBG===k?'on':''}">${l}</button>`).join('');
   $('#dbScope').hidden=!['SV_SUP','SV_LEAD'].includes(ME.role);if($('#dbScope').hidden)DBS='all';$('#dbScope').innerHTML=[['team','ทีม '+esc(ME.dep)],['all','ทั้งหมด']].map(([k,l])=>`<button type="button" data-s="${k}" class="${DBS===k?'on':''}">${l}</button>`).join('');
   const {all,per,t,since}=dbBase(),open=all.filter(r=>DB_OPEN.includes(r.status)),late=open.filter(r=>r.shipDate&&r.shipDate<t);
-  const done=per.filter(r=>r.status==='Complete'),ns=per.filter(r=>r.status==='No stock'),whFin=done.length+ns.length,qaJ=per.filter(r=>r.qaTime),qaF=qaJ.filter(r=>r.status==='No pass'||r.qaResult==='fail'),qaFail=per.filter(r=>r.status==='No pass');
+  const done=per.filter(r=>r.status==='Complete'),ns=per.filter(r=>r.status==='No stock'),wcx=per.filter(r=>r.status==='WH Cancel'),whFin=done.length+ns.length+wcx.length,qaJ=per.filter(r=>r.qaTime),qaF=qaJ.filter(r=>r.status==='No pass'||r.qaResult==='ไม่ผ่าน'),qaFail=per.filter(r=>r.status==='No pass');
   const lead=done.map(r=>hrsBetween(r.svTime,r.whTime)).filter(x=>x!=null);
   const tiles=[['ใบสั่งงาน',fmtN(per.length),`สร้างใน ${DBP} วันล่าสุด`,''],
     ['ปิดงานแล้ว',fmtN(done.length),`${dbPct(done.length,per.length)} ของที่สั่ง`,''],
     ['เลยกำหนด (ตอนนี้)',fmtN(late.length),`จากงานค้าง ${fmtN(open.length)} รายการ`,late.length?'bad':''],
-    ['No stock',fmtN(ns.length),`${dbPct(ns.length,whFin)} ของที่ WH ปิดงาน`,ns.length?'warn':''],
+    ['No stock',fmtN(ns.length),`${dbPct(ns.length,whFin)} ของที่ WH ปิดงาน${wcx.length?` · WH ยกเลิก ${fmtN(wcx.length)}`:''}`,ns.length?'warn':''],
     ['QA ไม่ผ่าน',fmtN(qaFail.length),`${dbPct(qaFail.length,qaJ.length)} ของที่ QA ตรวจ`,qaFail.length?'warn':''],
     ['สั่ง → ปิดงาน',fmtDur(dbMed(lead)),`มัธยฐาน · ${fmtN(lead.length)} รายการ`,'']];
   const st=dbStages(per),mx=Math.max(...st.map(x=>x.med||0))||1,slow=st.reduce((a,b)=>(b.med||0)>(a.med||0)?b:a,st[0]);
@@ -2524,11 +2607,11 @@ function renderDash(fromSync){if(!ME||!isDashRole())return;
   all.forEach(r=>{const a=(r.svTime||'').slice(0,10),b=(r.whTime||'').slice(0,10);if(a>=since&&r.status!=='SV Cancel')cr[a]=(cr[a]||0)+1;if(b>=since&&r.status==='Complete')cl[b]=(cl[b]||0)+1});
   // แยกกลุ่ม
   const key=r=>DBG==='fac'?(facOf(r)||'ไม่ระบุโรงงาน'):(r.team||'ไม่ระบุทีม'),G={};
-  per.forEach(r=>{const g=G[key(r)]||(G[key(r)]={n:0,done:0,ns:0,qaf:0,lead:[]});g.n++;if(r.status==='Complete'){g.done++;const h=hrsBetween(r.svTime,r.whTime);if(h!=null)g.lead.push(h)}if(r.status==='No stock')g.ns++;if(r.status==='No pass')g.qaf++});
+  per.forEach(r=>{const g=G[key(r)]||(G[key(r)]={n:0,done:0,ns:0,qaf:0,lead:[]});g.n++;if(r.status==='Complete'){g.done++;const h=hrsBetween(r.svTime,r.whTime);if(h!=null)g.lead.push(h)}if(r.status==='No stock')g.ns++;if(r.status==='WH Cancel')g.wc=(g.wc||0)+1;if(r.status==='No pass')g.qaf++});
   open.forEach(r=>{const g=G[key(r)]||(G[key(r)]={n:0,done:0,ns:0,qaf:0,lead:[]});g.open=(g.open||0)+1;if(r.shipDate&&r.shipDate<t)g.late=(g.late||0)+1});
   const rows=Object.entries(G).sort((a,b)=>b[1].n-a[1].n||(b[1].open||0)-(a[1].open||0)),gm=Math.max(1,...rows.map(x=>x[1].n));
   const box=$('#dbBody');box.classList.toggle('upd',!!fromSync);
-  box.innerHTML=`<div class="db-tiles">${tiles.map(([l,v,s2,c],i)=>`<div class="db-t ${c} fx" style="--i:${i}"><span class="l">${l}</span><b class="v">${v}</b><small>${s2}</small></div>`).join('')}</div>
+  box.innerHTML=`<div class="db-sh"><span>1</span><div><h2>ภาพรวม</h2><p>ใบสั่งงานที่สร้างใน ${DBP} วันล่าสุด · ค้าง / เลยกำหนด = ตอนนี้</p></div></div><div class="db-tiles">${tiles.map(([l,v,s2,c],i)=>`<div class="db-t ${c} fx" style="--i:${i}"><span class="l">${l}</span><b class="v">${v}</b><small>${s2}</small></div>`).join('')}</div>
    <div class="db-grid">
     <section class="card db-c fx" style="--i:2"><header><div><h3>แต่ละช่วงใช้เวลาเท่าไร</h3><p>มัธยฐานของใบสั่งงานใน ${DBP} วัน · ${slow&&slow.med!=null?`ช่วงที่นานที่สุด: <b>${esc(slow.l)}</b>`:'ยังไม่มีข้อมูลพอ'}</p></div></header>
       <div class="db-bars">${st.map((x,i)=>`<div class="db-br" tabindex="0" data-i="${i}"><span class="bl">${esc(x.l)}${x===slow&&x.med!=null?'<em>นานที่สุด</em>':''}</span><span class="bt"><i style="width:${x.med!=null?Math.max(2,x.med/mx*100):0}%"></i></span><b class="bv">${fmtDur(x.med)}</b></div>`).join('')}</div>
@@ -2538,11 +2621,101 @@ function renderDash(fromSync){if(!ME||!isDashRole())return;
       <details class="db-tbl"><summary>ดูเป็นตาราง</summary><table><thead><tr><th>วันที่</th><th>สั่งเข้า</th><th>ปิดงาน</th></tr></thead><tbody>${days.slice().reverse().map(d=>`<tr><td>${fmtD(d)}</td><td>${cr[d]||0}</td><td>${cl[d]||0}</td></tr>`).join('')}</tbody></table></details></section>
    </div>
    <section class="card db-c fx" style="--i:4"><header><div><h3>แยกตาม${DBG==='fac'?'โรงงาน':'ทีมขาย'}</h3><p>ใบสั่งงานใน ${DBP} วัน · ค้าง / เลยกำหนด = ตอนนี้</p></div></header>
-    <div class="db-tw"><table class="db-gt"><thead><tr><th>${DBG==='fac'?'โรงงาน':'ทีมขาย'}</th><th class="n">สั่ง</th><th class="n">ปิดแล้ว</th><th class="n">ค้าง</th><th class="n">เลยกำหนด</th><th class="n">No stock</th><th class="n">QA ไม่ผ่าน</th><th class="n">สั่ง → ปิดงาน</th></tr></thead>
-    <tbody>${rows.length?rows.map(([k,g])=>`<tr><td>${esc(k)}</td><td class="n"><span class="db-ib"><i style="width:${g.n/gm*100}%"></i></span>${fmtN(g.n)}</td><td class="n">${fmtN(g.done)}</td><td class="n">${fmtN(g.open||0)}</td><td class="n ${g.late?'bad':''}">${g.late?'⚠ ':''}${fmtN(g.late||0)}</td><td class="n">${fmtN(g.ns)}</td><td class="n">${fmtN(g.qaf)}</td><td class="n">${fmtDur(dbMed(g.lead))}</td></tr>`).join(''):`<tr><td colspan="8" class="hint">ยังไม่มีข้อมูลในช่วงนี้</td></tr>`}</tbody></table></div></section>`;
+    <div class="db-tw"><table class="db-gt"><thead><tr><th>${DBG==='fac'?'โรงงาน':'ทีมขาย'}</th><th class="n">สั่ง</th><th class="n">ปิดแล้ว</th><th class="n">ค้าง</th><th class="n">เลยกำหนด</th><th class="n">No stock</th><th class="n">WH ยกเลิก</th><th class="n">QA ไม่ผ่าน</th><th class="n">สั่ง → ปิดงาน</th></tr></thead>
+    <tbody>${rows.length?rows.map(([k,g])=>`<tr><td>${esc(k)}</td><td class="n"><span class="db-ib"><i style="width:${g.n/gm*100}%"></i></span>${fmtN(g.n)}</td><td class="n">${fmtN(g.done)}</td><td class="n">${fmtN(g.open||0)}</td><td class="n ${g.late?'bad':''}">${g.late?'⚠ ':''}${fmtN(g.late||0)}</td><td class="n">${fmtN(g.ns)}</td><td class="n">${fmtN(g.wc||0)}</td><td class="n">${fmtN(g.qaf)}</td><td class="n">${fmtDur(dbMed(g.lead))}</td></tr>`).join(''):`<tr><td colspan="9" class="hint">ยังไม่มีข้อมูลในช่วงนี้</td></tr>`}</tbody></table></div></section>`;
   $$('#dbBody .db-br').forEach(el=>{const x=st[+el.dataset.i],f=e=>dbTip(e.clientX!=null?e:{clientX:el.getBoundingClientRect().right,clientY:el.getBoundingClientRect().top},[[fmtDur(x.med),'มัธยฐาน'],[fmtDur(x.avg),'ค่าเฉลี่ย'],[fmtN(x.n)+' รายการ',x.l]]);
     el.addEventListener('pointermove',f);el.addEventListener('focus',f);el.addEventListener('pointerleave',dbTipOff);el.addEventListener('blur',dbTipOff)});
+  box.insertAdjacentHTML('beforeend',dbMore(per,all,t));dbWire();
   dbLine(days,cr,cl)}
+/* ---------- วิเคราะห์เพิ่มเติม: เวลาสั่ง · สั่ง→ขึ้นของ · Leadtime · ทันกำหนด · สินค้า/ลูกค้า · งานเลยกำหนด ---------- */
+const dDiff=(a,b)=>{if(!a||!b)return null;const x=Date.parse(String(a).slice(0,10)+'T00:00:00Z'),y=Date.parse(String(b).slice(0,10)+'T00:00:00Z');return isFinite(x)&&isFinite(y)?Math.round((y-x)/864e5):null};
+const WDN=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],WDO=[1,2,3,4,5,6,0];
+let DBTT={},DBTN=0;const dbTT=lines=>{const k='t'+(++DBTN);DBTT[k]=lines;return k};
+function dbHBars(rows,opt){opt=opt||{};const mx=Math.max(1,...rows.map(x=>x.v));
+  return `<div class="db-bars db-hb">${rows.map(x=>`<div class="db-br ${x.c||''}" tabindex="0" data-tt="${dbTT(x.tt||[[fmtN(x.v)+(opt.u||' รายการ'),x.l]])}"><span class="bl">${esc(x.l)}${x.em?`<em>${esc(x.em)}</em>`:''}</span><span class="bt"><i style="width:${x.v?Math.max(2,x.v/mx*100):0}%"></i></span><b class="bv">${x.vt!=null?x.vt:fmtN(x.v)}</b></div>`).join('')}</div>`}
+function dbTbl(head,rows){return `<details class="db-tbl"><summary>ดูเป็นตาราง</summary><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`}
+function dbMore(per,all,t){DBTT={};DBTN=0;const N=per.length;
+  if(!N)return `<section class="card db-c fx db-empty"><p class="hint">ยังไม่มีใบสั่งงานในช่วง ${DBP} วันนี้ — การวิเคราะห์เวลา / Leadtime จะแสดงเมื่อมีข้อมูล</p></section>`;
+  // 1) เวลาที่สั่ง (วัน × ชั่วโมง)
+  const hm={},hrs=new Set(),wdT={},hT={};per.forEach(r=>{const d=(r.svTime||'').slice(0,10),h=+(r.svTime||'').slice(11,13);if(!d||!isFinite(h))return;const w=new Date(d+'T00:00:00').getDay();hm[w+'_'+h]=(hm[w+'_'+h]||0)+1;hrs.add(h);wdT[w]=(wdT[w]||0)+1;hT[h]=(hT[h]||0)+1});
+  let h0=Math.min(8,...hrs),h1=Math.max(17,...hrs);const HH=[];for(let h=h0;h<=h1;h++)HH.push(h);const hmx=Math.max(1,...Object.values(hm));
+  const peakH=HH.reduce((a,b)=>(hT[b]||0)>(hT[a]||0)?b:a,HH[0]),peakW=WDO.reduce((a,b)=>(wdT[b]||0)>(wdT[a]||0)?b:a,WDO[0]);
+  const lvl=v=>!v?0:Math.min(5,1+Math.floor((v/hmx)*4.999));
+  const heat=`<div class="db-hm" style="--cols:${HH.length}"><span></span>${HH.map(h=>`<span class="hx">${String(h).padStart(2,'0')}</span>`).join('')}<span class="hx tot">รวม</span>
+    ${WDO.map(w=>`<span class="hy">${WDN[w]}</span>${HH.map(h=>{const v=hm[w+'_'+h]||0;return `<i class="l${lvl(v)}" tabindex="-1" data-tt="${dbTT([[fmtN(v)+' รายการ',`วัน${WDN[w]} · ${String(h).padStart(2,'0')}:00–${String(h).padStart(2,'0')}:59`]])}"></i>`}).join('')}<b class="ht">${fmtN(wdT[w]||0)}</b>`).join('')}</div>
+    <div class="db-hl"><span>น้อย</span>${[1,2,3,4,5].map(k=>`<i class="l${k}"></i>`).join('')}<span>มาก</span></div>`;
+  // 2) สั่ง → วันขึ้นของ (ที่ SV กำหนด)
+  const PB=[['วันเดียวกัน',x=>x===0],['1 วัน',x=>x===1],['2 วัน',x=>x===2],['3 วัน',x=>x===3],['4–7 วัน',x=>x>=4&&x<=7],['มากกว่า 7 วัน',x=>x>7]];
+  const pl=per.map(r=>dDiff(r.svTime,r.shipDate)).filter(x=>x!=null),plNeg=pl.filter(x=>x<0).length,plOk=pl.filter(x=>x>=0);
+  const plRows=PB.map(([l,f])=>({l,v:plOk.filter(f).length})).map(x=>Object.assign(x,{vt:`${fmtN(x.v)} <small>${dbPct(x.v,plOk.length)}</small>`,tt:[[fmtN(x.v)+' รายการ','สั่งแล้วขึ้นของ '+x.l],[dbPct(x.v,plOk.length),'ของทั้งหมด']]}));
+  if(plNeg)plRows.push({l:'วันขึ้นของก่อนวันสั่ง',v:plNeg,c:'warn',vt:fmtN(plNeg),tt:[[fmtN(plNeg)+' รายการ','วันขึ้นของ < วันที่สั่ง (ตรวจข้อมูล)']]});
+  // 3) Leadtime จริง สั่ง → ปิดงาน (Complete)
+  const cp=per.filter(r=>r.status==='Complete'),ld=cp.map(r=>dDiff(r.svTime,r.whTime)).filter(x=>x!=null&&x>=0),ldh=cp.map(r=>hrsBetween(r.svTime,r.whTime)).filter(x=>x!=null);
+  const LB=[['ภายในวันเดียวกัน',x=>x===0],['1 วัน',x=>x===1],['2 วัน',x=>x===2],['3 วัน',x=>x===3],['4 วันขึ้นไป',x=>x>=4]];
+  const ldRows=LB.map(([l,f])=>({l,v:ld.filter(f).length})).map(x=>Object.assign(x,{vt:`${fmtN(x.v)} <small>${dbPct(x.v,ld.length)}</small>`,tt:[[fmtN(x.v)+' รายการ','ปิดงาน'+(x.l==='ภายในวันเดียวกัน'?x.l:'หลังสั่ง '+x.l)],[dbPct(x.v,ld.length),'ของที่ปิดงาน']]}));
+  const p90=a=>{if(!a.length)return null;const b=a.slice().sort((x,y)=>x-y);return b[Math.min(b.length-1,Math.ceil(b.length*.9)-1)]};
+  // 4) ทันวันขึ้นของไหม
+  const late=per.filter(r=>DB_OPEN.includes(r.status)&&r.shipDate&&r.shipDate<t);
+  const OT=[['ก่อนกำหนด',x=>x<0,'ok'],['ตรงวัน',x=>x===0,'ok'],['ช้า 1 วัน',x=>x===1,'warn'],['ช้า 2 วันขึ้นไป',x=>x>=2,'bad']];
+  const otd=cp.filter(r=>r.shipDate).map(r=>dDiff(r.shipDate,r.whTime)).filter(x=>x!=null),onT=otd.filter(x=>x<=0).length,otBase=otd.length+late.length;
+  const otRows=OT.map(([l,f,c])=>({l,c,v:otd.filter(f).length})).concat([{l:'ยังค้าง · เลยวันขึ้นของ',c:'bad',v:late.length}]).map(x=>Object.assign(x,{vt:`${fmtN(x.v)} <small>${dbPct(x.v,otBase)}</small>`}));
+  // 5) สินค้า / ลูกค้า / ประเภท
+  const agg=(k,lab)=>{const m={};per.forEach(r=>{const key=k(r)||'ไม่ระบุ',o=m[key]||(m[key]={n:0,q:0,cp:0,ns:0,lab:lab?lab(r):''});o.n++;o.q+=(+r.qty||0);if(r.status==='Complete')o.cp++;if(r.status==='No stock')o.ns++});return Object.entries(m).sort((a,b)=>b[1].n-a[1].n||b[1].q-a[1].q)};
+  const mats=agg(r=>r.material,r=>r.desc||''),cus=agg(r=>r.custName||r.custCode),cats=agg(r=>r.itemCat),qaN=per.filter(r=>r.qaReq==='YES').length;
+  const topT=(rows,h1)=>{const mx=Math.max(1,...rows.map(x=>x[1].n));return `<div class="db-tw"><table class="db-gt db-top"><thead><tr><th>#</th><th>${h1}</th><th class="n">ใบสั่ง</th><th class="n">จำนวน (PC.)</th><th class="n">Complete</th><th class="n">No stock</th></tr></thead><tbody>${rows.slice(0,10).map(([k,o],i)=>`<tr><td class="mut">${i+1}</td><td class="nm"><b>${esc(k)}</b>${o.lab?`<small>${esc(o.lab)}</small>`:''}</td><td class="n"><span class="db-ib"><i style="width:${o.n/mx*100}%"></i></span>${fmtN(o.n)}</td><td class="n">${fmtN(o.q)}</td><td class="n">${fmtN(o.cp)}</td><td class="n ${o.ns?'bad':''}">${fmtN(o.ns)}</td></tr>`).join('')}</tbody></table></div>${rows.length>10?`<p class="hint db-more">+ อีก ${rows.length-10} รายการ</p>`:''}`};
+  // 6) กำหนดขึ้นของ 7 วันข้างหน้า (งานที่ยังค้าง)
+  const nx=[...Array(7)].map((_,i)=>addDays(i)),opAll=all.filter(r=>DB_OPEN.includes(r.status));
+  const nxRows=[{l:'เลยกำหนดแล้ว',c:'bad',d:null}].concat(nx.map((d,i)=>({l:(i===0?'วันนี้ · ':i===1?'พรุ่งนี้ · ':WDN[new Date(d+'T00:00:00').getDay()]+' ')+fmtD(d),d}))).map(x=>{const rs=x.d?opAll.filter(r=>r.shipDate===x.d):opAll.filter(r=>r.shipDate&&r.shipDate<t);
+    const c=s=>rs.filter(r=>r.status===s).length;return Object.assign(x,{v:rs.length,tt:[[fmtN(rs.length)+' รายการ',x.l],[fmtN(c('รอ QA')),'รอ QA'],[fmtN(c('รอเตรียม')),'รอเตรียม'],[fmtN(c('กำลังเตรียม')),'กำลังเตรียม']],vt:fmtN(rs.length)+(c('รอ QA')?` <small>QA ${c('รอ QA')}</small>`:'')})});
+  // 7) งานเลยกำหนดที่ยังค้าง (รายการ)
+  const lateAll=opAll.filter(r=>r.shipDate&&r.shipDate<t).sort((a,b)=>a.shipDate.localeCompare(b.shipDate));
+  const sec=(n,t2,sub)=>`<div class="db-sh"><span>${n}</span><div><h2>${t2}</h2>${sub?`<p>${sub}</p>`:''}</div></div>`;
+  return `${sec('2','เวลาที่สั่งงาน','สั่งเข้ามาวันไหน ช่วงเวลาไหนมากที่สุด — ใช้วางคนรับงานให้พอดี')}
+   <div class="db-grid">
+    <section class="card db-c fx" style="--i:5"><header><div><h3>วัน × ช่วงเวลาที่สั่ง</h3><p>ช่วงที่สั่งมากที่สุด: <b>${String(peakH).padStart(2,'0')}:00 น.</b> · วันที่สั่งมากที่สุด: <b>${WDN[peakW]}</b></p></div></header>${heat}
+      ${dbTbl(['วัน',...HH.map(h=>String(h).padStart(2,'0')),'รวม'],WDO.map(w=>[WDN[w],...HH.map(h=>hm[w+'_'+h]||0),wdT[w]||0]))}</section>
+    <section class="card db-c fx" style="--i:6"><header><div><h3>ช่วงเวลาที่สั่ง (รวมทุกวัน)</h3><p>${fmtN(N)} รายการใน ${DBP} วัน</p></div></header>
+      ${dbHBars(HH.map(h=>({l:`${String(h).padStart(2,'0')}:00–${String(h).padStart(2,'0')}:59`,v:hT[h]||0,em:h===peakH&&hT[h]?'มากที่สุด':''})))}</section>
+   </div>
+   ${sec('3','สั่ง → ขึ้นของ & Leadtime','SV กำหนดวันขึ้นของห่างจากวันสั่งกี่วัน · ทำเสร็จจริงใช้กี่วัน · ทันวันขึ้นของไหม')}
+   <div class="db-tiles db-tiles2">
+     <div class="db-t fx"><span class="l">สั่ง → วันขึ้นของ (ที่กำหนด)</span><b class="v">${plOk.length?(Math.round(dbMean(plOk)*10)/10).toLocaleString('th-TH'):'–'} <small class="u">วัน</small></b><small>เฉลี่ย · มัธยฐาน ${plOk.length?dbMed(plOk):'–'} วัน</small></div>
+     <div class="db-t fx"><span class="l">Leadtime จริง สั่ง → ปิดงาน</span><b class="v">${ld.length?(Math.round(dbMean(ld)*10)/10).toLocaleString('th-TH'):'–'} <small class="u">วัน</small></b><small>เฉลี่ย · มัธยฐาน ${fmtDur(dbMed(ldh))} · 90% ภายใน ${ld.length?p90(ld)+' วัน':'–'}</small></div>
+     <div class="db-t fx ${otBase&&onT/otBase<.8?'warn':''}"><span class="l">ทันวันขึ้นของ</span><b class="v">${dbPct(onT,otBase)}</b><small>${fmtN(onT)} จาก ${fmtN(otBase)} รายการ (ปิดงาน + ค้างเลยกำหนด)</small></div>
+     <div class="db-t fx"><span class="l">ปิดงานภายในวันที่สั่ง</span><b class="v">${dbPct(ld.filter(x=>x===0).length,ld.length)}</b><small>${fmtN(ld.filter(x=>x===0).length)} จาก ${fmtN(ld.length)} รายการที่ Complete</small></div>
+   </div>
+   <div class="db-grid">
+    <section class="card db-c fx" style="--i:7"><header><div><h3>สั่งวันไหน ขึ้นวันไหน</h3><p>ระยะห่าง วันที่สั่ง → วันขึ้นของ ที่ SV กำหนด</p></div></header>${dbHBars(plRows)}
+      ${dbTbl(['ระยะห่าง','จำนวน','สัดส่วน'],plRows.map(x=>[esc(x.l),fmtN(x.v),dbPct(x.v,plOk.length)]))}</section>
+    <section class="card db-c fx" style="--i:8"><header><div><h3>Leadtime จริง (วัน)</h3><p>สั่งงาน → WH ปิดงาน Complete · ${fmtN(ld.length)} รายการ</p></div></header>${ld.length?dbHBars(ldRows):'<p class="hint">ยังไม่มีงานที่ปิดในช่วงนี้</p>'}
+      ${dbTbl(['Leadtime','จำนวน','สัดส่วน'],ldRows.map(x=>[esc(x.l),fmtN(x.v),dbPct(x.v,ld.length)]))}</section>
+    <section class="card db-c fx" style="--i:9"><header><div><h3>ทันวันขึ้นของไหม</h3><p>วันที่ปิดงานจริง เทียบกับวันขึ้นของที่กำหนด</p></div></header>${dbHBars(otRows.map(x=>Object.assign(x,{tt:[[fmtN(x.v)+' รายการ',x.l],[dbPct(x.v,otBase),'ของทั้งหมด']]})))}
+      ${dbTbl(['ผล','จำนวน','สัดส่วน'],otRows.map(x=>[esc(x.l),fmtN(x.v),dbPct(x.v,otBase)]))}</section>
+    <section class="card db-c fx" style="--i:10"><header><div><h3>กำหนดขึ้นของ 7 วันข้างหน้า</h3><p>งานที่ยังค้าง (ทุกช่วงวันที่สั่ง) แยกตามวันขึ้นของ</p></div></header>${dbHBars(nxRows)}
+      ${dbTbl(['วันขึ้นของ','ค้างทั้งหมด'],nxRows.map(x=>[esc(x.l),fmtN(x.v)]))}</section>
+   </div>
+   ${sec('4','สินค้า & ลูกค้า','รายการไหนสั่งบ่อย ลูกค้ารายไหนสั่งมาก')}
+   <div class="db-tiles db-tiles2">
+     <div class="db-t fx"><span class="l">สินค้า (Material) ที่ต่างกัน</span><b class="v">${fmtN(mats.length)}</b><small>จาก ${fmtN(N)} รายการ</small></div>
+     <div class="db-t fx"><span class="l">ลูกค้า</span><b class="v">${fmtN(cus.length)}</b><small>เฉลี่ย ${(Math.round(N/Math.max(1,cus.length)*10)/10).toLocaleString('th-TH')} รายการ / ลูกค้า</small></div>
+     <div class="db-t fx"><span class="l">จำนวนรวม</span><b class="v">${fmtN(per.reduce((a,r)=>a+(+r.qty||0),0))} <small class="u">PC.</small></b><small>จ่ายจริง ${fmtN(cp.reduce((a,r)=>a+(+(r.whQty!==''&&r.whQty!=null?r.whQty:r.qty)||0),0))} PC. (Complete)</small></div>
+     <div class="db-t fx"><span class="l">ต้องผ่าน QA</span><b class="v">${dbPct(qaN,N)}</b><small>${fmtN(qaN)} จาก ${fmtN(N)} รายการ</small></div>
+   </div>
+   <div class="db-grid db-grid1">
+    <section class="card db-c fx" style="--i:11"><header><div><h3>สินค้าที่สั่งบ่อย (Top 10)</h3><p>เรียงตามจำนวนใบสั่ง</p></div></header>${topT(mats,'Material')}</section>
+    <section class="card db-c fx" style="--i:12"><header><div><h3>ลูกค้าที่สั่งมาก (Top 10)</h3><p>เรียงตามจำนวนใบสั่ง</p></div></header>${topT(cus,'ลูกค้า')}</section>
+   </div>
+   ${cats.length>1?`<section class="card db-c fx" style="--i:13;margin-bottom:14px"><header><div><h3>แยกตาม Item Category</h3><p>สัดส่วนรายการแต่ละประเภท</p></div></header>${dbHBars(cats.map(([k,o])=>({l:k,v:o.n,vt:`${fmtN(o.n)} <small>${dbPct(o.n,N)}</small>`})))}</section>`:''}
+   ${sec('5','งานค้างเลยวันขึ้นของ',lateAll.length?`${fmtN(lateAll.length)} รายการ · กดที่แถวเพื่อดูรายละเอียด`:'ไม่มีงานค้างเลยกำหนด 🎉')}
+   ${lateAll.length?`<section class="card db-c fx" style="--i:14"><div class="db-tw"><table class="db-gt db-late"><thead><tr><th>เลขที่</th><th>สถานะ</th><th>ลูกค้า</th><th>Material</th><th class="n">จำนวน</th><th>สั่งเมื่อ</th><th>วันขึ้นของ</th><th class="n">เลยมา</th></tr></thead>
+     <tbody>${lateAll.slice(0,30).map(r=>`<tr data-doc="${esc(r.docNo)}" tabindex="0"><td><b>${esc(r.docNo)}</b></td><td>${stTag(r.status)}</td><td class="wr">${esc(r.custName||'')}</td><td><code>${esc(r.material)}</code></td><td class="n">${fmtN(r.qty)}</td><td>${fmtDT(r.svTime)}</td><td>${fmtD(r.shipDate)}</td><td class="n bad">${dDiff(r.shipDate,t)} วัน</td></tr>`).join('')}</tbody></table></div>${lateAll.length>30?`<p class="hint db-more">แสดง 30 รายการที่เลยนานที่สุด จากทั้งหมด ${fmtN(lateAll.length)}</p>`:''}</section>`:''}`}
+function dbWire(){const box=$('#dbBody');if(box.dataset.w)return;box.dataset.w=1;
+  const tt=(el,e)=>{const l=DBTT[el.dataset.tt];if(l)dbTip(e.clientX!=null?e:{clientX:el.getBoundingClientRect().right,clientY:el.getBoundingClientRect().top},l)};
+  box.addEventListener('pointermove',e=>{const el=e.target.closest('[data-tt]');if(el)tt(el,e);else if(!e.target.closest('#dbHit,.db-br[data-i]'))dbTipOff()});
+  box.addEventListener('pointerleave',dbTipOff);
+  box.addEventListener('focusin',e=>{const el=e.target.closest('[data-tt]');if(el)tt(el,{})});box.addEventListener('focusout',dbTipOff);
+  box.addEventListener('click',e=>{const tr=e.target.closest('tr[data-doc]');if(tr)openDetail(tr.dataset.doc)});
+  box.addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-doc]');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDetail(tr.dataset.doc)}})}
 /** กราฟเส้น 2 ชุด (สั่งเข้า / ปิดงาน) + เส้นตามเมาส์ + tooltip ทุกชุด */
 function dbLine(days,cr,cl){const el=$('#dbLine');if(!el)return;const W=Math.max(280,el.clientWidth||560),H=220,m={l:34,r:64,t:14,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b;
   const A=days.map(d=>cr[d]||0),B=days.map(d=>cl[d]||0),top=Math.max(4,...A,...B),step=Math.max(1,Math.ceil(top/4)),ymax=step*4;
@@ -2624,24 +2797,25 @@ $('#btnOut').onclick=async()=>{if(!await uiConfirm('ออกจากระบ�
 let curView='sv';
 const PAGES={sv:['สร้างใบสั่งงาน','บันทึกข้อมูลจาก SAP แล้วส่งให้ QA / Warehouse'],qa:['QA คัดสภาพ','ตรวจสภาพสินค้าก่อนส่ง Warehouse จัดเตรียม'],wh:['Warehouse','จัดเตรียมตามเลขที่เอกสาร · บันทึกผลและแนบรูป'],tk:['ติดตามงาน','สถานะใบสั่งงานทุกขั้นตอน'],us:['ผู้ใช้งาน','จัดการผู้ใช้และบทบาท'],db:['สรุปภาพรวม','ระยะเวลาแต่ละช่วง · งานล่าช้า · No stock / QA ไม่ผ่าน แยกตามทีมและโรงงาน']};
 function navDefs(){return [
-  {v:'sv',t:'สร้างใบสั่งงาน',ic:'doc',show:has('create'),n:()=>L.length},
-  {v:'qa',t:'QA คัดสภาพ',ic:'qa',show:ME.group==='QA',n:()=>cnt('รอ QA')},
-  {v:'wh',t:'Warehouse',ic:'wh',show:has('whView'),n:()=>whCnt('รอเตรียม')+whCnt('กำลังเตรียม')},
-  {v:'tk',t:'ติดตามงาน',ic:'tk',show:true},
-  {v:'db',t:'สรุปภาพรวม',ic:'db',show:isDashRole()},
-  {v:'us',t:'ผู้ใช้งาน',ic:'us',show:has('users')}].filter(x=>x.show)}
-function buildNav(){$('#navItems').innerHTML='<span class="nav-ind" id="navInd"></span>'+navDefs().map(d=>`<button class="nav-it" data-v="${d.v}" data-tip="${d.t}" aria-label="${d.t}"><span class="sb-ic">${ic(d.ic)}</span><span class="sb-tx">${d.t}</span>${d.soon?'<em class="soon">เร็ว ๆ นี้</em>':''}${d.n?`<b class="n" data-n="${d.v}"></b>`:''}</button>`).join('');
+  {v:'sv',g:'w',t:'สร้างใบสั่งงาน',ic:'doc',show:has('create'),n:()=>L.length},
+  {v:'qa',g:'w',t:'QA คัดสภาพ',ic:'qa',show:ME.group==='QA',n:()=>cnt('รอ QA')},
+  {v:'wh',g:'w',t:'Warehouse',ic:'wh',show:has('whView'),n:()=>whCnt('รอเตรียม')+whCnt('กำลังเตรียม')},
+  {v:'tk',g:'r',t:'ติดตามงาน',ic:'tk',show:true},
+  {v:'db',g:'r',t:'สรุปภาพรวม',ic:'db',show:isDashRole()},
+  {v:'us',g:'s',t:'ผู้ใช้งาน',ic:'us',show:has('users')}].filter(x=>x.show)}
+const NAV_G={w:'งานประจำวัน',r:'ติดตาม & รายงาน',s:'ตั้งค่าระบบ'};
+function buildNav(){let lg='';$('#navItems').innerHTML='<span class="nav-ind" id="navInd"></span>'+navDefs().map(d=>`${d.g!==lg?(lg=d.g,`<div class="nav-grp" role="presentation"><i></i><span>${NAV_G[d.g]}</span></div>`):''}<button class="nav-it" data-v="${d.v}" data-tip="${d.t}" aria-label="${d.t}"><span class="sb-ic">${ic(d.ic)}</span><span class="sb-tx">${d.t}</span>${d.soon?'<em class="soon">เร็ว ๆ นี้</em>':''}${d.n?`<b class="n" data-n="${d.v}"></b>`:''}</button>`).join('');
   $$('.nav-it').forEach(b=>b.onclick=()=>{go(b.dataset.v);document.body.classList.remove('navopen')})}
 function moveInd(){const b=$('.nav-it.on'),i=$('#navInd');if(!b||!i){if(i)i.style.opacity=0;return}i.style.opacity=1;i.style.transform=`translateY(${b.offsetTop}px)`}
 function go(v,first){closeOverlays();$('#bellPanel').classList.remove('on');if(!$(`.nav-it[data-v="${v}"]`))v=has('create')?'sv':ME.group==='QA'?'qa':has('whView')?'wh':'tk';curView=v;document.body.dataset.v=v;$$('#pNav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));LS.set('svwh_view_'+ME.emp,v);
   $$('.nav-it').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+v));
   $('#pgTitle').textContent=PAGES[v][0];$('#pgSub').textContent=PAGES[v][1];
   moveInd();renderView();if(v==='us')loadUsers();if(!first)window.scrollTo({top:0,behavior:'smooth'})}
-function navMiniUI(){const m=document.body.classList.contains('navmini'),t=$('#navToggle');if(t){t.dataset.tip=m?'ขยายเมนู':'ย่อเมนู';$('.sb-tx',t).textContent=m?'ขยายเมนู':'ย่อเมนู';t.setAttribute('aria-expanded',String(!m))}}
+function navMiniUI(){const m=document.body.classList.contains('navmini'),t=$('#navToggle');if(t){t.dataset.tip=m?'ขยายเมนู':'ย่อเมนู';t.setAttribute('aria-label',t.dataset.tip);t.setAttribute('aria-expanded',String(!m))}}
 $('#navToggle').onclick=()=>{document.body.classList.toggle('navmini');sbTipOff();LS.set('svwh_mini',document.body.classList.contains('navmini'));navMiniUI()};
 /* เมนูแบบหุบ: แสดงชื่อเมนูลอยข้าง ๆ ตอนชี้ / โฟกัส */
 const sbTipOff=()=>{const t=$('#sbTip');if(t)t.hidden=true};
-function sbTipOn(el){if(!document.body.classList.contains('navmini')||document.body.classList.contains('phone')||innerWidth<=900)return;const t=$('#sbTip'),r=el.getBoundingClientRect(),n=el.querySelector('.n');
+function sbTipOn(el){if((!document.body.classList.contains('navmini')&&el.id!=='navToggle')||document.body.classList.contains('phone')||innerWidth<=900)return;const t=$('#sbTip'),r=el.getBoundingClientRect(),n=el.querySelector('.n');
   t.textContent=el.dataset.tip+(n&&n.textContent?` · ${n.textContent}`:'');t.hidden=false;t.style.transform=`translate(${Math.round(r.right+12)}px,${Math.round(r.top+r.height/2-t.offsetHeight/2)}px)`}
 $('#nav').addEventListener('pointerover',e=>{const el=e.target.closest('[data-tip]');if(el)sbTipOn(el);else sbTipOff()});
 $('#nav').addEventListener('pointerleave',sbTipOff);
@@ -2688,9 +2862,9 @@ function bellData(){const wk=addDays(-7);
   if(ME.group==='WH'){const asg=R.filter(r=>r.status==='รอเตรียม'&&r.whPrep===ME.emp).sort((a,b)=>(a.shipDate||'9').localeCompare(b.shipDate||'9'));
     return {title:'👤 งานที่มอบหมายให้คุณ',recentTitle:'🕘 งาน WH ล่าสุดของฉัน',notices:asg.map(r=>({doc:r.docNo,ic:'👤',h:`<b>${esc(r.docNo)}</b> · SO ${esc(r.so)} · ${esc(r.material)}<br><span>${esc(short(r.custName,30))} — ${dueText(r.shipDate)}</span>`})),
       recent:R.filter(r=>isMineWH(r)&&!whOpen(r)||r.status==='กำลังเตรียม'&&r.whPrep===ME.emp).sort((a,b)=>(b.whTime||b.startTime||'').localeCompare(a.whTime||a.startTime||''))}}
-  const bad=R.filter(r=>r.creatorEmp===ME.emp&&((r.status==='No pass'&&(r.qaTime||'').slice(0,10)>=wk)||(r.status==='No stock'&&(r.whTime||'').slice(0,10)>=wk)));
-  return {title:'🔔 QA ไม่ผ่าน / No stock (7 วันล่าสุด)',recentTitle:'🕘 ใบสั่งงานล่าสุดของฉัน',
-    notices:bad.map(r=>({doc:r.docNo,ic:'✕',h:r.status==='No pass'?`<b>${esc(r.docNo)}</b> QA ไม่ผ่าน · ${esc(r.material)}<br><span>${esc(r.qaRemark)} — ${esc(r.qaBy)}</span>`:`<b>${esc(r.docNo)}</b> WH: No stock · ${esc(r.material)}<br><span>${esc(r.whRemark)} — ${esc(r.checkBy||'')}</span>`})),
+  const bad=R.filter(r=>r.creatorEmp===ME.emp&&((r.status==='No pass'&&(r.qaTime||'').slice(0,10)>=wk)||(['No stock','WH Cancel'].includes(r.status)&&(r.whTime||'').slice(0,10)>=wk)));
+  return {title:'🔔 QA ไม่ผ่าน / No stock / WH ยกเลิก (7 วันล่าสุด)',recentTitle:'🕘 ใบสั่งงานล่าสุดของฉัน',
+    notices:bad.map(r=>({doc:r.docNo,ic:'✕',h:r.status==='No pass'?`<b>${esc(r.docNo)}</b> QA ไม่ผ่าน · ${esc(r.material)}<br><span>${esc(r.qaRemark)} — ${esc(r.qaBy)}</span>`:r.status==='WH Cancel'?`<b>${esc(r.docNo)}</b> WH ยกเลิกงาน · ${esc(r.material)}<br><span>${esc(r.cancelReason)} — ${esc(r.cancelBy||'')}</span>`:`<b>${esc(r.docNo)}</b> WH: No stock · ${esc(r.material)}<br><span>${esc(r.whRemark)} — ${esc(r.checkBy||'')}</span>`})),
     recent:R.filter(r=>r.creatorEmp===ME.emp).sort((a,b)=>docSort(b.docNo).localeCompare(docSort(a.docNo)))}}
 function renderBell(){const b=bellData();$('#noticeBox').hidden=!b.notices.length;$('#noticeH').textContent=b.title;$('#recentH').textContent=b.recentTitle;
   $('#notices').innerHTML=b.notices.map(n=>`<div class="notice" data-doc="${esc(n.doc)}"><b>${n.ic}</b><div>${n.h}</div></div>`).join('');
@@ -2841,7 +3015,7 @@ function fillMaster(l){const m=D.mat[l.material];l.auto=l.auto||{};
 function setCust(code){code=String(code).trim();H.custCode=code;const c=D.cust[code];if(c)H.custName=c[0]}
 function setQA(on){H.qa=on;L.forEach(l=>l.qa=on)}
 /* ---- กันเปิดซ้ำ: SO + Item ที่มีใบสั่งงานอยู่แล้ว (ยกเว้นยกเลิก / No pass / No stock) ---- */
-const REOPEN_OK=['SV Cancel','No pass','No stock'];
+const REOPEN_OK=['SV Cancel','No pass','No stock','WH Cancel'];
 const dupKey=(so,item,mat)=>String(so||'').trim()+'|'+(String(item||'').trim()?'I'+(parseInt(item,10)||String(item).trim()):'M'+String(mat||'').trim().toUpperCase());
 let DUPS={},dupT=0,dupSeq=0;
 function localDups(){const open={};R.forEach(r=>{if(REOPEN_OK.includes(r.status)||!r.so)return;open[dupKey(r.so,r.item,r.material)]={docNo:r.docNo,status:r.status}});
@@ -3641,7 +3815,7 @@ function renderQA(fromSync){if(isPhone())renderQAPhone(fromSync);
   const cur=$('#qaType').value;$('#qaType').innerHTML='<option value="">ทุก Product Type</option>'+[...new Set(all.map(r=>r.type).filter(Boolean))].sort().map(t=>`<option ${t===cur?'selected':''}>${esc(t)}</option>`).join('');
   $$('#qaTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===QTAB));
   if(QTAB==='done'){
-    $('#qaList').innerHTML=done.length?done.filter(r=>matchQ(r,q)).map((r,i)=>`<div class="job-li ani" style="--i:${i}" data-doc="${r.docNo}"><div class="l1"><span class="so">${r.docNo}</span>${stTag(r.status)}${canUndo(r)?`<button class="btn xs ghost sp" data-undo="${r.docNo}" title="ย้อนกลับไปรอ QA">↺ ย้อน</button>`:''}</div><div class="cu">${esc(r.material)} · ${esc(r.qaRemark||'-')}</div><div class="cu">${esc(short(r.custName,40))} · ${fmtDT(r.qaTime).slice(9)} · ${esc(r.qaBy||'')}</div></div>`).join(''):'<div class="empty">ยังไม่มีงานที่ตรวจวันนี้</div>';
+    $('#qaList').innerHTML=done.length?done.filter(r=>matchQ(r,q)).map((r,i)=>`<div class="job-li ani" style="--i:${i}" data-doc="${r.docNo}"><div class="l1"><span class="so">${r.docNo}</span>${stTag(r.status)}${qaResTag(r)}${canUndo(r)?`<button class="btn xs ghost sp" data-undo="${r.docNo}" title="ย้อนกลับไปรอ QA">↺ ย้อน</button>`:''}</div><div class="cu">${esc(r.material)} · ${esc(r.qaRemark||'-')}</div><div class="cu">${esc(short(r.custName,40))} · ${fmtDT(r.qaTime).slice(9)} · ${esc(r.qaBy||'')}</div></div>`).join(''):'<div class="empty">ยังไม่มีงานที่ตรวจวันนี้</div>';
     $('#qaDetail').innerHTML=`<div class="empty" style="padding:80px 20px">${ic('ok')}<div>เลือกรายการทางซ้ายเพื่อดูรายละเอียด</div></div>`;return}
   if(!gs.some(g=>gkey(g[0])===QSEL))QSEL=gs.length?gkey(gs[0][0]):null;
   $('#qaList').innerHTML=gs.length?gs.map((g,i)=>{const r=g[0];return `<button class="job-li ${fromSync?'':'ani'} ${gkey(r)===QSEL?'on':''}" style="--i:${i}" data-k="${esc(gkey(r))}"><div class="l1"><span class="so">SO ${esc(r.so)}</span><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span><span class="cnt">${g.length}</span></div><div class="cu">${esc(r.custName)}</div><div class="cu">${esc(r.creator)} · ${esc(r.team||'')} · ${[...new Set(g.map(x=>x.type))].join(', ')}</div></button>`}).join(''):`<div class="empty">${ic('ok')}<div>ไม่มีงานรอ QA 🎉</div></div>`;
@@ -3717,7 +3891,7 @@ function renderQADoc(keep){const doc=QDOC,r=rec(doc),box=$('#modal');if(!r)retur
      <button type="button" class="pd-ib sm" data-nav="-1" ${i>0?'':'disabled'} aria-label="ก่อนหน้า">‹</button><button type="button" class="pd-ib sm" data-nav="1" ${i>=0&&i<QLIST.length-1?'':'disabled'} aria-label="ถัดไป">›</button></div>
    <div class="pd-b">
     <div class="pd-hero ${w?'st-w':st==='No pass'?'st-x':'st-c'}">
-      <div class="pd-r1">${stTag(st)}${w?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="pd-tm">${fmtDT(r.qaTime)}</span>`}</div>
+      <div class="pd-r1">${stTag(st)}${qaResTag(r)}${w?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="pd-tm">${fmtDT(r.qaTime)}</span>`}</div>
       <div class="pd-so">SO <b>${esc(r.so)}</b> · Item <b>${esc(r.item||'-')}</b></div><div class="pd-cu">${esc(r.custName)}</div>
       <div class="pd-mat"><div><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div><div class="pd-q"><b>${fmtN(r.qty)}</b><small>PC.</small></div></div>
       ${r.so?`<div class="pd-bc" data-a="bczoom">${code128svg(soBar(r),56)}<span>${esc(soBar(r))}</span></div>`:''}
@@ -3770,7 +3944,7 @@ document.addEventListener('paste',e=>{if(!inQA())return;const r=rec(QDOC);if(!r|
 /* ---- QA หน้าจอมือถือ: รายการเอกสาร ---- */
 function qaCard(r,i,ani){const w=r.status==='รอ QA',n=w?qaImgs(r.docNo).filter(Boolean).length:qaImgN(r),rm=qaRm(r.docNo);
   return `<article class="dc ${w?'st-w':r.status==='No pass'?'st-x':'st-c'} ${ani?'ani':''}" style="--i:${Math.min(i,14)}" data-qdoc="${esc(r.docNo)}" tabindex="0">
-   <div class="dc-h"><span class="dc-no">${esc(r.docNo)}</span>${stTag(r.status)}<span class="sp"></span>${w?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="dc-t">${fmtDT(r.qaTime).slice(9)}</span>`}</div>
+   <div class="dc-h"><span class="dc-no">${esc(r.docNo)}</span>${stTag(r.status)}${qaResTag(r)}<span class="sp"></span>${w?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="dc-t">${fmtDT(r.qaTime).slice(9)}</span>`}</div>
    <div class="dc-so">SO <b>${esc(r.so)}</b> / ${esc(r.item||'-')} · <span>${esc(r.custName)}</span></div>
    <div class="dc-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div>
    <div class="dc-q"><b>${fmtN(r.qty)}</b><small>PC.</small>${facTag(r)}<span class="sl">${esc(r.sloc||'-')}</span>${r.itemCat?`<span class="ic">${esc(r.itemCat)}</span>`:''}${r.grade?`<span class="ic">${esc(r.grade)}</span>`:''}</div>
@@ -3817,7 +3991,7 @@ const whKey=r=>gkey(r)+'|'+(facOf(r)||'?');
 const canWH=()=>has('wh'),canWHSup=()=>has('whSup');
 const isMineWH=r=>r.whPrep===ME.emp||r.whCheck===ME.emp;
 const whOpen=r=>r.status==='รอเตรียม'||r.status==='กำลังเตรียม';
-const whDoneToday=r=>(r.status==='Complete'||r.status==='No stock')&&(r.whTime||'').startsWith(todayISO());
+const whDoneToday=r=>['Complete','No stock','WH Cancel'].includes(r.status)&&(r.whTime||'').startsWith(todayISO());
 function whDueOk(r,d){if(!d)return true;const s=r.shipDate||'',t=todayISO();return d==='late'?!!s&&s<t:d==='today'?s===t:d==='tmr'?s===addDays(1):s>addDays(1)}
 const whQ=(r,q)=>matchQ(r,q)||[r.sloc,r.prepBy,r.checkBy].some(v=>String(v||'').toLowerCase().includes(q));
 const ROLE_SH={WH_LEAD:'ผู้จัดการ',WH_SUP:'หัวหน้างาน',ADMIN:'Admin',WH:'',WH_OP:''};
@@ -3880,7 +4054,7 @@ function docCard(r,i,ani){const st=r.status,sel=WSEL.has(r.docNo),w=st==='รอ
   const cls=qw?'st-q':w?'st-w':p?'st-p':st==='Complete'?'st-c':'st-x';
   const btn=!canWH()?'':w?`<button class="btn sm pri" data-a="start">▶ เริ่ม</button>`:p?`<button class="btn sm ok" data-a="open">📝 บันทึกผล</button>`:'';
   return `<article class="dc ${cls} ${sel?'sel':''} ${ani?'ani':''}" style="--i:${Math.min(i,14)}" data-doc="${esc(r.docNo)}" tabindex="0">
-   <div class="dc-h">${w&&canWH()?`<label class="ck dc-ck" title="เลือก"><input type="checkbox" data-sel ${sel?'checked':''}><i></i></label>`:''}<span class="dc-no">${esc(r.docNo)}</span>${stTag(st)}<span class="sp"></span>${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="dc-t">${fmtDT(r.whTime).slice(9)}</span>`}</div>
+   <div class="dc-h">${w&&canWH()?`<label class="ck dc-ck" title="เลือก"><input type="checkbox" data-sel ${sel?'checked':''}><i></i></label>`:''}<span class="dc-no">${esc(r.docNo)}</span>${stTag(st)}${qaResTag(r)}<span class="sp"></span>${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="dc-t">${fmtDT(r.whTime).slice(9)}</span>`}</div>
    <div class="dc-so">SO <b>${esc(r.so)}</b> / ${esc(r.item||'-')} · <span>${esc(r.custName)}</span></div>
    <div class="dc-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div>
    <div class="dc-q"><b>${fmtN(r.qty)}</b><small>PC.</small>${r.whQty!==''&&r.whQty!=null&&String(r.whQty)!==String(r.qty)?`<em class="wq">จ่ายจริง ${fmtN(r.whQty)}</em>`:''}${facTag(r)}<span class="sl">${esc(r.sloc||'-')}</span>${r.itemCat?`<span class="ic">${esc(r.itemCat)}</span>`:''}${r.grade?`<span class="ic">${esc(r.grade)}</span>`:''}</div>
@@ -3916,13 +4090,13 @@ function wdSet(doc,k,v){const d=WD[doc]||(WD[doc]={f:{},im:{}});d.f[k]=v;wdClean
 function wdClean(doc){const d=WD[doc],r=rec(doc);if(!d||!r)return;Object.keys(d.f).forEach(k=>{if(String(d.f[k]??'')===String(r[k]??''))delete d.f[k]});if(!Object.keys(d.f).length&&!Object.keys(d.im).length)delete WD[doc]}
 function renderDoc(keep){$('#modal').classList.remove('st2m');const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeOverlays();return}if(WSTART)return renderStart();if(isPhone())return renderDocPhone(keep);
   const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.wf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.whm-b',box)?$('.whm-b',box).scrollTop:0;
-  const st=r.status,qw=st==='รอ QA',w=st==='รอเตรียม',p=st==='กำลังเตรียม',dn=!w&&!p&&!qw,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],
+  const st=r.status,qw=st==='รอ QA',w=st==='รอเตรียม',p=st==='กำลังเตรียม',wc=st==='WH Cancel',dn=!w&&!p&&!qw&&!wc,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],
     i=WLIST.indexOf(doc),loading=imgN(r)&&!IMGC[doc];
   const inp=(k,ph,extra)=>`<input class="in" data-wf="${k}" value="${esc(wdF(doc,k))}" placeholder="${esc(ph)}" ${ed?'':'disabled'} ${extra||''}>`;
   const slot=no=>{const x=ims[no-1];if(loading&&!x&&no<=imgN(r))return `<div class="ph-s ld"><span class="spin"></span><small>กำลังโหลดรูป…</small></div>`;
     if(x)return `<div class="ph-s has ${x.isNew?'new':''}"><img src="${x.data}" alt="รูป ${no}" data-zoom="${no}"><div class="ph-b"><span>รูป ${no}${x.kb?` · ${x.kb} KB`:''}${x.isNew?' · <em>ยังไม่บันทึก</em>':''}</span><button type="button" data-dl="${no}" title="ดาวน์โหลด">⤓</button>${ed?`<button type="button" data-rp="${no}" title="เปลี่ยนรูป">↻</button><button type="button" data-rm="${no}" title="ลบรูป">✕</button>`:''}</div></div>`;
     return ed?`<label class="ph-s add"><input type="file" accept="image/*" data-up="${no}" hidden><span class="ph-i">📷</span><b>${no===1?'ถ่ายรูป / เลือกรูป':'รูปที่ 2 (ไม่บังคับ)'}</b><small>หรือกด Ctrl+V วางรูป</small></label>`:`<div class="ph-s none"><small>ไม่มีรูป ${no}</small></div>`};
-  box.innerHTML=`<div class="whm-h wd-h"><div class="whm-t"><small class="lb">เลขที่เอกสาร</small><div class="wd-no">${esc(r.docNo)} ${stTag(st)}${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:''}</div>
+  box.innerHTML=`<div class="whm-h wd-h"><div class="whm-t"><small class="lb">เลขที่เอกสาร</small><div class="wd-no">${esc(r.docNo)} ${stTag(st)}${qaResTag(r)}${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:''}</div>
      <div class="whm-cu">SO ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName)} <span>(${esc(r.custCode)})</span></div></div>
      <div class="wd-nav"><button type="button" data-nav="-1" ${i>0?'':'disabled'} title="เอกสารก่อนหน้า">‹</button><small>${i>=0?`${i+1}/${WLIST.length}`:''}</small><button type="button" data-nav="1" ${i>=0&&i<WLIST.length-1?'':'disabled'} title="เอกสารถัดไป">›</button></div>
      <button class="whm-x" data-a="close" title="ปิด (Esc)">✕</button></div>
@@ -3937,10 +4111,10 @@ function renderDoc(keep){$('#modal').classList.remove('st2m');const doc=WDOC,r=r
     </div>
     ${r.remark?`<div class="req"><small>ความต้องการลูกค้า (Remark SV)</small>${esc(r.remark)}</div>`:''}${r.qaRemark?`<div class="qa-n wd-qa">QA: ${esc(r.qaRemark)}</div>`:''}
     ${!canWH()?'<div class="cx-ro">ดูอย่างเดียว — การจัดเตรียมทำได้เฉพาะพนักงาน Warehouse</div>':''}
-    ${qw?`<div class="wd-wait qwait">🔍 <b>อยู่ระหว่าง QA คัดสภาพ</b> — เตรียมของให้ QA ตรวจ · เริ่มเตรียมงานได้เมื่อ QA ผ่าน${r.qaRemark?`<br><small>QA: ${esc(r.qaRemark)}</small>`:''}</div>`:w?`<div class="wd-wait">${r.whPrep?`📌 มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>▶ เริ่มเตรียมงาน</b> แล้วพิมพ์ชื่อผู้จัดเตรียม — คนที่กดเริ่มงานเป็นผู้ตรวจสอบ</div>`:`
+    ${wc?wcxBanner(r,'wd-wait'):''}${qw?`<div class="wd-wait qwait">🔍 <b>อยู่ระหว่าง QA คัดสภาพ</b> — เตรียมของให้ QA ตรวจ · เริ่มเตรียมงานได้เมื่อ QA ผ่าน${r.qaRemark?`<br><small>QA: ${esc(r.qaRemark)}</small>`:''}</div>`:w?`<div class="wd-wait">${r.whPrep?`📌 มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>▶ เริ่มเตรียมงาน</b> แล้วพิมพ์ชื่อผู้จัดเตรียม — คนที่กดเริ่มงานเป็นผู้ตรวจสอบ</div>`:`
     <div class="whm-pp"><div class="pp"><i>👷</i><div><small>ผู้จัดเตรียม</small><b>${esc(r.prepBy||'-')}</b></div></div><div class="pp"><i>🔍</i><div><small>ผู้ตรวจสอบ</small><b>${esc(r.checkBy||'-')}</b></div></div>
       <div class="pp"><i>⏱</i><div><small>${dn?'เสร็จเมื่อ':'เริ่มเตรียม'}</small><b>${fmtDT(dn?r.whTime:r.startTime)}</b></div></div>${canWH()&&p?`<button class="btn sm ghost" data-a="people">✎ แก้ไขชื่อ</button>`:''}</div>
-    ${(()=>{const fl=['whQty','whHeat','whLoc'].some(k=>String(wdF(doc,k)||'').trim()),S=[['เริ่มเตรียม',1],['กรอกข้อมูล',fl],['แนบรูป',n>0],[st==='No stock'?'No stock':'เสร็จ',dn]];
+    ${wc?'':(()=>{const fl=['whQty','whHeat','whLoc'].some(k=>String(wdF(doc,k)||'').trim()),S=[['เริ่มเตรียม',1],['กรอกข้อมูล',fl],['แนบรูป',n>0],[st==='No stock'?'No stock':'เสร็จ',dn]];
       return `<div class="wd-steps">${S.map(([t,ok],i)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,i).every(x=>x[1])?'cur':''} ${st==='No stock'&&i===3?'x':''}"><b>${ok?'✓':i+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>`})()}
     <div class="wd-sec"><h4>บันทึกการจัดเตรียม ${dn?`<span class="tag ${st==='Complete'?'ok':'bad'}">${esc(st)}</span>`:''}${dn&&canWH()&&!ed?`<button class="lnk" data-a="unlock">✎ แก้ไขข้อมูล</button>`:''}${dn&&ed?'<span class="tag wh">กำลังแก้ไข</span>':''}</h4>
       <div class="wd-g">
@@ -3953,7 +4127,7 @@ function renderDoc(keep){$('#modal').classList.remove('st2m');const doc=WDOC,r=r
         <div class="ph-g">${slot(1)}${slot(2)}</div></div>
     </div>`}
    </div>
-   <div class="whm-f">${canWHSup()&&!w&&!qw?`<button class="btn ghost" data-a="undo">↺ ย้อนสถานะ</button>`:''}${qw?'<span class="hint">ดูอย่างเดียว · รอ QA คัดสภาพ</span>':''}
+   <div class="whm-f">${canWHSup()&&!w&&!qw?`<button class="btn ghost" data-a="undo">↺ ย้อนสถานะ</button>`:''}${qw?'<span class="hint">ดูอย่างเดียว · รอ QA คัดสภาพ</span>':''}${canWH()&&(w||p)&&!dn?`<button class="btn ghost wcx-b" data-a="whcancel">⛔ ยกเลิกงาน</button>`:''}${wc?'<span class="hint">⛔ WH ยกเลิกงานแล้ว · ดูอย่างเดียว</span>':''}
      <span class="sp"></span>${dirty?'<span class="hint wd-dirty">● มีข้อมูลที่ยังไม่บันทึก</span>':''}
      ${canWH()&&w?`<button class="btn pri" data-a="start">▶ เริ่มเตรียมงาน</button>`:''}
      ${dn&&canWH()&&!ed?`<button class="btn pri" data-a="unlock">✎ แก้ไข</button>`:''}
@@ -3964,7 +4138,7 @@ function renderDoc(keep){$('#modal').classList.remove('st2m');const doc=WDOC,r=r
 /** หน้าเอกสารแบบแอปมือถือ (WH_OP) */
 function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
   const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.wf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.pd-b',box)?$('.pd-b',box).scrollTop:0;
-  const st=r.status,qw=st==='รอ QA',w=st==='รอเตรียม',p=st==='กำลังเตรียม',dn=!w&&!p&&!qw,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],i=WLIST.indexOf(doc),loading=imgN(r)&&!IMGC[doc];
+  const st=r.status,qw=st==='รอ QA',w=st==='รอเตรียม',p=st==='กำลังเตรียม',wc=st==='WH Cancel',dn=!w&&!p&&!qw&&!wc,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],i=WLIST.indexOf(doc),loading=imgN(r)&&!IMGC[doc];
   const q=wdF(doc,'whQty'),fl=['whQty','whHeat','whLoc'].some(k=>String(wdF(doc,k)||'').trim());
   const S=[['เริ่ม',!w],['กรอกข้อมูล',fl],['แนบรูป',n>0],[st==='No stock'?'No stock':'เสร็จ',dn]];
   const slot=no=>{const x=ims[no-1];if(loading&&!x&&no<=imgN(r))return `<div class="pp-s ld"><span class="spin"></span><small>กำลังโหลด…</small></div>`;
@@ -3977,7 +4151,7 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
      <button type="button" class="pd-ib sm" data-nav="-1" ${i>0?'':'disabled'} aria-label="ก่อนหน้า">‹</button><button type="button" class="pd-ib sm" data-nav="1" ${i>=0&&i<WLIST.length-1?'':'disabled'} aria-label="ถัดไป">›</button></div>
    <div class="pd-b">
     <div class="pd-hero ${qw?'st-q':w?'st-w':p?'st-p':st==='Complete'?'st-c':'st-x'}">
-      <div class="pd-r1">${stTag(st)}${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="pd-tm">${fmtDT(r.whTime)}</span>`}</div>
+      <div class="pd-r1">${stTag(st)}${qaResTag(r)}${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="pd-tm">${fmtDT(r.whTime)}</span>`}</div>
       <div class="pd-so">SO <b>${esc(r.so)}</b> · Item <b>${esc(r.item||'-')}</b></div><div class="pd-cu">${esc(r.custName)}</div>
       <div class="pd-mat"><div><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div><div class="pd-q"><b>${fmtN(r.qty)}</b><small>PC.</small></div></div>
       ${r.so?`<div class="pd-bc" data-a="bczoom">${code128svg(soBar(r),56)}<span>${esc(soBar(r))}</span></div>`:''}
@@ -3985,8 +4159,8 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
     <div class="pd-chips"><div><small>Sloc · โรงงาน</small><b>${esc(r.sloc||'-')} · ${esc(facOf(r)||'-')}</b></div><div><small>Item Cat. · เกรด</small><b>${esc(r.itemCat||'-')} · ${esc(r.grade||'-')}</b></div>
       <div><small>วันขึ้นของ</small><b>${r.shipDate?fmtD(r.shipDate):'-'}</b></div><div><small>Batch</small><b>${esc(r.batch||'-')}</b></div></div>
     ${r.remark?`<div class="pd-rm"><small>💬 ความต้องการลูกค้า</small>${esc(r.remark)}</div>`:''}${r.qaRemark?`<div class="pd-qa">QA: ${esc(r.qaRemark)}</div>`:''}
-    ${qw?'':`<div class="pd-stp">${S.map(([t,ok],k)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,k).every(x=>x[1])?'cur':''} ${st==='No stock'&&k===3?'x':''}"><b>${ok?'✓':k+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>`}
-    ${qw?`<div class="pd-wait qwait">🔍 <b>อยู่ระหว่าง QA คัดสภาพ</b><br>เตรียมของให้ QA ตรวจ · เริ่มเตรียมงานได้เมื่อ QA ผ่าน${r.qaRemark?`<br><small>QA: ${esc(r.qaRemark)}</small>`:''}</div>`:w?`<div class="pd-wait">📌 ${r.whPrep?`มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>เริ่มเตรียมงาน</b> ด้านล่าง แล้วพิมพ์ชื่อผู้จัดเตรียม<br><small>คนที่กดเริ่มงาน (คุณ) เป็นผู้ตรวจสอบ</small></div>`:`
+    ${qw||wc?'':`<div class="pd-stp">${S.map(([t,ok],k)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,k).every(x=>x[1])?'cur':''} ${st==='No stock'&&k===3?'x':''}"><b>${ok?'✓':k+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>`}
+    ${wc?wcxBanner(r,'pd-wait'):''}${qw?`<div class="pd-wait qwait">🔍 <b>อยู่ระหว่าง QA คัดสภาพ</b><br>เตรียมของให้ QA ตรวจ · เริ่มเตรียมงานได้เมื่อ QA ผ่าน${r.qaRemark?`<br><small>QA: ${esc(r.qaRemark)}</small>`:''}</div>`:w?`<div class="pd-wait">📌 ${r.whPrep?`มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>เริ่มเตรียมงาน</b> ด้านล่าง แล้วพิมพ์ชื่อผู้จัดเตรียม<br><small>คนที่กดเริ่มงาน (คุณ) เป็นผู้ตรวจสอบ</small></div>`:`
     <div class="pd-ppl"><div><i>👷</i><span><small>ผู้จัดเตรียม</small><b>${esc(r.prepBy||'-')}</b></span>${ed&&p?'<button type="button" data-a="people">แก้</button>':''}</div><div><i>🔍</i><span><small>ผู้ตรวจสอบ</small><b>${esc(r.checkBy||'-')}</b></span></div></div>
     <div class="pd-card"><h4>บันทึกการจัดเตรียม</h4>
       <label class="pf"><span>จำนวนจ่ายจริง (PC.)</span><div class="pq">${ed?'<button type="button" data-a="qmin">−</button>':''}<input class="in" data-wf="whQty" inputmode="decimal" value="${esc(q)}" placeholder="${esc(fmtN(r.qty))}" ${ed?'':'disabled'}>${ed?'<button type="button" data-a="qplus">+</button>':''}${ed?`<button type="button" class="eq" data-a="qtyeq">= ${fmtN(r.qty)}</button>`:''}</div></label>
@@ -3995,8 +4169,8 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
       <label class="pf"><span>หมายเหตุ ${ed?'<em>(No stock ต้องใส่)</em>':''}</span><textarea class="in" data-wf="whRemark" rows="2" placeholder="เช่น จ่ายครบ / ขาด 3 แผ่น" ${ed?'':'disabled'}>${esc(wdF(doc,'whRemark'))}</textarea></label></div>
     <div class="pd-card"><h4>รูปภาพ <span class="${n?'ok':'need'}">${n}/2</span>${n?'<button type="button" class="lnk" data-a="dlall">⤓ ทั้งหมด</button>':''}</h4><div class="pp-g">${slot(1)}${slot(2)}</div>${ed?'<p class="pp-h">อย่างน้อย 1 รูป · ระบบย่อรูปให้อัตโนมัติ</p>':''}</div>`}
    </div>
-   <div class="pd-f">${w&&canWH()?`<button class="btn pri pd-main" data-a="start">▶ เริ่มเตรียมงาน</button>`:dn&&ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':'<span class="pd-dirty ed">✎ กำลังแก้ไข · สถานะยังเป็น '+esc(st)+'</span>'}<div class="pd-acts"><button class="btn ghost" data-a="wcancel">ยกเลิก</button><button class="btn ok" data-a="save" ${dirty?'':'disabled'}>💾 บันทึกการแก้ไข</button></div>`:ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':''}<div class="pd-acts"><button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button><button class="btn bad" data-a="nostock">No stock</button></div><button class="btn ok pd-main" data-a="done">✓ เตรียมเสร็จ${n?'':' (แนบรูปก่อน)'}</button>`
-     :`<div class="pd-fin">${dn?`${st==='Complete'?'✅ เตรียมเสร็จแล้ว':'⚠️ No stock'} · ${fmtDT(r.whTime)}`:qw?'🔍 รอ QA คัดสภาพ · ดูอย่างเดียว':'ดูอย่างเดียว'}</div>${dn&&canWH()?'<button class="btn pri pd-main" data-a="unlock">✎ แก้ไข</button>':''}`}</div></div>`;
+   <div class="pd-f">${w&&canWH()?`<div class="pd-acts"><button class="btn ghost wcx-b" data-a="whcancel">⛔ ยกเลิกงาน</button></div><button class="btn pri pd-main" data-a="start">▶ เริ่มเตรียมงาน</button>`:dn&&ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':'<span class="pd-dirty ed">✎ กำลังแก้ไข · สถานะยังเป็น '+esc(st)+'</span>'}<div class="pd-acts"><button class="btn ghost" data-a="wcancel">ยกเลิก</button><button class="btn ok" data-a="save" ${dirty?'':'disabled'}>💾 บันทึกการแก้ไข</button></div>`:ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':''}<div class="pd-acts"><button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button><button class="btn bad" data-a="nostock">No stock</button><button class="btn ghost wcx-b" data-a="whcancel" title="ยกเลิกงาน">⛔ ยกเลิก</button></div><button class="btn ok pd-main" data-a="done">✓ เตรียมเสร็จ${n?'':' (แนบรูปก่อน)'}</button>`
+     :`<div class="pd-fin">${dn?`${st==='Complete'?'✅ เตรียมเสร็จแล้ว':'⚠️ No stock'} · ${fmtDT(r.whTime)}`:wc?`⛔ WH ยกเลิกงาน · ${fmtDT(r.cancelTime||r.whTime)}`:qw?'🔍 รอ QA คัดสภาพ · ดูอย่างเดียว':'ดูอย่างเดียว'}</div>${dn&&canWH()?'<button class="btn pri pd-main" data-a="unlock">✎ แก้ไข</button>':''}`}</div></div>`;
   box.classList.add('pdm');if(sc)$('.pd-b',box).scrollTop=sc;
   if(fk){const el=$(`#modal [data-wf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
 /** ย่อรูปให้เก็บเป็นข้อความได้ (ไม่เกิน ~170,000 ตัวอักษร ≈ 125 KB) */
@@ -4086,7 +4260,20 @@ async function whCall(btn,action,payload,okMsg){if(btn){btn.disabled=true;btn.cl
   catch(e){if(e.code==='NET'&&(action==='whSave'||action==='qaSave')){obxAdd(action,payload);return null}
     if(e.code!=='AUTH')toast(esc(e.message),'bad');return null}
   finally{topline(false);if(btn&&btn.isConnected){btn.disabled=false;btn.classList.remove('busy')}renderWH(true);renderCounts()}}
-async function whUndo(doc,btn){const r=rec(doc);if(!r)return;const to=r.status==='กำลังเตรียม'?'รอเตรียม':'กำลังเตรียม';
+const WCX_CHIPS=['ลูกค้ายกเลิก','สั่งซ้ำ','ข้อมูลไม่ถูกต้อง','SV ขอยกเลิก'];
+const wcxBanner=(r,cls)=>`<div class="${cls} wcx">⛔ <b>WH ยกเลิกงานนี้แล้ว</b> — ${esc(r.cancelReason||'-')}<br><small>โดย ${esc(r.cancelBy||'-')} · ${fmtDT(r.cancelTime||r.whTime)}</small></div>`;
+function whCancelDoc(doc){const r=rec(doc);if(!r)return;
+  openForm(`<h3>⛔ ยกเลิกงาน (WH Cancel)</h3><p class="mut" style="margin-top:0">#${esc(doc)} · ${esc(r.material)} · ${fmtN(r.qty)} PC.<br>${esc(r.custName||'')}</p>
+    <label class="hint">เหตุผลที่ยกเลิก *</label><div class="wcx-ch">${WCX_CHIPS.map(c=>`<button type="button" class="chip" data-wcx="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <textarea class="in" id="wcxReason" rows="3" placeholder="เลือกด้านบน หรือพิมพ์เหตุผลเอง"></textarea>
+    <p class="hint" style="margin:8px 0 0">งานจะปิดเป็นสถานะ <b>WH Cancel</b> และแจ้งเตือน SV · หัวหน้า WH ย้อนสถานะได้ถ้ายกเลิกผิด</p>`,'⛔ ยืนยันยกเลิกงาน',async btn=>{
+    const ta=$('#wcxReason'),reason=ta.value.trim();if(!reason){ta.classList.add('err');ta.focus();return}
+    const j=await whCall(btn,'whCancel',{docNos:[doc],reason},()=>`ยกเลิกงาน #${esc(doc)} แล้ว`);
+    if(j&&j.records&&j.records.length){WEDIT.delete(doc);delete WD[doc];draftSave(true)}
+    openDoc(doc)},'bad');
+  $('#fmX').onclick=()=>openDoc(doc);
+  $$('#modal [data-wcx]').forEach(b=>b.onclick=()=>{const ta=$('#wcxReason');ta.value=ta.value.trim()?ta.value.trim()+' · '+b.dataset.wcx:b.dataset.wcx;ta.classList.remove('err');ta.focus()})}
+async function whUndo(doc,btn){const r=rec(doc);if(!r)return;const to=r.status==='กำลังเตรียม'?'รอเตรียม':r.status==='WH Cancel'?(r.startTime?'กำลังเตรียม':'รอเตรียม'):'กำลังเตรียม';
   if(!await uiConfirm('ย้อนสถานะ WH?',`เอกสาร #${esc(doc)} จะกลับไปเป็น "${to}" (ข้อมูลและรูปที่บันทึกไว้ยังอยู่)`,{ok:'ย้อนสถานะ',danger:true}))return;
   await whCall(btn,'whUndo',{docNo:doc},()=>`ย้อน #${esc(doc)} กลับเป็น ${to} แล้ว`);if(DRDOC)openDetail(DRDOC)}
 
@@ -4135,6 +4322,7 @@ $('#modal').addEventListener('click',async e=>{if(!inWD())return;const t=e.targe
   if(a==='people')return openStart([WDOC],true);
   if(a==='print')return printPick([rec(WDOC)]);
   if(a==='undo')return whUndo(WDOC,b);
+  if(a==='whcancel')return whCancelDoc(WDOC);
   if(a==='bczoom'||a==='bcdl'){const r=rec(WDOC),t=soBar(r);if(a==='bcdl')return bcPng(t,png=>dlData(png,`barcode_${t}.png`));
     const z=document.createElement('div');z.className='zoom bcz';z.innerHTML=`<div class="bcz-b">${code128svg(t,120)}<b>${esc(t)}</b><small>SO ${esc(r.so)} · Item ${esc(r.item||'')} · #${esc(r.docNo)}</small></div><button>✕</button>`;z.onclick=()=>z.remove();document.body.appendChild(z);return}
   if(a==='qtyeq'){wdSet(WDOC,'whQty',String(rec(WDOC).qty));return renderDoc(true)}
@@ -4216,15 +4404,15 @@ let tkScope=null,TKROWS=[],TKST='',TKMORE=60;
 const tkOwn=r=>ME.group==='QA'?r.qaReq==='YES':ME.group==='WH'?whMine(r):true;
 const tkOwnLabel=()=>ME.group==='QA'?'🔍 งานที่ต้อง QA':ME.group==='WH'?'🏭 '+((ME.whScope||[]).length?'ส่วนงาน '+ME.whScope.join(' · '):'ทุกส่วนงาน'):'ทั้งหมด';
 /** ขั้นตอนของแต่ละรายการ: สั่งงาน → QA → WH → ปิดงาน (d=เสร็จ c=กำลังทำ x=ไม่ผ่าน s=ข้าม ''=ยังไม่ถึง) */
-function stages(r){const st=r.status,qa=r.qaReq==='YES',cx=st==='SV Cancel';
+function stages(r){const st=r.status,qa=r.qaReq==='YES',cx=st==='SV Cancel',wc=st==='WH Cancel';
   const q=!qa?'s':r.qaTime?(st==='No pass'?'x':'d'):cx?'':st==='รอ QA'?'c':'';
-  const w=st==='No pass'||(cx&&!r.startTime)?'':r.startTime||['Complete','No stock'].includes(st)?(st==='กำลังเตรียม'?'c':'d'):st==='รอเตรียม'?'c':'';
-  const f=cx||st==='No pass'||st==='No stock'?'x':st==='Complete'?'d':'';
+  const w=wc?'x':st==='No pass'||(cx&&!r.startTime)?'':r.startTime||['Complete','No stock'].includes(st)?(st==='กำลังเตรียม'?'c':'d'):st==='รอเตรียม'?'c':'';
+  const f=cx||wc||st==='No pass'||st==='No stock'?'x':st==='Complete'?'d':'';
   return [['สั่งงาน','d',`${r.creator||''} · ${fmtDT(r.svTime)}`],['QA',q,!qa?'ไม่ต้อง QA':r.qaTime?`${r.qaBy||''} · ${fmtDT(r.qaTime)}`:'รอตรวจ'],['WH',w,r.startTime?`${r.prepBy||''} · เริ่ม ${fmtDT(r.startTime)}`:r.whPrep?'มอบหมาย '+(r.prepBy||''):'รอเตรียม'],['ปิดงาน',f,cx?'ยกเลิก':r.whTime?`${st} · ${fmtDT(r.whTime)}`:st==='No pass'?'QA ไม่ผ่าน':'']]}
 const stepHTML=r=>`<span class="stp">${stages(r).map(([t,c,h],i)=>`${i?'<i class="ln '+(c&&c!=='s'?'on':'')+'"></i>':''}<b class="${c}" title="${esc(t+(h?' — '+h:''))}"></b>`).join('')}</span>`;
 const canEdit=r=>has('create')&&canCancel(r);
-const TK_FLOW=[['','ทั้งหมด','n'],['รอ QA','รอ QA','qa'],['รอเตรียม','รอ WH','wh'],['กำลังเตรียม','กำลังเตรียม','prog'],['Complete','Complete','ok'],['!bad','มีปัญหา','bad'],['SV Cancel','ยกเลิก','muted']];
-const tkStOk=(r,s)=>!s||(s==='!bad'?['No pass','No stock'].includes(r.status):r.status===s);
+const TK_FLOW=[['','ทั้งหมด','n'],['รอ QA','รอ QA','qa'],['รอเตรียม','รอ WH','wh'],['กำลังเตรียม','กำลังเตรียม','prog'],['Complete','Complete','ok'],['!bad','มีปัญหา','bad'],['!cx','ยกเลิก','muted']];
+const tkStOk=(r,s)=>!s||(s==='!bad'?['No pass','No stock'].includes(r.status):s==='!cx'?['SV Cancel','WH Cancel'].includes(r.status):r.status===s);
 function tkDateOk(r,d){if(!d)return true;const t=todayISO();
   return d==='sv0'?(r.svTime||'').startsWith(t):d==='sv7'?(r.svTime||'')>=addDays(-6):d==='late'?OPEN.includes(r.status)&&r.shipDate&&r.shipDate<t:d==='d0'?r.shipDate===t:d==='d1'?r.shipDate===addDays(1):d==='w0'?(r.whTime||'').startsWith(t):true}
 function renderTK(fromSync){
@@ -4256,7 +4444,7 @@ function renderTK(fromSync){
 /** การ์ดใบสั่งงาน 1 ใบ */
 function tkCard(g,i,ani){const r=g[0],cnt={};g.forEach(x=>{const k=(ST[x.status]||['','muted'])[1];cnt[k]=(cnt[k]||0)+1});
   const open=g.some(x=>OPEN.includes(x.status)),pc=g.reduce((t,x)=>t+(+x.qty||0),0),ed=g.filter(canEdit).length,sv=g.reduce((t,x)=>x.svTime>t?x.svTime:t,''),
-    cls=g.every(x=>x.status==='Complete')?'s-ok':g.some(x=>['No pass','No stock'].includes(x.status))?'s-bad':g.every(x=>x.status==='SV Cancel')?'s-cx':g.some(x=>x.status==='กำลังเตรียม')?'s-prog':g.some(x=>x.status==='รอ QA')?'s-qa':'s-wh';
+    cls=g.every(x=>x.status==='Complete')?'s-ok':g.some(x=>['No pass','No stock'].includes(x.status))?'s-bad':g.every(x=>['SV Cancel','WH Cancel'].includes(x.status))?'s-cx':g.some(x=>x.status==='กำลังเตรียม')?'s-prog':g.some(x=>x.status==='รอ QA')?'s-qa':'s-wh';
   const order=['qa','wh','prog','ok','bad','muted'],seg=order.filter(k=>cnt[k]).map(k=>`<i class="${k}" style="flex:${cnt[k]}" title="${cnt[k]} รายการ"></i>`).join('');
   return `<article class="tkc ${cls} ${ani?'ani':''}" style="--i:${Math.min(i,12)}" data-k="${esc(gkey(r))}">
    <div class="tkc-h"><div class="tkc-t"><div class="tkc-so">SO ${esc(r.so)}<span class="tkc-cu">${esc(r.custName)}</span></div>
@@ -4265,7 +4453,7 @@ function tkCard(g,i,ani){const r=g[0],cnt={};g.forEach(x=>{const k=(ST[x.status]
        <div class="tkc-seg">${seg}</div><div class="tkc-sum">${order.filter(k=>cnt[k]).map(k=>`<span class="tag ${k}">${({qa:'รอ QA',wh:'รอ WH',prog:'กำลังเตรียม',ok:'Complete',bad:'มีปัญหา',muted:'ยกเลิก'})[k]} ${cnt[k]}</span>`).join('')}</div></div></div>
    <div class="tkc-l">${g.map(x=>`<div class="tki" data-doc="${esc(x.docNo)}" tabindex="0"><span class="d">${esc(x.docNo)}</span><span class="it">${esc(x.item||'-')}</span>
      <span class="m"><code>${esc(x.material)}</code><small>${esc(x.desc||'')}</small></span><span class="q">${fmtN(x.qty)}<small>PC.</small></span>
-     <span class="sl">${esc(x.sloc||'-')}${x.itemCat?`<small>${esc(x.itemCat)}</small>`:''}</span>${stepHTML(x)}<span class="s">${stTag(x.status)}</span>
+     <span class="sl">${esc(x.sloc||'-')}${x.itemCat?`<small>${esc(x.itemCat)}</small>`:''}</span>${stepHTML(x)}<span class="s">${stTag(x.status)}${qaResTag(x)}</span>
      <span class="a">${canEdit(x)?`<button type="button" class="btn xs ghost" data-ed="${esc(x.docNo)}" title="แก้ไขรายการนี้">✎</button>`:''}<i>›</i></span></div>`).join('')}</div>
    ${ed?`<div class="tkc-f"><span class="hint">${ed===g.length?'แก้ไขได้ทั้งใบ':`แก้ไขได้ ${ed}/${g.length} รายการ`} (WH ยังไม่เริ่ม)</span><button type="button" class="btn sm" data-edg>✎ แก้ไขหัวใบ (ลูกค้า · วันขึ้นของ)</button></div>`:''}</article>`}
 $('#tkFlow').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;TKST=TKST===b.dataset.st?'':b.dataset.st;TKMORE=60;renderTK(true)});
@@ -4285,7 +4473,7 @@ function openDetail(doc){const r=rec(doc);if(!r)return;DRDOC=doc;$('#drTitle').t
   $('#drBody').innerHTML=`<div class="dr-top">${stTag(r.status)}${OPEN.includes(r.status)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:''}<span class="sp"></span>${canEdit(r)?`<button class="btn sm" id="drEdit">✎ แก้ไข</button>`:''}</div>
    <div class="dr-stp">${S.map(([t,c,h],i)=>`<div class="ds ${c}" style="--i:${i}"><b></b><span>${t}</span><small>${esc(h||'—')}</small></div>`).join('')}</div>
    <dl class="kv"><dt>ลูกค้า</dt><dd>${esc(r.custName)} <span class="mut">(${esc(r.custCode)})</span></dd><dt>SO / Item</dt><dd>${esc(r.so)} / ${esc(r.item)}</dd><dt>Material</dt><dd><code>${esc(r.material)}</code><br>${esc(r.desc)}</dd><dt>จำนวน</dt><dd><b>${fmtN(r.qty)}</b> PC.</dd><dt>Sloc / Item Cat.</dt><dd>${esc(r.sloc||'-')}${facOf(r)?' · '+esc(facOf(r)):''} / ${esc(r.itemCat||'-')}</dd><dt>เกรด / Batch</dt><dd>${esc(r.grade||'-')} / ${esc(r.batch||'-')}</dd><dt>กลุ่มสินค้า</dt><dd>${[r.gsale,r.gprod,r.type].filter(Boolean).map(esc).join(' · ')||'-'}</dd><dt>วันที่ขึ้นของ</dt><dd>${r.shipDate?fmtThai(r.shipDate):'-'}</dd><dt>Remark SV</dt><dd>${esc(r.remark||'-')}</dd>
-   ${r.qaRemark?`<dt>Remark QA</dt><dd>${esc(r.qaRemark)}</dd>`:''}${r.whRemark?`<dt>หมายเหตุ WH</dt><dd>${esc(r.whRemark)}</dd>`:''}${r.whQty!==''&&r.whQty!=null?`<dt>จ่ายจริง</dt><dd><b>${fmtN(r.whQty)}</b> PC.</dd>`:''}${r.whHeat?`<dt>Coil / Heat No.</dt><dd>${esc(r.whHeat)}</dd>`:''}${r.whLoc?`<dt>ตำแหน่งกอง</dt><dd>${esc(r.whLoc)}</dd>`:''}${r.cancelReason?`<dt>เหตุผลยกเลิก</dt><dd>${esc(r.cancelReason)} · ${esc(r.cancelBy||'')}</dd>`:''}
+   ${r.qaResult?`<dt>ผล QA</dt><dd>${qaResTag(r)} <span class="mut">${esc(r.qaBy||'')} · ${fmtDT(r.qaTime)}</span></dd>`:''}${r.qaRemark?`<dt>Remark QA</dt><dd>${esc(r.qaRemark)}</dd>`:''}${r.status==='WH Cancel'?`<dt>WH ยกเลิก</dt><dd>${esc(r.cancelReason||'-')} <span class="mut">${esc(r.cancelBy||'')} · ${fmtDT(r.cancelTime)}</span></dd>`:''}${r.whRemark?`<dt>หมายเหตุ WH</dt><dd>${esc(r.whRemark)}</dd>`:''}${r.whQty!==''&&r.whQty!=null?`<dt>จ่ายจริง</dt><dd><b>${fmtN(r.whQty)}</b> PC.</dd>`:''}${r.whHeat?`<dt>Coil / Heat No.</dt><dd>${esc(r.whHeat)}</dd>`:''}${r.whLoc?`<dt>ตำแหน่งกอง</dt><dd>${esc(r.whLoc)}</dd>`:''}${r.cancelReason?`<dt>เหตุผลยกเลิก</dt><dd>${esc(r.cancelReason)} · ${esc(r.cancelBy||'')}</dd>`:''}
    <dt>ผู้จัดทำ</dt><dd>${esc(r.creator)} · ${esc(r.team||'-')} · ${fmtDT(r.svTime)}</dd></dl>
    <div class="row" style="margin-top:22px">${canCancel(r)?`<button class="btn bad" id="drCancel">SV Cancel — ยกเลิกรายการนี้</button>`:''}${canUndo(r)?`<button class="btn" id="drUndo">↺ ย้อนผล QA</button>`:''}</div>`;
   const c=$('#drCancel');if(c)c.onclick=()=>cancelDocs([r.docNo]);
