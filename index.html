@@ -2432,8 +2432,9 @@ function topline(on){const t=$('#topline');if(on){t.className='topline';void t.o
 /* ================= API ================= */
 let TOKEN=LS.get('svwh_tok',''),ME=null,CFG={refreshSec:45,listDays:30,itemCats:['TAC','KTAC','TAN']},R=[],ROLES={},lastSync=0,syncing=false,DV='';
 /** หน้าเว็บนี้ต้องใช้ Code.gs เวอร์ชันนี้ขึ้นไป — ถ้าเซิร์ฟเวอร์เก่ากว่า แจ้งให้ Deploy ใหม่ */
-const NEED_GS='1.11.0';
-function verCheck(v){if(!v)return;const n=x=>String(x).split('.').map(Number),a=n(v),b=n(NEED_GS);for(let i=0;i<3;i++){if((a[i]||0)>(b[i]||0))return;if((a[i]||0)<(b[i]||0)){setTimeout(()=>toast(`⚠️ Code.gs บนเซิร์ฟเวอร์ยังเป็นเวอร์ชัน ${esc(v)} — ต้องเป็น ${NEED_GS} ขึ้นไป · แจ้งผู้ดูแลให้ Deploy → New version`,'bad'),800);return}}}
+const NEED_GS='1.12.0';let GSV='';
+const verGE=(v,w)=>{const n=x=>String(x||'0').split('.').map(Number),a=n(v),b=n(w);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return true};
+function verCheck(v){if(!v)return;GSV=v;const n=x=>String(x).split('.').map(Number),a=n(v),b=n(NEED_GS);for(let i=0;i<3;i++){if((a[i]||0)>(b[i]||0))return;if((a[i]||0)<(b[i]||0)){setTimeout(()=>toast(`⚠️ Code.gs บนเซิร์ฟเวอร์ยังเป็นเวอร์ชัน ${esc(v)} — ต้องเป็น ${NEED_GS} ขึ้นไป · แจ้งผู้ดูแลให้ Deploy → New version`,'bad'),800);return}}}
 /** เรียก API · ถ้าเซิร์ฟเวอร์กำลังบันทึกงานของคนอื่น (BUSY) ลองใหม่ให้เองสูงสุด 3 ครั้ง */
 async function api(action,data={},onBytes){for(let i=0;;i++){try{return await api1(action,data,onBytes)}catch(e){if(e.code!=='BUSY'||i>=3)throw e;topline(true);await new Promise(r=>setTimeout(r,700+i*900+Math.random()*600))}}}
 async function api1(action,data={},onBytes){
@@ -4203,11 +4204,11 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
      :`<div class="pd-fin">${dn?`${st==='Complete'?'✅ เตรียมเสร็จแล้ว':'⚠️ No stock'} · ${fmtDT(r.whTime)}`:wc?`⛔ WH ยกเลิกงาน · ${fmtDT(r.cancelTime||r.whTime)}`:qw?'🔍 รอ QA คัดสภาพ · ดูอย่างเดียว':'ดูอย่างเดียว'}</div>${dn&&canWH()?'<button class="btn pri pd-main" data-a="unlock">✎ แก้ไข</button>':''}`}</div></div>`;
   box.classList.add('pdm');if(sc)$('.pd-b',box).scrollTop=sc;
   if(fk){const el=$(`#modal [data-wf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
-/** ย่อรูปให้เก็บเป็นข้อความได้ (ไม่เกิน ~170,000 ตัวอักษร ≈ 125 KB) */
-async function compressImg(file){const im=await loadImg(file);let max=1600,q=.82,out='';
-  for(let t=0;t<14;t++){const sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));
-    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);
-    if(out.length<=170000)break;if(q>.55)q-=.09;else{max=Math.round(max*.8);q=.78}}
+/** ย่อรูปให้เก็บเป็นข้อความได้ · Code.gs 1.12.0+: ด้านยาว 2048px คุณภาพสูง (≤ ~520,000 ตัวอักษร ≈ 380 KB) · เซิร์ฟเวอร์เก่า: ≤ 170,000 ตัวอักษร */
+async function compressImg(file){const im=await loadImg(file),big=verGE(GSV,'1.12.0'),cap=big?520000:170000;let max=big?2048:1600,q=big?.88:.82,out='';
+  for(let t=0;t<16;t++){const sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));
+    const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);
+    if(out.length<=cap)break;if(q>(big?.72:.55))q-=big?.05:.09;else{max=Math.round(max*(big?.85:.8));q=big?.84:.78}}
   return {data:out,kb:Math.round(out.length*.75/1024)}}
 async function addImg(doc,no,file){if(!file||!/^image\//.test(file.type))return toast('รองรับเฉพาะไฟล์รูปภาพ','bad');
   const r=rec(doc);if(!r)return;topline(true);
