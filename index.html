@@ -1542,6 +1542,8 @@ body.phone .qph .wh-docs{display:grid;margin-top:4px}
 .qi-st>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .qi-st .ph{font-size:12px;padding:1px 8px;border-radius:9px;background:var(--n05);color:var(--muted)}.qi-st .ph.ok{background:#E3F6EC;color:#13804B}
 .qi-st .dr{font-size:12px;color:var(--o5)}
+.ui-sw{width:100%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer;margin-bottom:8px;text-align:left}
+.ui-sw:hover{background:rgba(255,255,255,.14)}body.navmini .ui-sw{display:none}
 
 </style>
 </head>
@@ -1604,6 +1606,7 @@ body.phone .qph .wh-docs{display:grid;margin-top:4px}
     <nav class="nav-items" id="navItems"></nav>
     <div class="nav-foot">
       <div class="sync" id="sync" title="ดึงข้อมูลล่าสุด"><i></i><span id="syncT">—</span></div>
+      <button type="button" class="ui-sw" id="btnUI" hidden></button>
       <div class="me"><span class="av" id="meAv"></span><span class="t"><b id="meNick"></b><small id="meRole"></small></span><button class="btn ghost" id="btnOut" title="ออกจากระบบ"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button></div>
     </div>
   </aside>
@@ -1974,7 +1977,7 @@ async function bgBoot(){syncing=true;$('#sync').className='sync ing';$('#syncT')
 function startApp(){$('#login').classList.add('hide');$('#shell').hidden=false;
   $('#meAv').textContent=(ME.nickname||'?').slice(0,1);$('#meNick').textContent=ME.nickname;$('#meRole').textContent=ME.roleLabel+' · '+ME.dep;
   $('#svCreator').textContent=ME.creator;$('#svTeam').textContent=ME.dep;
-  document.body.classList.toggle('phone',ME.role==='WH_OP'||ME.role==='QA');   // WH_OP / QA: หน้าจอแบบมือถือเสมอ (แม้เปิดบนคอม)
+  applyUI();   // WH_OP: มือถือเสมอ · QA / QA_LEAD: เลือกตามเครื่อง หรือสลับเองได้
   const pn=$('#pNav [data-n]');if(ME.group==='QA'){pn.dataset.n='qa';$('i',pn).textContent='🔍'}else{pn.dataset.n='wh';$('i',pn).textContent='📦'}
   $('#bellBtn').hidden=ME.group==='WH';   // WH ไม่ใช้กระดิ่ง
   const bt=ME.group==='WH'?'WH Prepare':ME.group==='QA'?'QA':'SV → WH';$('#brandT').textContent=bt;document.title=bt+' · ระบบใบสั่งงาน Warehouse 2';
@@ -1983,6 +1986,12 @@ function startApp(){$('#login').classList.add('hide');$('#shell').hidden=false;
   const first=has('create')?'sv':ME.group==='QA'?'qa':ME.group==='WH'?'wh':'tk';go(LS.get('svwh_view_'+ME.emp,first),true);
 }
 function shakeEl(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+/* ---- หน้าจอคอม / มือถือ: QA และ QA_LEAD เลือกได้ (ค่าเริ่มต้นตามขนาดจอ · จำแยกเครื่อง) · WH_OP มือถือเสมอ ---- */
+const uiKey=()=>'svwh_ui_'+ME.emp,uiFlex=()=>!!ME&&ME.group==='QA';
+function uiPhone(){if(ME.role==='WH_OP')return true;if(!uiFlex())return false;const v=LS.get(uiKey(),'');return v?v==='phone':window.innerWidth<=820}
+function applyUI(){document.body.classList.toggle('phone',uiPhone());const b=$('#btnUI');if(b){b.hidden=!uiFlex();b.innerHTML=isPhone()?'🖥️ ใช้หน้าจอคอม':'📱 ใช้หน้าจอมือถือ'}}
+function switchUI(){LS.set(uiKey(),isPhone()?'desk':'phone');closeOverlays();QDOC=null;document.body.classList.remove('navopen');applyUI();renderView();window.scrollTo(0,0);toast(isPhone()?'📱 เปลี่ยนเป็นหน้าจอมือถือแล้ว':'🖥️ เปลี่ยนเป็นหน้าจอคอมแล้ว','okk')}
+$('#btnUI').onclick=switchUI;
 $('#btnOut').onclick=async()=>{if(!await uiConfirm('ออกจากระบบ?',L.length?`มี ${L.length} รายการที่ยังไม่ได้ส่ง — บันทึกเป็นร่างไว้แล้ว เข้าระบบครั้งหน้ายังอยู่`:'',{ok:'ออกจากระบบ'}))return;api('logout').catch(()=>{});toLogin('ออกจากระบบแล้ว')};
 
 /* ================= nav / shell ================= */
@@ -3505,10 +3514,10 @@ function openMe(){const t=todayISO(),mine=R.filter(r=>(r.whPrep===ME.emp||r.whCh
     :[[pg.length,'กำลังเตรียม'],[dn.filter(r=>r.status==='Complete').length,'เสร็จวันนี้'],[dn.filter(r=>r.status==='No stock').length,'No stock วันนี้']];
   $('#modal').className='modal whm pme';$('#modal').innerHTML=`<div class="pme-h"><span class="av">${esc((ME.nickname||'?').slice(0,1))}</span><b>${esc(ME.nickname)}</b><span>${esc(ME.name||'')}</span><small>${esc((ROLES[ME.role]||{}).label||ME.role)} · ${esc(ME.dep||'')} · EMP ${esc(ME.emp)}</small></div>
    <div class="pme-st">${stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
-   <div class="pme-l"><button data-m="refresh">🔄 อัปเดตข้อมูลล่าสุด <small>${esc($('#syncT').textContent)}</small></button><button data-m="out" class="bad">🚪 ออกจากระบบ</button></div>
+   <div class="pme-l">${uiFlex()?'<button data-m="ui">🖥️ ใช้หน้าจอคอม <small>เครื่องนี้จะจำไว้</small></button>':''}<button data-m="refresh">🔄 อัปเดตข้อมูลล่าสุด <small>${esc($('#syncT').textContent)}</small></button><button data-m="out" class="bad">🚪 ออกจากระบบ</button></div>
    <button class="btn ghost pme-x" data-m="x">ปิด</button>`;openModal();
   $('#modal').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||!$('#modal').classList.contains('pme'))return;const m=b.dataset.m;closeOverlays();$('#modal').onclick=null;
-    if(m==='refresh')refresh(false);if(m==='tk')go('tk');if(m==='out')$('#btnOut').click()}}
+    if(m==='ui')return switchUI();if(m==='refresh')refresh(false);if(m==='tk')go('tk');if(m==='out')$('#btnOut').click()}}
 /** ใบจัดเตรียม (พิมพ์ A4 แนวนอน) */
 function printPick(g){if(!g||!g.length)return;const r=g[0],rs=[...new Set(g.map(x=>x.remark).filter(Boolean))],ac=g.filter(x=>x.status!=='รอเตรียม'),pp=uniq(ac.map(x=>x.prepBy)),cc=uniq(ac.map(x=>x.checkBy));
   const rows=g.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.docNo)}</td><td>${esc(x.item)}</td><td>${esc(x.material)}</td><td>${esc(x.desc)}</td><td class="r"><b>${fmtN(x.qty)}</b></td><td>${esc(x.grade)}</td><td>${esc(x.batch)}</td><td>${esc(x.sloc)}</td><td>${esc(x.itemCat)}</td><td>${esc(x.qaRemark)}</td><td>${rs.length>1?esc(x.remark):''}</td><td>${esc(x.whHeat||'')}${x.whLoc?'<br><small>'+esc(x.whLoc)+'</small>':''}</td><td class="r">${x.whQty!==''&&x.whQty!=null?fmtN(x.whQty):''}</td></tr>`).join('');
