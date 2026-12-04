@@ -180,7 +180,7 @@ select.in{cursor:pointer}
 .ld-steps li.done .dot{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;animation:ldPop .45s var(--spring)}
 .ld-steps li.done .tm{opacity:1}
 .ld-time{font-size:11.5px;color:var(--muted2);margin-top:12px;min-height:16px;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){.ld-orbs i,.ld-sat,.ld-dots,.ld-box::before{animation:none}}
+
 @keyframes breath{50%{transform:scale(.9)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 .topline{position:fixed;top:0;left:0;height:3px;width:0;z-index:150;background:linear-gradient(90deg,var(--o5),var(--gold));box-shadow:0 0 10px var(--o4);transition:width .4s var(--ease),opacity .4s}
@@ -577,7 +577,7 @@ table.ut{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;m
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .panel{right:12px;width:calc(100vw - 24px)}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
 
 .kpi.on{box-shadow:0 0 0 2px var(--o4),var(--sh2)}
 
@@ -1621,7 +1621,7 @@ body.phone .wh-tool{background:rgba(255,255,255,.7);-webkit-backdrop-filter:var(
 .due.late{animation:none}.stp b.c{animation:none}
 /* รายการยาว: ข้ามการวาดการ์ดที่อยู่นอกจอ */
 .tkc,.dc{content-visibility:auto;contain-intrinsic-size:auto 220px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){.ld-orbs i,.lx-bg i{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* หน้าเข้าสู่ระบบ: การ์ดกระจก */
 .lg-side{background:radial-gradient(600px 420px at 100% 0%,rgba(243,112,33,.14),transparent 65%),radial-gradient(560px 460px at 0% 100%,rgba(44,91,166,.14),transparent 62%),linear-gradient(160deg,#F5F8FC,#E6ECF6)}
 .lg-card{padding:34px 32px;border-radius:24px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 24px 60px rgba(10,30,60,.10);animation:fadeUp .45s var(--out) both}
@@ -1700,6 +1700,42 @@ body.phone .wh-tool{background:rgba(255,255,255,.7);-webkit-backdrop-filter:var(
   .lx-brand{gap:22px}.lx-hero h1{font-size:36px;margin-bottom:12px}.lx-hero p{font-size:14.5px;margin:0}.lx-hero p br{display:none}
   .lx-flow,.lx-foot{display:none}.lx-card{padding:30px 22px 24px;border-radius:24px}.lx-card h2{font-size:26px}}
 @media (max-height:640px) and (min-width:901px){.lx-hero p{margin-bottom:22px}.lx-flow{display:none}}
+
+/* ---- ตัวโหลดหมุนเสมอ แม้เครื่องตั้ง "ลดการเคลื่อนไหว" (ตัวโหลดบอกสถานะ ไม่ใช่ของตกแต่ง) ---- */
+@media (prefers-reduced-motion:reduce){
+  .spin,.ibtn.spin .i,.ld-steps li.cur .dot{animation-duration:1s!important;animation-iteration-count:infinite!important}
+  .btn.busy::after{animation-duration:.7s!important;animation-iteration-count:infinite!important}
+  .ld-box::before{animation-duration:3.2s!important;animation-iteration-count:infinite!important}
+  .ld-comet{animation-duration:.95s!important;animation-iteration-count:infinite!important}
+  .ld-comet.c2{animation-duration:1.6s!important}
+  .ld-sat{animation-duration:2.6s!important;animation-iteration-count:infinite!important}
+  .ld-dots{animation-duration:7s!important;animation-iteration-count:infinite!important}}
+
+/* ---- ตอนหุบ / ปิด: ช้าลงนิด นุ่มกว่าตอนเปิด (เปิดไว · ปิดค่อย ๆ) ---- */
+:root{--soft:cubic-bezier(.4,0,.2,1)}
+.modal{transition:opacity .34s var(--soft),transform .46s var(--soft)}
+.modal.on{transition:opacity .22s var(--out),transform .32s var(--out)}
+.drawer{transition:transform .5s var(--soft)}
+.drawer.on{transition:transform .36s var(--out)}
+.scrim{transition:opacity .42s var(--soft)}
+.scrim.on{transition:opacity .22s var(--out)}
+.dock{transition:transform .48s var(--soft),left .5s var(--soft)}
+.dock.on{transition:transform .34s var(--out),left .5s var(--soft)}
+.toast.out{animation:tOut .44s var(--soft) forwards}
+/* เมนูซ้าย: ย่อ/ขยายแบบนุ่ม — ตัวหนังสือค่อย ๆ จาง (ไม่หายวับ) แล้วแถบค่อย ๆ หุบ */
+.nav{transition:width .52s var(--soft),transform .45s var(--soft)}
+.main{transition:margin-left .52s var(--soft)}
+.nav-brand>div:not(.mark),.nav-sec,.nav-it span,.nav-it .soon,.sync span,.me .t,.me .btn,.ui-sw{transition:opacity .26s ease .2s}
+body.navmini .nav-brand>div:not(.mark),body.navmini .nav-sec,body.navmini .nav-it span,body.navmini .nav-it .soon,body.navmini .sync span,body.navmini .me .t,body.navmini .me .btn{display:revert;opacity:0;pointer-events:none;transition:opacity .14s ease}
+body.navmini .nav-brand>div:not(.mark),body.navmini .nav-it span,body.navmini .sync span{display:block}
+body.navmini .nav-brand .mark{display:grid;opacity:1}
+body.navmini .nav-it span{display:inline}
+body.navmini .nav-it .soon{display:inline-block}
+body.navmini .me{justify-content:flex-start;padding:10px 7px}
+body.navmini .me .btn{display:inline-flex;position:absolute;right:6px;visibility:hidden}
+body.navmini .me .t{flex:0 0 0;overflow:hidden}
+.me{position:relative;transition:padding .52s var(--soft)}
+.nav-tg .i{transition:transform .52s var(--soft)}
 
 </style>
 </head>
@@ -2175,7 +2211,7 @@ function go(v,first){closeOverlays();$('#bellPanel').classList.remove('on');if(!
   $$('.nav-it').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+v));
   $('#pgTitle').textContent=PAGES[v][0];$('#pgSub').textContent=PAGES[v][1];
   moveInd();renderView();if(v==='us')loadUsers();if(!first)window.scrollTo({top:0,behavior:'smooth'})}
-$('#navToggle').onclick=()=>{document.body.classList.toggle('navmini');LS.set('svwh_mini',document.body.classList.contains('navmini'));setTimeout(moveInd,420)};
+$('#navToggle').onclick=()=>{document.body.classList.toggle('navmini');LS.set('svwh_mini',document.body.classList.contains('navmini'));setTimeout(moveInd,540)};
 $('#hamb').onclick=()=>document.body.classList.add('navopen');
 $('#sync').onclick=()=>refresh(false);$('#btnRefresh').onclick=()=>refresh(false);
 $('#bellBtn').onclick=e=>{e.stopPropagation();renderBell();$('#bellPanel').classList.toggle('on')};
@@ -3921,11 +3957,11 @@ function openForm(html,okLabel,onOk,kind){$('#modal').className='modal form';$('
 function closeOverlays(){closePop();WSH=null;ED=null;WDOC=null;WSTART=null;$('#modal').classList.remove('on');$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');DRDOC=null}
 $('#scrim').onclick=()=>{closeOverlays();document.body.classList.remove('navopen')};$('#drX').onclick=closeOverlays;
 function toast(html,type=''){const old=$$('#toasts .toast:not(.out)');if(old.length>=3)old[0].remove();const t=document.createElement('div');t.className='toast '+type;t.innerHTML=`<div>${html}</div><button class="x">✕</button>`;$('#toasts').appendChild(t);
-  const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)};t.querySelector('.x').onclick=kill;setTimeout(kill,type==='bad'||/data-(undo|x)/.test(html)?6500:3800);return t}
+  const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),440)};t.querySelector('.x').onclick=kill;setTimeout(kill,type==='bad'||/data-(undo|x)/.test(html)?6500:3800);return t}
 function toastChooser(v,f){$$('.toast.ch').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast ch'+(f?'':' bad');
   t.innerHTML=`<div style="flex:1">${f?`วาง <b>"${esc(short(v,28))}"</b> → <b style="color:var(--o3)">${FL[f]}</b> ✓ <button class="lnk" data-ch>เปลี่ยน</button>`:`ไม่แน่ใจว่า <b>"${esc(short(v,28))}"</b> คือช่องไหน — เลือกให้หน่อย`}
     <div class="chooser" style="${f?'display:none':''}">${Object.entries(FL).filter(([k])=>!['type','gsale','gprod'].includes(k)).map(([k,l])=>`<button data-f="${k}">${l}</button>`).join('')}</div></div><button class="x">✕</button>`;
-  $('#toasts').appendChild(t);let tm;const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)};const arm=()=>{clearTimeout(tm);tm=setTimeout(kill,f?5000:12000)};arm();
+  $('#toasts').appendChild(t);let tm;const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),440)};const arm=()=>{clearTimeout(tm);tm=setTimeout(kill,f?5000:12000)};arm();
   t.onmouseenter=()=>clearTimeout(tm);t.onmouseleave=arm;t.querySelector('.x').onclick=kill;
   const ch=t.querySelector('[data-ch]');if(ch)ch.onclick=()=>{t.querySelector('.chooser').style.display='flex';ch.remove()};
   t.querySelector('.chooser').onclick=e=>{const b=e.target.closest('[data-f]');if(b){chooseField(b.dataset.f);kill()}}}
