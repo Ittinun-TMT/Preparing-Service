@@ -1736,6 +1736,13 @@ body.navmini .me .btn{display:inline-flex;position:absolute;right:6px;visibility
 body.navmini .me .t{flex:0 0 0;overflow:hidden}
 .me{position:relative;transition:padding .52s var(--soft)}
 .nav-tg .i{transition:transform .52s var(--soft)}
+/* WH: งานที่ QA จะมาคัดสภาพ (ดูอย่างเดียว) */
+.dc.st-q{--c:var(--qa)}.pd-hero.st-q{--c:var(--qa)}
+.dc .pp.qwait{color:var(--qa)}
+.wd-wait.qwait,.pd-wait.qwait{background:var(--qa1);border-color:#D9CCFB;color:#4B2BA8}
+.wd-wait.qwait small,.pd-wait.qwait small{color:#5B3FB8}
+#pTabs.ph-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#pTabs.ph-tabs span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 </style>
 </head>
@@ -1925,12 +1932,12 @@ body.navmini .me .t{flex:0 0 0;overflow:hidden}
             <button class="ph-ib" data-p="refresh" title="อัปเดต"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
 </div>
           <div class="ph-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pSearch" placeholder="สแกน / พิมพ์เลขที่เอกสาร" autocomplete="off" enterkeyhint="search"><button type="button" id="pClr" hidden>✕</button></div>
-          <div class="ph-tabs" id="pTabs"><button data-t="wait"><i>📦</i><b>0</b><span>รอเตรียม</span></button><button data-t="prog"><i>🛠️</i><b>0</b><span>กำลังเตรียม</span></button><button data-t="done"><i>✅</i><b>0</b><span>เสร็จวันนี้</span></button></div>
+          <div class="ph-tabs" id="pTabs"><button data-t="qa"><i>🔍</i><b>0</b><span>QA คัดสภาพ</span></button><button data-t="wait"><i>📦</i><b>0</b><span>รอเตรียม</span></button><button data-t="prog"><i>🛠️</i><b>0</b><span>กำลังเตรียม</span></button><button data-t="done"><i>✅</i><b>0</b><span>เสร็จวันนี้</span></button></div>
         </div>
         <div class="ph-due" id="pDue"></div>
         <div class="wh-kpis" id="whKpis"></div>
         <div class="card wh-tool fx">
-          <div class="seg" id="whTabs"><button data-t="wait" class="on">รอเตรียม <b id="whN1"></b></button><button data-t="prog">กำลังเตรียม <b id="whN2"></b></button><button data-t="done">เสร็จวันนี้ <b id="whN3"></b></button></div>
+          <div class="seg" id="whTabs"><button data-t="qa">QA คัดสภาพ <b id="whN0"></b></button><button data-t="wait" class="on">รอเตรียม <b id="whN1"></b></button><button data-t="prog">กำลังเตรียม <b id="whN2"></b></button><button data-t="done">เสร็จวันนี้ <b id="whN3"></b></button></div>
           <div class="wh-tf">
             <div class="wh-q"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="whSearch" placeholder="พิมพ์ / สแกนเลขที่เอกสาร แล้วกด Enter · หรือค้นหา SO / Material / ลูกค้า" autocomplete="off"></div>
             <select class="in" id="whDue"><option value="">ทุกวันขึ้นของ</option><option value="late">เลยกำหนด</option><option value="today">ขึ้นวันนี้</option><option value="tmr">พรุ่งนี้</option><option value="later">หลังจากนั้น</option></select>
@@ -3404,7 +3411,7 @@ const facTag=r=>{const f=facOf(r);return f?`<span class="fac-t" title="${esc(div
 /** ชิปเลือกโรงงาน (แสดงเมื่อดูแลมากกว่า 1 โรงงาน) */
 function renderWHFac(){if(isSecRole()){const b=$('#whFac');b.hidden=false;const n=R.filter(r=>whOpen(r)&&whRec(r)).length;
     b.innerHTML=`<button class="sec-btn" data-sec-open>🏭 ส่วนงาน: <b>${esc(secLabel(WFAC))}</b><em>${n} งานค้าง</em><span>เปลี่ยน ▾</span></button>`;return}
-  const box=$('#whFac'),all=R.filter(r=>(whOpen(r)||whDoneToday(r))&&whMine(r)),c={};all.forEach(r=>{const f=facOf(r)||'?';c[f]=(c[f]||0)+(whTabOk(r)?1:0)});   // ตัวเลข = จำนวนในแท็บที่เลือกอยู่
+  const box=$('#whFac'),all=R.filter(r=>(whOpen(r)||whDoneToday(r)||r.status==='รอ QA')&&whMine(r)),c={};all.forEach(r=>{const f=facOf(r)||'?';c[f]=(c[f]||0)+(whTabOk(r)?1:0)});   // ตัวเลข = จำนวนในแท็บที่เลือกอยู่
   const sc=ME.whScope,list=[...new Set([...FACS.filter(f=>!sc||sc.includes(f)),...Object.keys(c).filter(k=>k!=='?')])].filter(Boolean);   // ตามลำดับในชีท Factory
   if(c['?'])list.push('?');if(WFAC&&!list.includes(WFAC))WFAC='';
   if(list.length<=1){box.hidden=true;box.innerHTML='';return}box.hidden=false;
@@ -3424,7 +3431,7 @@ const soBar=r=>String(r.so||'').trim()+String('000000'+String(r.item||'').trim()
 /* ---- รายการตามเลขที่เอกสาร ---- */
 let WSEL=new Set(),WDOC=null,WLIST=[],WD={},IMGC={},WSTART=null,WEDIT=new Set();   // WEDIT = เอกสารที่เตรียมเสร็จแล้วและกดแก้ไขอยู่
    // WD = ข้อมูลที่กรอกแต่ยังไม่บันทึก · IMGC = รูปที่โหลดแล้ว
-const WH_ST={wait:'รอเตรียม',prog:'กำลังเตรียม'};
+const WH_ST={qa:'รอ QA',wait:'รอเตรียม',prog:'กำลังเตรียม'};   // qa = งานที่ QA จะมาคัดสภาพ (WH ดูอย่างเดียว เตรียมของรอ)
 // WTAB: wait / prog / done = แท็บ · open = รอ+กำลังเตรียม (จาก KPI เลยกำหนด/วันนี้) · ok / ns = เสร็จวันนี้เฉพาะ Complete / No stock (จาก KPI)
 const whTabOk=r=>WTAB==='done'?whDoneToday(r):WTAB==='ok'?whDoneToday(r)&&r.status==='Complete':WTAB==='ns'?whDoneToday(r)&&r.status==='No stock':WTAB==='open'?whOpen(r):r.status===WH_ST[WTAB];
 const whTabOn=t=>t===WTAB||(t==='done'&&(WTAB==='ok'||WTAB==='ns'));
@@ -3433,8 +3440,8 @@ function whList(){const q=$('#whSearch').value.trim().toLowerCase(),d=$('#whDue'
   const L2=R.filter(r=>whRec(r)&&whTabOk(r)&&(!q||whQ(r,q)||String(r.whHeat||'').toLowerCase().includes(q))&&whDueOk(r,d)&&(!WMINE||isMineWH(r)));
   return whDoneTab()?L2.sort((a,b)=>(b.whTime||'').localeCompare(a.whTime||'')):L2.sort((a,b)=>(a.shipDate||'9').localeCompare(b.shipDate||'9')||docSort(a.docNo).localeCompare(docSort(b.docNo)))}
 const imgN=r=>+r.whImg||0;
-function docCard(r,i,ani){const st=r.status,sel=WSEL.has(r.docNo),w=st==='รอเตรียม',p=st==='กำลังเตรียม',dr=WD[r.docNo];
-  const cls=w?'st-w':p?'st-p':st==='Complete'?'st-c':'st-x';
+function docCard(r,i,ani){const st=r.status,sel=WSEL.has(r.docNo),w=st==='รอเตรียม',p=st==='กำลังเตรียม',qw=st==='รอ QA',dr=WD[r.docNo];
+  const cls=qw?'st-q':w?'st-w':p?'st-p':st==='Complete'?'st-c':'st-x';
   const btn=!canWH()?'':w?`<button class="btn sm pri" data-a="start">▶ เริ่ม</button>`:p?`<button class="btn sm ok" data-a="open">📝 บันทึกผล</button>`:'';
   return `<article class="dc ${cls} ${sel?'sel':''} ${ani?'ani':''}" style="--i:${Math.min(i,14)}" data-doc="${esc(r.docNo)}" tabindex="0">
    <div class="dc-h">${w&&canWH()?`<label class="ck dc-ck" title="เลือก"><input type="checkbox" data-sel ${sel?'checked':''}><i></i></label>`:''}<span class="dc-no">${esc(r.docNo)}</span>${stTag(st)}<span class="sp"></span>${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="dc-t">${fmtDT(r.whTime).slice(9)}</span>`}</div>
@@ -3442,14 +3449,14 @@ function docCard(r,i,ani){const st=r.status,sel=WSEL.has(r.docNo),w=st==='รอ
    <div class="dc-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div>
    <div class="dc-q"><b>${fmtN(r.qty)}</b><small>PC.</small>${r.whQty!==''&&r.whQty!=null&&String(r.whQty)!==String(r.qty)?`<em class="wq">จ่ายจริง ${fmtN(r.whQty)}</em>`:''}${facTag(r)}<span class="sl">${esc(r.sloc||'-')}</span>${r.itemCat?`<span class="ic">${esc(r.itemCat)}</span>`:''}${r.grade?`<span class="ic">${esc(r.grade)}</span>`:''}</div>
    ${r.remark?`<div class="dc-rm" title="${esc(r.remark)}">💬 ${esc(r.remark)}</div>`:''}${r.qaRemark?`<div class="dc-qa">QA: ${esc(r.qaRemark)}</div>`:''}
-   <div class="dc-f">${r.startTime||r.whPrep?`<span class="pp">${r.startTime?`👷 ${esc(r.prepBy||'-')} · 🔍 ${esc(r.checkBy||'-')}`:`📌 ${esc(r.prepBy)}`}</span>`:'<span class="pp mut">ยังไม่เริ่ม</span>'}
-     ${!w?`<span class="ph ${imgN(r)?'ok':''}">📷 ${imgN(r)}/2</span>`:''}${dr?'<span class="dr" title="มีข้อมูลที่ยังไม่บันทึก">● ร่าง</span>':''}<span class="sp"></span>${btn}</div></article>`}
+   <div class="dc-f">${qw?'<span class="pp qwait">🔍 รอ QA คัดสภาพ · เตรียมของให้ QA ตรวจ</span>':r.startTime||r.whPrep?`<span class="pp">${r.startTime?`👷 ${esc(r.prepBy||'-')} · 🔍 ${esc(r.checkBy||'-')}`:`📌 ${esc(r.prepBy)}`}</span>`:'<span class="pp mut">ยังไม่เริ่ม</span>'}
+     ${!w&&!qw?`<span class="ph ${imgN(r)?'ok':''}">📷 ${imgN(r)}/2</span>`:''}${dr?'<span class="dr" title="มีข้อมูลที่ยังไม่บันทึก">● ร่าง</span>':''}<span class="sp"></span>${btn}</div></article>`}
 function renderWH(fromSync){if(!ME||!has('whView'))return;if(isSecRole()&&curView==='wh'&&!secChosen())openSecPicker(true);renderWHKpis();renderWHFac();if(isPhone())renderPhone();
-  $('#whN1').textContent=R.filter(r=>r.status==='รอเตรียม'&&whRec(r)).length;$('#whN2').textContent=R.filter(r=>r.status==='กำลังเตรียม'&&whRec(r)).length;$('#whN3').textContent=R.filter(r=>whDoneToday(r)&&whRec(r)).length;
+  $('#whN0').textContent=R.filter(r=>r.status==='รอ QA'&&whRec(r)).length;$('#whN1').textContent=R.filter(r=>r.status==='รอเตรียม'&&whRec(r)).length;$('#whN2').textContent=R.filter(r=>r.status==='กำลังเตรียม'&&whRec(r)).length;$('#whN3').textContent=R.filter(r=>whDoneToday(r)&&whRec(r)).length;
   $$('#whTabs button').forEach(b=>b.classList.toggle('on',whTabOn(b.dataset.t)));$('#whMine').classList.toggle('on',WMINE);$('#whMineL').hidden=!canWH();
   const ls=whList();WLIST=ls.map(r=>r.docNo);const sig=[WTAB,$('#whDue').value,$('#whSearch').value,WMINE,WFAC].join('|');if(sig!==WSIG){WSIG=sig;WMORE=60}[...WSEL].forEach(d=>{const r=rec(d);if(!r||r.status!=='รอเตรียม'||!(WTAB==='wait'||WTAB==='open'))WSEL.delete(d)});
   $('#whList').innerHTML=ls.length?ls.slice(0,WMORE).map((r,i)=>docCard(r,i,!fromSync)).join('')+(ls.length>WMORE?`<button type="button" class="btn tk-more wh-more" data-more>แสดงเพิ่มอีก ${Math.min(60,ls.length-WMORE)} รายการ (เหลือ ${ls.length-WMORE})</button>`:'')
-    :`<div class="empty wh-empty">${ic(whDoneTab()?'wh':'ok')}<div>${WMINE?'ไม่มีงานของคุณในหมวดนี้':WTAB==='prog'?'ไม่มีงานที่กำลังเตรียม':WTAB==='open'?'ไม่มีงานค้างตามเงื่อนไข':whDoneTab()?'ยังไม่มีงานที่เสร็จวันนี้':'ไม่มีงานรอเตรียม 🎉'}</div></div>`;
+    :`<div class="empty wh-empty">${ic(whDoneTab()?'wh':'ok')}<div>${WMINE?'ไม่มีงานของคุณในหมวดนี้':WTAB==='prog'?'ไม่มีงานที่กำลังเตรียม':WTAB==='qa'?'ไม่มีงานรอ QA คัดสภาพในส่วนงานนี้':WTAB==='open'?'ไม่มีงานค้างตามเงื่อนไข':whDoneTab()?'ยังไม่มีงานที่เสร็จวันนี้':'ไม่มีงานรอเตรียม 🎉'}</div></div>`;
   renderWHSel();
   if(WDOC&&$('#modal').classList.contains('on')&&$('#modal').classList.contains('wd'))renderDoc(true)}
 function renderWHSel(){const b=$('#whSel'),n=WSEL.size;b.classList.toggle('on',n>0&&curView==='wh');if(!n)return;
@@ -3473,7 +3480,7 @@ function wdSet(doc,k,v){const d=WD[doc]||(WD[doc]={f:{},im:{}});d.f[k]=v;wdClean
 function wdClean(doc){const d=WD[doc],r=rec(doc);if(!d||!r)return;Object.keys(d.f).forEach(k=>{if(String(d.f[k]??'')===String(r[k]??''))delete d.f[k]});if(!Object.keys(d.f).length&&!Object.keys(d.im).length)delete WD[doc]}
 function renderDoc(keep){const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeOverlays();return}if(WSTART)return renderStart();if(isPhone())return renderDocPhone(keep);
   const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.wf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.whm-b',box)?$('.whm-b',box).scrollTop:0;
-  const st=r.status,w=st==='รอเตรียม',p=st==='กำลังเตรียม',dn=!w&&!p,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],
+  const st=r.status,qw=st==='รอ QA',w=st==='รอเตรียม',p=st==='กำลังเตรียม',dn=!w&&!p&&!qw,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],
     i=WLIST.indexOf(doc),loading=imgN(r)&&!IMGC[doc];
   const inp=(k,ph,extra)=>`<input class="in" data-wf="${k}" value="${esc(wdF(doc,k))}" placeholder="${esc(ph)}" ${ed?'':'disabled'} ${extra||''}>`;
   const slot=no=>{const x=ims[no-1];if(loading&&!x&&no<=imgN(r))return `<div class="ph-s ld"><span class="spin"></span><small>กำลังโหลดรูป…</small></div>`;
@@ -3494,7 +3501,7 @@ function renderDoc(keep){const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeO
     </div>
     ${r.remark?`<div class="req"><small>ความต้องการลูกค้า (Remark SV)</small>${esc(r.remark)}</div>`:''}${r.qaRemark?`<div class="qa-n wd-qa">QA: ${esc(r.qaRemark)}</div>`:''}
     ${!canWH()?'<div class="cx-ro">ดูอย่างเดียว — การจัดเตรียมทำได้เฉพาะพนักงาน Warehouse</div>':''}
-    ${w?`<div class="wd-wait">${r.whPrep?`📌 มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>▶ เริ่มเตรียมงาน</b> แล้วพิมพ์ชื่อผู้จัดเตรียม — คนที่กดเริ่มงานเป็นผู้ตรวจสอบ</div>`:`
+    ${qw?`<div class="wd-wait qwait">🔍 <b>อยู่ระหว่าง QA คัดสภาพ</b> — เตรียมของให้ QA ตรวจ · เริ่มเตรียมงานได้เมื่อ QA ผ่าน${r.qaRemark?`<br><small>QA: ${esc(r.qaRemark)}</small>`:''}</div>`:w?`<div class="wd-wait">${r.whPrep?`📌 มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>▶ เริ่มเตรียมงาน</b> แล้วพิมพ์ชื่อผู้จัดเตรียม — คนที่กดเริ่มงานเป็นผู้ตรวจสอบ</div>`:`
     <div class="whm-pp"><div class="pp"><i>👷</i><div><small>ผู้จัดเตรียม</small><b>${esc(r.prepBy||'-')}</b></div></div><div class="pp"><i>🔍</i><div><small>ผู้ตรวจสอบ</small><b>${esc(r.checkBy||'-')}</b></div></div>
       <div class="pp"><i>⏱</i><div><small>${dn?'เสร็จเมื่อ':'เริ่มเตรียม'}</small><b>${fmtDT(dn?r.whTime:r.startTime)}</b></div></div>${canWH()&&p?`<button class="btn sm ghost" data-a="people">✎ แก้ไขชื่อ</button>`:''}</div>
     ${(()=>{const fl=['whQty','whHeat','whLoc'].some(k=>String(wdF(doc,k)||'').trim()),S=[['เริ่มเตรียม',1],['กรอกข้อมูล',fl],['แนบรูป',n>0],[st==='No stock'?'No stock':'เสร็จ',dn]];
@@ -3510,7 +3517,7 @@ function renderDoc(keep){const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeO
         <div class="ph-g">${slot(1)}${slot(2)}</div></div>
     </div>`}
    </div>
-   <div class="whm-f">${canWHSup()&&!w?`<button class="btn ghost" data-a="undo">↺ ย้อนสถานะ</button>`:''}
+   <div class="whm-f">${canWHSup()&&!w&&!qw?`<button class="btn ghost" data-a="undo">↺ ย้อนสถานะ</button>`:''}${qw?'<span class="hint">ดูอย่างเดียว · รอ QA คัดสภาพ</span>':''}
      <span class="sp"></span>${dirty?'<span class="hint wd-dirty">● มีข้อมูลที่ยังไม่บันทึก</span>':''}
      ${canWH()&&w?`<button class="btn pri" data-a="start">▶ เริ่มเตรียมงาน</button>`:''}
      ${dn&&canWH()&&!ed?`<button class="btn pri" data-a="unlock">✎ แก้ไข</button>`:''}
@@ -3521,7 +3528,7 @@ function renderDoc(keep){const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeO
 /** หน้าเอกสารแบบแอปมือถือ (WH_OP) */
 function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
   const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.wf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.pd-b',box)?$('.pd-b',box).scrollTop:0;
-  const st=r.status,w=st==='รอเตรียม',p=st==='กำลังเตรียม',dn=!w&&!p,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],i=WLIST.indexOf(doc),loading=imgN(r)&&!IMGC[doc];
+  const st=r.status,qw=st==='รอ QA',w=st==='รอเตรียม',p=st==='กำลังเตรียม',dn=!w&&!p&&!qw,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],i=WLIST.indexOf(doc),loading=imgN(r)&&!IMGC[doc];
   const q=wdF(doc,'whQty'),fl=['whQty','whHeat','whLoc'].some(k=>String(wdF(doc,k)||'').trim());
   const S=[['เริ่ม',!w],['กรอกข้อมูล',fl],['แนบรูป',n>0],[st==='No stock'?'No stock':'เสร็จ',dn]];
   const slot=no=>{const x=ims[no-1];if(loading&&!x&&no<=imgN(r))return `<div class="pp-s ld"><span class="spin"></span><small>กำลังโหลด…</small></div>`;
@@ -3533,7 +3540,7 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
    <div class="pd-bar"><button type="button" class="pd-ib" data-a="close" aria-label="กลับ">‹</button><div class="pd-t"><small>เลขที่เอกสาร</small><b>${esc(r.docNo)}</b></div>
      <button type="button" class="pd-ib sm" data-nav="-1" ${i>0?'':'disabled'} aria-label="ก่อนหน้า">‹</button><button type="button" class="pd-ib sm" data-nav="1" ${i>=0&&i<WLIST.length-1?'':'disabled'} aria-label="ถัดไป">›</button></div>
    <div class="pd-b">
-    <div class="pd-hero ${w?'st-w':p?'st-p':st==='Complete'?'st-c':'st-x'}">
+    <div class="pd-hero ${qw?'st-q':w?'st-w':p?'st-p':st==='Complete'?'st-c':'st-x'}">
       <div class="pd-r1">${stTag(st)}${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="pd-tm">${fmtDT(r.whTime)}</span>`}</div>
       <div class="pd-so">SO <b>${esc(r.so)}</b> · Item <b>${esc(r.item||'-')}</b></div><div class="pd-cu">${esc(r.custName)}</div>
       <div class="pd-mat"><div><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div><div class="pd-q"><b>${fmtN(r.qty)}</b><small>PC.</small></div></div>
@@ -3542,8 +3549,8 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
     <div class="pd-chips"><div><small>Sloc · โรงงาน</small><b>${esc(r.sloc||'-')} · ${esc(facOf(r)||'-')}</b></div><div><small>Item Cat. · เกรด</small><b>${esc(r.itemCat||'-')} · ${esc(r.grade||'-')}</b></div>
       <div><small>วันขึ้นของ</small><b>${r.shipDate?fmtD(r.shipDate):'-'}</b></div><div><small>Batch</small><b>${esc(r.batch||'-')}</b></div></div>
     ${r.remark?`<div class="pd-rm"><small>💬 ความต้องการลูกค้า</small>${esc(r.remark)}</div>`:''}${r.qaRemark?`<div class="pd-qa">QA: ${esc(r.qaRemark)}</div>`:''}
-    <div class="pd-stp">${S.map(([t,ok],k)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,k).every(x=>x[1])?'cur':''} ${st==='No stock'&&k===3?'x':''}"><b>${ok?'✓':k+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>
-    ${w?`<div class="pd-wait">📌 ${r.whPrep?`มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>เริ่มเตรียมงาน</b> ด้านล่าง แล้วพิมพ์ชื่อผู้จัดเตรียม<br><small>คนที่กดเริ่มงาน (คุณ) เป็นผู้ตรวจสอบ</small></div>`:`
+    ${qw?'':`<div class="pd-stp">${S.map(([t,ok],k)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,k).every(x=>x[1])?'cur':''} ${st==='No stock'&&k===3?'x':''}"><b>${ok?'✓':k+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>`}
+    ${qw?`<div class="pd-wait qwait">🔍 <b>อยู่ระหว่าง QA คัดสภาพ</b><br>เตรียมของให้ QA ตรวจ · เริ่มเตรียมงานได้เมื่อ QA ผ่าน${r.qaRemark?`<br><small>QA: ${esc(r.qaRemark)}</small>`:''}</div>`:w?`<div class="pd-wait">📌 ${r.whPrep?`มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>เริ่มเตรียมงาน</b> ด้านล่าง แล้วพิมพ์ชื่อผู้จัดเตรียม<br><small>คนที่กดเริ่มงาน (คุณ) เป็นผู้ตรวจสอบ</small></div>`:`
     <div class="pd-ppl"><div><i>👷</i><span><small>ผู้จัดเตรียม</small><b>${esc(r.prepBy||'-')}</b></span>${ed&&p?'<button type="button" data-a="people">แก้</button>':''}</div><div><i>🔍</i><span><small>ผู้ตรวจสอบ</small><b>${esc(r.checkBy||'-')}</b></span></div></div>
     <div class="pd-card"><h4>บันทึกการจัดเตรียม</h4>
       <label class="pf"><span>จำนวนจ่ายจริง (PC.)</span><div class="pq">${ed?'<button type="button" data-a="qmin">−</button>':''}<input class="in" data-wf="whQty" inputmode="decimal" value="${esc(q)}" placeholder="${esc(fmtN(r.qty))}" ${ed?'':'disabled'}>${ed?'<button type="button" data-a="qplus">+</button>':''}${ed?`<button type="button" class="eq" data-a="qtyeq">= ${fmtN(r.qty)}</button>`:''}</div></label>
@@ -3553,7 +3560,7 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
     <div class="pd-card"><h4>รูปภาพ <span class="${n?'ok':'need'}">${n}/2</span>${n?'<button type="button" class="lnk" data-a="dlall">⤓ ทั้งหมด</button>':''}</h4><div class="pp-g">${slot(1)}${slot(2)}</div>${ed?'<p class="pp-h">อย่างน้อย 1 รูป · ระบบย่อรูปให้อัตโนมัติ</p>':''}</div>`}
    </div>
    <div class="pd-f">${w&&canWH()?`<button class="btn pri pd-main" data-a="start">▶ เริ่มเตรียมงาน</button>`:dn&&ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':'<span class="pd-dirty ed">✎ กำลังแก้ไข · สถานะยังเป็น '+esc(st)+'</span>'}<div class="pd-acts"><button class="btn ghost" data-a="wcancel">ยกเลิก</button><button class="btn ok" data-a="save" ${dirty?'':'disabled'}>💾 บันทึกการแก้ไข</button></div>`:ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':''}<div class="pd-acts"><button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button><button class="btn bad" data-a="nostock">No stock</button></div><button class="btn ok pd-main" data-a="done">✓ เตรียมเสร็จ${n?'':' (แนบรูปก่อน)'}</button>`
-     :`<div class="pd-fin">${dn?`${st==='Complete'?'✅ เตรียมเสร็จแล้ว':'⚠️ No stock'} · ${fmtDT(r.whTime)}`:'ดูอย่างเดียว'}</div>${dn&&canWH()?'<button class="btn pri pd-main" data-a="unlock">✎ แก้ไข</button>':''}`}</div></div>`;
+     :`<div class="pd-fin">${dn?`${st==='Complete'?'✅ เตรียมเสร็จแล้ว':'⚠️ No stock'} · ${fmtDT(r.whTime)}`:qw?'🔍 รอ QA คัดสภาพ · ดูอย่างเดียว':'ดูอย่างเดียว'}</div>${dn&&canWH()?'<button class="btn pri pd-main" data-a="unlock">✎ แก้ไข</button>':''}`}</div></div>`;
   box.classList.add('pdm');if(sc)$('.pd-b',box).scrollTop=sc;
   if(fk){const el=$(`#modal [data-wf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
 /** ย่อรูปให้เก็บเป็นข้อความได้ (ไม่เกิน ~170,000 ตัวอักษร ≈ 125 KB) */
@@ -3641,7 +3648,7 @@ function whFind(v,inp){v=String(v||'').trim();if(!v)return;
   const r=R.find(x=>x.docNo===v||x.docNo.replace(/-/g,'')===v.replace(/-/g,''))||(WLIST.length===1?rec(WLIST[0]):null);
   if(!r)return toast(`ไม่พบเลขที่เอกสาร ${esc(v)}`,'wh');if(!whMine(r))return toast(`#${esc(r.docNo)} อยู่นอกส่วนงานของคุณ`,'wh');
   if(!secOk(r)){WFAC='';if(isSecRole())secSave('')}
-  const t=r.status==='รอเตรียม'?'wait':r.status==='กำลังเตรียม'?'prog':whDoneToday(r)?'done':WTAB;
+  const t=r.status==='รอ QA'?'qa':r.status==='รอเตรียม'?'wait':r.status==='กำลังเตรียม'?'prog':whDoneToday(r)?'done':WTAB;
   $('#whSearch').value='';const ps=$('#pSearch');if(ps)ps.value='';WTAB=t;renderWH(true);openDoc(r.docNo)}
 $('#whSearch').addEventListener('keydown',e=>{if(e.key==='Enter')whFind(e.target.value,e.target)});
 $('#whMineL').onclick=()=>{WMINE=!WMINE;renderWH()};
@@ -3705,7 +3712,7 @@ function openSecPicker(force){const el=$('#secp');if(el.classList.contains('on')
 const isPhone=()=>document.body.classList.contains('phone');
 function renderPhone(){if(!ME)return;$('#pAv').innerHTML=AV_IC;$('#pName').textContent=ME.nickname||'';
   $('#pSec').textContent='🏭 '+((ME.whScope||[]).join(' · ')||ME.dep||'ทุกส่วนงาน');
-  const c={wait:R.filter(r=>r.status==='รอเตรียม'&&whRec(r)).length,prog:R.filter(r=>r.status==='กำลังเตรียม'&&whRec(r)).length,done:R.filter(r=>whDoneToday(r)&&whRec(r)).length};
+  const c={qa:R.filter(r=>r.status==='รอ QA'&&whRec(r)).length,wait:R.filter(r=>r.status==='รอเตรียม'&&whRec(r)).length,prog:R.filter(r=>r.status==='กำลังเตรียม'&&whRec(r)).length,done:R.filter(r=>whDoneToday(r)&&whRec(r)).length};
   $$('#pTabs [data-t]').forEach(b=>{b.classList.toggle('on',whTabOn(b.dataset.t));const x=$('b',b);if(x.textContent!==String(c[b.dataset.t]))countTo(x,c[b.dataset.t])});
   const t=todayISO(),base=R.filter(r=>whRec(r)&&whTabOk(r)),d=$('#whDue').value;
   const D2=[['','ทั้งหมด',base.length],['late','เลยกำหนด',base.filter(r=>r.shipDate&&r.shipDate<t).length],['today','ขึ้นวันนี้',base.filter(r=>r.shipDate===t).length],['tmr','พรุ่งนี้',base.filter(r=>r.shipDate===addDays(1)).length]];
