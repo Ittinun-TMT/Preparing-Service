@@ -1627,6 +1627,79 @@ body.phone .wh-tool{background:rgba(255,255,255,.7);-webkit-backdrop-filter:var(
 .lg-card{padding:34px 32px;border-radius:24px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 24px 60px rgba(10,30,60,.10);animation:fadeUp .45s var(--out) both}
 .lg-art .orb{will-change:transform}
 .wh-more{grid-column:1/-1;justify-self:center}
+.av .av-ic{width:58%;height:58%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(120,40,0,.25))}
+
+/* ===================== หน้าเข้าสู่ระบบ (Luxury) ===================== */
+.login.lux{display:block;background:#050F22;color:#fff;overflow:hidden auto}
+.lx-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.lx-bg i{position:absolute;border-radius:50%;will-change:transform}
+.lx-bg .a1{width:980px;height:980px;left:-300px;top:-340px;background:radial-gradient(circle,rgba(44,91,166,.55),rgba(44,91,166,0) 62%);animation:lxA 24s ease-in-out infinite alternate}
+.lx-bg .a2{width:820px;height:820px;right:-240px;bottom:-300px;background:radial-gradient(circle,rgba(243,112,33,.40),rgba(243,112,33,0) 62%);animation:lxB 28s ease-in-out infinite alternate}
+.lx-bg .a3{width:560px;height:560px;left:40%;top:26%;background:radial-gradient(circle,rgba(246,180,76,.16),rgba(246,180,76,0) 65%);animation:lxC 32s ease-in-out infinite alternate}
+@keyframes lxA{to{transform:translate3d(140px,90px,0) scale(1.08)}}
+@keyframes lxB{to{transform:translate3d(-120px,-70px,0) scale(1.1)}}
+@keyframes lxC{to{transform:translate3d(-90px,60px,0) scale(.9)}}
+.lx-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 30% 45%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse at 30% 45%,#000 15%,transparent 72%)}
+.lx-grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.lx-wrap{position:relative;z-index:1;min-height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(380px,.85fr);gap:48px;padding:48px clamp(28px,5vw,72px);max-width:1440px;margin:0 auto}
+.lx-brand{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:6px 0;min-width:0}
+.lx-side{min-width:0}.lx-hero{min-width:0}
+.lx-logo{display:flex;align-items:center;gap:14px;animation:lxIn .7s var(--out) both}
+.lx-mark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;position:relative;flex:none;background:linear-gradient(135deg,#FF9A4D,#F37021 55%,#C9500C);box-shadow:0 10px 30px rgba(243,112,33,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.lx-mark::after{content:"";position:absolute;inset:-6px;border-radius:21px;border:1px solid rgba(246,180,76,.4)}
+.lx-mark svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lx-logo b{display:block;font-size:19px;font-weight:500;letter-spacing:.2px}
+.lx-logo small{display:block;font-size:10.5px;letter-spacing:3px;color:#C9A66B;margin-top:1px}
+.lx-hero>*{animation:lxIn .8s var(--out) both}
+.lx-hero>:nth-child(2){animation-delay:.08s}.lx-hero>:nth-child(3){animation-delay:.16s}.lx-hero>:nth-child(4){animation-delay:.24s}
+.lx-kicker{display:flex;align-items:center;gap:12px;color:#E6C28A;font-size:13.5px;letter-spacing:.6px;margin-bottom:18px}
+.lx-kicker span{width:40px;height:1px;background:linear-gradient(90deg,#F6B44C,rgba(246,180,76,0))}
+.lx-hero h1{font-size:clamp(40px,4.8vw,66px);line-height:1.1;margin:0 0 20px;font-weight:500;letter-spacing:-.5px;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.lx-hero h1 em{font-style:normal;background:linear-gradient(100deg,#FFE1AE 0%,#F6B44C 28%,#FF8B3E 55%,#FFE1AE 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lxShine 9s linear infinite}
+@keyframes lxShine{to{background-position:-220% 0}}
+.lx-hero p{color:#A8B8D2;font-size:16.5px;line-height:1.75;margin:0 0 40px;max-width:540px}
+.lx-flow{list-style:none;padding:0;margin:0;display:flex;max-width:580px}
+.lx-flow li{flex:1;position:relative;padding:18px 14px 0 0}
+.lx-flow li::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,rgba(246,180,76,.55),rgba(255,255,255,.10))}
+.lx-flow li::after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:#F6B44C;box-shadow:0 0 12px rgba(246,180,76,.9)}
+.lx-flow b{display:block;font-size:12px;color:#C9A66B;letter-spacing:2.5px;font-weight:500}
+.lx-flow span{display:block;font-size:18px;margin-top:3px}
+.lx-flow small{color:#8495B3;font-size:12.5px}
+.lx-foot{color:#7F90AE;font-size:12.5px;display:flex;align-items:center;gap:9px;animation:lxIn .8s var(--out) both .3s}
+.lx-foot .dot{width:7px;height:7px;border-radius:50%;background:#22C58B;box-shadow:0 0 10px #22C58B}
+.lx-side{display:flex;align-items:center;justify-content:center}
+.lx-card{width:100%;max-width:430px;padding:40px 38px 30px;border-radius:28px;position:relative;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);box-shadow:0 40px 100px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);animation:lxIn .8s var(--out) both .12s}
+.lx-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(140deg,rgba(246,180,76,.75),rgba(255,255,255,.14) 32%,rgba(255,255,255,.05) 62%,rgba(243,112,33,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.lx-clock{font-size:12.5px;color:#C9A66B;letter-spacing:.4px;margin-bottom:14px;min-height:19px}
+.lx-card h2{font-size:31px;margin:0;font-weight:500;letter-spacing:-.2px}
+.lx-sub{color:#9FB0CC;margin:5px 0 28px;font-size:14px}
+.lx-fld{display:flex;align-items:center;gap:12px;padding:0 18px;height:62px;border-radius:17px;background:rgba(3,12,28,.42);border:1px solid rgba(255,255,255,.13);transition:border-color .2s,box-shadow .25s,background-color .2s;cursor:text}
+.lx-fld:focus-within{border-color:rgba(246,180,76,.75);box-shadow:0 0 0 4px rgba(246,180,76,.14),0 10px 30px rgba(0,0,0,.25);background:rgba(3,12,28,.58)}
+.lx-ic{display:grid;place-items:center}.lx-ic svg{width:21px;height:21px;fill:none;stroke:#C9A66B;stroke-width:1.9;stroke-linecap:round}
+.lx-fld input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font:inherit;font-size:23px;letter-spacing:3px;font-weight:400;caret-color:#F6B44C}
+.lx-fld input::placeholder{color:#6E80A0;letter-spacing:.3px;font-size:16px;font-weight:300}
+.lx-rem{display:flex;align-items:center;gap:10px;margin:16px 2px 0;font-size:13.5px;color:#B6C3D9;cursor:pointer;user-select:none;position:relative}
+.lx-rem input{position:absolute;opacity:0;width:1px;height:1px}
+.lx-rem i{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.32);display:grid;place-items:center;transition:background-color .18s,border-color .18s,box-shadow .18s;flex:none}
+.lx-rem input:checked+i{background:linear-gradient(135deg,#F6B44C,#F37021);border-color:transparent}
+.lx-rem input:checked+i::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.lx-rem input:focus-visible+i{box-shadow:0 0 0 3px rgba(246,180,76,.35)}
+.lx-go{margin-top:26px;width:100%;height:58px;border:0;border-radius:17px;cursor:pointer;color:#fff;font:inherit;font-size:17px;font-weight:500;letter-spacing:.3px;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden;background:linear-gradient(120deg,#FFB25C,#F37021 45%,#D9560F);box-shadow:0 16px 36px rgba(243,112,33,.42),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .18s var(--out),box-shadow .25s var(--out)}
+.lx-go::before{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-160%) skewX(-20deg);transition:transform .7s var(--out)}
+.lx-go:hover{transform:translateY(-1px);box-shadow:0 20px 44px rgba(243,112,33,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.lx-go:hover::before{transform:translateX(360%) skewX(-20deg)}
+.lx-go:active{transform:scale(.985)}
+.lx-go:focus-visible{outline:2px solid #FFE1AE;outline-offset:3px}
+.lx-go svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--out)}
+.lx-go:hover svg{transform:translateX(3px)}
+.login.lux .lg-err{color:#FFA8A8;min-height:20px;margin-top:12px;font-size:13.5px;text-align:center}
+.lx-help{text-align:center;color:#7F90AE;font-size:12.5px;margin:12px 0 0}
+@keyframes lxIn{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+  .lx-wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding:26px 20px 34px;align-content:start}
+  .lx-brand{gap:22px}.lx-hero h1{font-size:36px;margin-bottom:12px}.lx-hero p{font-size:14.5px;margin:0}.lx-hero p br{display:none}
+  .lx-flow,.lx-foot{display:none}.lx-card{padding:30px 22px 24px;border-radius:24px}.lx-card h2{font-size:26px}}
+@media (max-height:640px) and (min-width:901px){.lx-hero p{margin-bottom:22px}.lx-flow{display:none}}
 
 </style>
 </head>
@@ -1656,27 +1729,31 @@ body.phone .wh-tool{background:rgba(255,255,255,.7);-webkit-backdrop-filter:var(
 </div>
 
 <!-- ============ LOGIN ============ -->
-<div class="login" id="login">
-  <div class="lg-art">
-    <div class="orb a"></div><div class="orb b"></div><div class="grid-bg"></div>
-    <div class="lg-logo"><div class="mark"><svg class="i" viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg></div>Warehouse 2</div>
-    <div class="lg-hero">
-      <h2>ระบบใบสั่งงาน<br><span>Warehouse 2</span></h2>
-      <p>วางข้อมูลจาก SAP ได้ทั้งตาราง ข้อความ หรือรูปภาพ · ส่งต่อ QA และ Warehouse อัตโนมัติ · ติดตามสถานะได้ทุกขั้นตอน</p>
-      <div class="lg-flow"><div><b>1</b> Service สั่งงาน</div><div><b>2</b> QA คัดสภาพ</div><div><b>3</b> WH จัดเตรียม</div></div>
-    </div>
-    <div class="lg-foot">ข้อมูลบันทึกใน Google Sheet ของบริษัท</div>
-  </div>
-  <div class="lg-side">
-    <form class="lg-card" id="lgForm" autocomplete="on">
-      <h3>เข้าสู่ระบบ</h3>
-      <p>ใช้รหัสพนักงาน (EMP.) ของคุณ</p>
-      <div class="fld"><label for="lgEmp">รหัสพนักงาน (EMP.)</label><input class="in emp-in" id="lgEmp" name="username" inputmode="numeric" autocomplete="username" placeholder="เช่น 48070408" maxlength="12"></div>
-      <label class="row" style="margin-top:14px;cursor:pointer;font-size:13.5px"><input type="checkbox" id="lgRemember" class="ck" checked> จำรหัสพนักงานในเครื่องนี้</label>
-      <button class="btn pri lg" id="lgGo" type="submit">เข้าสู่ระบบ <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <div class="lg-err" id="lgErr"></div>
-      <p class="hint" style="text-align:center;margin-top:18px">ไม่พบรหัสพนักงาน? ติดต่อผู้จัดการ Service</p>
-    </form>
+<div class="login lux" id="login">
+  <div class="lx-bg" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><div class="lx-grid"></div><div class="lx-grain"></div></div>
+  <div class="lx-wrap">
+    <section class="lx-brand">
+      <div class="lx-logo"><span class="lx-mark"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg></span><span><b>Warehouse 2</b><small>ORDER · QA · PREPARATION</small></span></div>
+      <div class="lx-hero">
+        <div class="lx-kicker"><span></span>ระบบสั่งงานจัดเตรียมสินค้า</div>
+        <h1>ระบบใบสั่งงาน<br><em>Warehouse 2</em></h1>
+        <p>สั่งงานจาก SAP ได้ในไม่กี่วินาที ส่งต่อ QA และ Warehouse อัตโนมัติ<br>ติดตามทุกขั้นตอนได้แบบเรียลไทม์</p>
+        <ol class="lx-flow"><li><b>01</b><span>Service</span><small>สร้างใบสั่งงาน</small></li><li><b>02</b><span>QA</span><small>คัดสภาพ · แนบรูป</small></li><li><b>03</b><span>Warehouse</span><small>จัดเตรียม · ปิดงาน</small></li></ol>
+      </div>
+      <div class="lx-foot"><span class="dot"></span>ข้อมูลบันทึกใน Google Sheet ของบริษัท</div>
+    </section>
+    <section class="lx-side">
+      <form class="lx-card" id="lgForm" autocomplete="on">
+        <div class="lx-clock" id="lgClock"></div>
+        <h2 id="lgHi">ยินดีต้อนรับ</h2>
+        <p class="lx-sub">เข้าสู่ระบบด้วยรหัสพนักงาน (EMP.)</p>
+        <label class="lx-fld" for="lgEmp"><span class="lx-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c.9-3.9 3.9-6.1 7.4-6.1s6.5 2.2 7.4 6.1"/></svg></span><input id="lgEmp" name="username" inputmode="numeric" autocomplete="username" placeholder="รหัสพนักงาน" maxlength="12" aria-label="รหัสพนักงาน (EMP.)"></label>
+        <label class="lx-rem"><input type="checkbox" id="lgRemember" checked><i></i>จำรหัสพนักงานในเครื่องนี้</label>
+        <button class="lx-go" id="lgGo" type="submit"><span>เข้าสู่ระบบ</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="lg-err" id="lgErr" role="alert"></div>
+        <p class="lx-help">ไม่พบรหัสพนักงาน? ติดต่อผู้จัดการ Service</p>
+      </form>
+    </section>
   </div>
 </div>
 
@@ -2025,7 +2102,12 @@ function canCancel(r){if(!ME||!['รอ QA','รอเตรียม'].includes
 const canUndo=r=>has('qaUndo')&&['รอเตรียม','No pass'].includes(r.status)&&r.qaReq==='YES'&&!r.startTime&&!r.whPrep;
 
 /* ================= login ================= */
-function showLogin(msg){$('#login').classList.remove('hide');$('#lgErr').textContent=msg||'';const e=LS.get('svwh_emp','');$('#lgEmp').value=e;setTimeout(()=>{$('#lgEmp').focus();$('#lgEmp').select()},80)}
+/** หน้าเข้าสู่ระบบ: คำทักทายตามช่วงเวลา + วันที่/เวลาไทย */
+function lgTick(){const el=$('#lgClock');if(!el||$('#login').classList.contains('hide'))return;const d=new Date(),h=d.getHours();
+  $('#lgHi').textContent=h<5?'สวัสดีตอนดึก':h<11?'อรุณสวัสดิ์':h<16?'สวัสดีตอนบ่าย':h<19?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ';
+  el.textContent=d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.'}
+lgTick();setInterval(lgTick,15000);
+function showLogin(msg){lgTick();$('#login').classList.remove('hide');$('#lgErr').textContent=msg||'';const e=LS.get('svwh_emp','');$('#lgEmp').value=e;setTimeout(()=>{$('#lgEmp').focus();$('#lgEmp').select()},80)}
 function toLogin(msg){$('#toasts').innerHTML='';document.body.classList.remove('phone');try{ME&&sessionStorage.removeItem('svwh_sec_'+ME.emp)}catch(e){}$('#secp').classList.remove('on');TOKEN='';ME=null;R=[];DV='';document.title='ระบบใบสั่งงาน Warehouse 2';LS.del('svwh_tok');LS.del('svwh_snap');$('#shell').hidden=true;$('#dock').classList.remove('on');closeOverlays();LD.hide();showLogin(msg)}
 /* ---------- เปิดเร็ว: เก็บ Master + ข้อมูลล่าสุดไว้ในเครื่อง · Master ส่งซ้ำเฉพาะเมื่อมีการแก้ชีท ---------- */
 const mvLocal=()=>(LS.get('svwh_master')||{}).v||'';
@@ -2058,7 +2140,7 @@ async function bgBoot(){syncing=true;$('#sync').className='sync ing';$('#syncT')
   catch(e){$('#sync').className='sync err'}
   finally{syncing=false;syncLabel();topline(false);$('#btnRefresh').classList.remove('spin')}}
 function startApp(){$('#login').classList.add('hide');$('#shell').hidden=false;
-  $('#meAv').textContent=(ME.nickname||'?').slice(0,1);$('#meNick').textContent=ME.nickname;$('#meRole').textContent=ME.roleLabel+' · '+ME.dep;
+  $('#meAv').innerHTML=AV_IC;$('#meAv').title=ME.nickname||'';$('#meNick').textContent=ME.nickname;$('#meRole').textContent=ME.roleLabel+' · '+ME.dep;
   $('#svCreator').textContent=ME.creator;$('#svTeam').textContent=ME.dep;
   applyUI();   // WH_OP: มือถือเสมอ · QA / QA_LEAD: เลือกตามเครื่อง หรือสลับเองได้
   const pn=$('#pNav [data-n]');if(ME.group==='QA'){pn.dataset.n='qa';$('i',pn).textContent='🔍'}else{pn.dataset.n='wh';$('i',pn).textContent='📦'}
@@ -2119,6 +2201,8 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
 function countTo(el,to){if(el._raf)cancelAnimationFrame(el._raf);const from=+el.textContent||0;if(RM||from===to||document.hidden){el.textContent=to;return}const t0=performance.now(),d=Math.min(450,180+Math.abs(to-from)*12);
   const f=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));el._raf=p<1?requestAnimationFrame(f):0};el._raf=requestAnimationFrame(f)}
 /** หน่วงการวาดใหม่ตอนพิมพ์ค้นหา (พิมพ์รัว ๆ ไม่กระตุก) */
+/** ไอคอนรูปคน (แทนตัวอักษรแรกของชื่อ — ชื่อไทยที่ขึ้นต้นด้วยสระ เช่น เ แ โ แสดงผลแปลก) */
+const AV_IC='<svg class="av-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c.9-3.9 3.9-6.1 7.4-6.1s6.5 2.2 7.4 6.1"/></svg>';
 const deb=(fn,ms=110)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
 const myNoPass=()=>{const wk=addDays(-7);return R.filter(r=>r.creatorEmp===ME.emp&&r.status==='No pass'&&(r.qaTime||'').slice(0,10)>=wk)};
 /** แจ้งเตือนตามแผนก: SV = QA ไม่ผ่าน / No stock ของฉัน · WH = งานที่มอบหมายให้ฉัน */
@@ -3214,7 +3298,7 @@ function qaCard(r,i,ani){const w=r.status==='รอ QA',n=w?qaImgs(r.docNo).filt
    ${r.remark?`<div class="dc-rm" title="${esc(r.remark)}">💬 ${esc(r.remark)}</div>`:''}${rm?`<div class="dc-qa">QA: ${esc(rm)}</div>`:''}
    <div class="dc-f"><span class="pp ${w?'mut':''}">${w?(rm?'✎ ใส่ Remark แล้ว':'ยังไม่ตรวจ'):'🔍 '+esc(r.qaBy||'-')}</span><span class="ph ${n?'ok':''}">📷 ${n}/2</span>${QDR[r.docNo]?'<span class="dr">● ร่าง</span>':''}<span class="sp"></span>${w&&canQA()?'<button class="btn sm pri">🔍 ตรวจ</button>':''}</div></article>`}
 function renderQAPhone(fromSync){if(!ME)return;const t=todayISO(),wt=R.filter(r=>r.status==='รอ QA'),dn=R.filter(r=>r.qaTime&&r.qaTime.startsWith(t));
-  $('#qpAv').textContent=(ME.nickname||'?').slice(0,1);$('#qpName').textContent=ME.nickname||'';
+  $('#qpAv').innerHTML=AV_IC;$('#qpName').textContent=ME.nickname||'';
   const tabs=[['wait','🔍','รอตรวจ',wt.length],['pass','✅','ผ่านวันนี้',dn.filter(r=>r.status!=='No pass').length],['fail','⛔','ไม่ผ่านวันนี้',dn.filter(r=>r.status==='No pass').length]];
   $('#qpTabs').innerHTML=tabs.map(([k,ic2,l,n])=>`<button data-t="${k}" class="${QPTAB===k?'on':''}"><i>${ic2}</i><b>${n}</b><span>${l}</span></button>`).join('');
   const q=$('#qpSearch').value.trim().toLowerCase();$('#qpClr').hidden=!q;
@@ -3482,7 +3566,7 @@ function renderStart(){const S=WSTART,box=$('#modal');box.classList.remove('pdm'
     <div class="sf-sec"><div class="sf-l"><span class="n">2</span>ผู้รับผิดชอบ</div><div class="sf-ppl">
       <div class="fld"><label for="sfPrep">👷 ผู้จัดเตรียม <em>*</em></label><input class="in" id="sfPrep" autocomplete="off" value="${esc(prep0)}" placeholder="พิมพ์ชื่อผู้จัดเตรียม" maxlength="60" enterkeyhint="go">
         <div class="sf-err" id="sfErr"></div>${qp.length?`<div class="sf-q">${qp.map(n=>`<button type="button" class="chip" data-fill="sfPrep" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}</div>
-      <div class="fld"><label>🔍 ผู้ตรวจสอบ</label><div class="sf-me"><span class="av">${esc(String(chk).slice(0,1))}</span><div><b>${esc(chk)}</b><small>${edit?'คนที่กดเริ่มงาน':'คุณ — คนที่กดเริ่มงานคือผู้ตรวจสอบ'}</small></div></div></div>
+      <div class="fld"><label>🔍 ผู้ตรวจสอบ</label><div class="sf-me"><span class="av">${AV_IC}</span><div><b>${esc(chk)}</b><small>${edit?'คนที่กดเริ่มงาน':'คุณ — คนที่กดเริ่มงานคือผู้ตรวจสอบ'}</small></div></div></div>
     </div></div></div>
    <div class="whm-f"><button class="btn ghost" data-a="back">← ${S.back?'กลับ':'ยกเลิก'}</button><span class="sp"></span><span class="sf-sum" id="sfSum"></span><button class="btn pri" data-a="go">${edit?'💾 บันทึก':'▶ เริ่มเตรียมงาน'}</button></div>`;sfSum();
   setTimeout(()=>{const f=$('#sfPrep');if(f&&!f.value)f.focus()},120)}
@@ -3583,7 +3667,7 @@ function openSecPicker(force){const el=$('#secp');if(el.classList.contains('on')
 
 /* ---- WH_OP: หน้าจอแบบแอปมือถือ ---- */
 const isPhone=()=>document.body.classList.contains('phone');
-function renderPhone(){if(!ME)return;$('#pAv').textContent=(ME.nickname||'?').slice(0,1);$('#pName').textContent=ME.nickname||'';
+function renderPhone(){if(!ME)return;$('#pAv').innerHTML=AV_IC;$('#pName').textContent=ME.nickname||'';
   $('#pSec').textContent='🏭 '+((ME.whScope||[]).join(' · ')||ME.dep||'ทุกส่วนงาน');
   const c={wait:R.filter(r=>r.status==='รอเตรียม'&&whRec(r)).length,prog:R.filter(r=>r.status==='กำลังเตรียม'&&whRec(r)).length,done:R.filter(r=>whDoneToday(r)&&whRec(r)).length};
   $$('#pTabs [data-t]').forEach(b=>{b.classList.toggle('on',whTabOn(b.dataset.t));const x=$('b',b);if(x.textContent!==String(c[b.dataset.t]))countTo(x,c[b.dataset.t])});
@@ -3604,7 +3688,7 @@ function openMe(){const t=todayISO(),mine=R.filter(r=>(r.whPrep===ME.emp||r.whCh
   const dn=mine.filter(r=>(r.whTime||'').startsWith(t)),pg=mine.filter(r=>r.status==='กำลังเตรียม'),isQ=ME.group==='QA',qd=R.filter(r=>r.qaEmp===ME.emp&&(r.qaTime||'').startsWith(t));
   const stats=isQ?[[R.filter(r=>r.status==='รอ QA').length,'รอ QA'],[qd.filter(r=>r.status!=='No pass').length,'ผ่านวันนี้'],[qd.filter(r=>r.status==='No pass').length,'ไม่ผ่านวันนี้']]
     :[[pg.length,'กำลังเตรียม'],[dn.filter(r=>r.status==='Complete').length,'เสร็จวันนี้'],[dn.filter(r=>r.status==='No stock').length,'No stock วันนี้']];
-  $('#modal').className='modal whm pme';$('#modal').innerHTML=`<div class="pme-h"><span class="av">${esc((ME.nickname||'?').slice(0,1))}</span><b>${esc(ME.nickname)}</b><span>${esc(ME.name||'')}</span><small>${esc((ROLES[ME.role]||{}).label||ME.role)} · ${esc(ME.dep||'')} · EMP ${esc(ME.emp)}</small></div>
+  $('#modal').className='modal whm pme';$('#modal').innerHTML=`<div class="pme-h"><span class="av">${AV_IC}</span><b>${esc(ME.nickname)}</b><span>${esc(ME.name||'')}</span><small>${esc((ROLES[ME.role]||{}).label||ME.role)} · ${esc(ME.dep||'')} · EMP ${esc(ME.emp)}</small></div>
    <div class="pme-st">${stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
    <div class="pme-l">${uiFlex()?'<button data-m="ui">🖥️ ใช้หน้าจอคอม <small>เครื่องนี้จะจำไว้</small></button>':''}<button data-m="refresh">🔄 อัปเดตข้อมูลล่าสุด <small>${esc($('#syncT').textContent)}</small></button><button data-m="out" class="bad">🚪 ออกจากระบบ</button></div>
    <button class="btn ghost pme-x" data-m="x">ปิด</button>`;openModal();
