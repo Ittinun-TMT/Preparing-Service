@@ -2045,6 +2045,36 @@ body.phone.navmini .sb .nav-grp i{width:14px}body.phone.navmini .sb .nav-grp spa
 .db-grid1{grid-template-columns:minmax(0,1fr)}
 @media (min-width:1700px){.db-grid1{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.db-hb .db-br{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.db-hb .db-br .bl{grid-column:1/-1}}
+/* ===== ไทม์ไลน์ขั้นตอน (หน้ารายละเอียด) ===== */
+.dtl{list-style:none;margin:2px 0 18px;padding:16px 16px 14px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#F8FAFD);border:1px solid var(--line2,#E8EDF4);box-shadow:0 6px 18px rgba(11,34,68,.05)}
+.tl-i{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding-bottom:16px;animation:fadeUp .4s var(--ease) both;animation-delay:calc(var(--i)*.06s)}
+.tl-i:last-child{padding-bottom:0}
+.tl-i::before{content:"";position:absolute;left:14px;top:31px;bottom:1px;width:2px;border-radius:2px;background:#E3E8F0}
+.tl-i:last-child::before{display:none}
+.tl-i.nx::before{background:linear-gradient(180deg,#34B57A,#8FD9B4)}
+.tl-i.s::before{background:repeating-linear-gradient(180deg,#D5DCE6 0 4px,transparent 4px 8px)}
+.tl-dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #D5DCE6;color:#8A97AA;position:relative;z-index:1}
+.tl-dot svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tl-dot b{font-size:calc(12px*var(--fz,1));font-weight:600}
+.tl-i.d .tl-dot{background:linear-gradient(135deg,#3CC285,#1E9A62);border-color:transparent;color:#fff;box-shadow:0 4px 10px rgba(30,154,98,.28)}
+.tl-i.x .tl-dot{background:linear-gradient(135deg,#F06A6A,#C93434);border-color:transparent;color:#fff;box-shadow:0 4px 10px rgba(201,52,52,.25)}
+.tl-i.c .tl-dot{border-color:var(--o4,#F37021);background:#FFF4EC}
+.tl-i.c .tl-dot i{width:10px;height:10px;border-radius:50%;background:var(--o4,#F37021);box-shadow:0 0 0 0 rgba(243,112,33,.45);animation:tlPulse 1.8s ease-out infinite}
+@keyframes tlPulse{0%{box-shadow:0 0 0 0 rgba(243,112,33,.45)}80%,100%{box-shadow:0 0 0 9px rgba(243,112,33,0)}}
+.tl-i.s .tl-dot{border-style:dashed;background:#F7F9FC;color:#A9B4C4}
+.tl-b{min-width:0;padding-top:4px}
+.tl-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tl-h b{font-size:calc(14px*var(--fz,1));font-weight:600;color:var(--n9,#0B2244)}
+.tl-h time{font-size:calc(12px*var(--fz,1));color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-s{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:2px;font-size:calc(12.5px*var(--fz,1));color:#5E6B7E;line-height:1.45}
+.tl-s>span{min-width:0;overflow-wrap:anywhere}
+.tl-s .qres{margin-left:2px}
+.tl-du{font-size:calc(11px*var(--fz,1));color:#1E7F55;background:#E9F7F0;border-radius:999px;padding:1px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl-i.s .tl-h b,.tl-i.p .tl-h b{color:#7A879B;font-weight:500}
+.tl-i.s .tl-s,.tl-i.p .tl-s{color:#9AA6B8}
+.tl-i.c .tl-h b{color:#C2560F}
+.tl-i.x .tl-h b{color:#B42323}
+@media (prefers-reduced-motion:reduce){.tl-i.c .tl-dot i{animation:none}}
 
 </style>
 </head>
@@ -4409,6 +4439,22 @@ function stages(r){const st=r.status,qa=r.qaReq==='YES',cx=st==='SV Cancel',wc=s
   const w=wc?'x':st==='No pass'||(cx&&!r.startTime)?'':r.startTime||['Complete','No stock'].includes(st)?(st==='กำลังเตรียม'?'c':'d'):st==='รอเตรียม'?'c':'';
   const f=cx||wc||st==='No pass'||st==='No stock'?'x':st==='Complete'?'d':'';
   return [['สั่งงาน','d',`${r.creator||''} · ${fmtDT(r.svTime)}`],['QA',q,!qa?'ไม่ต้อง QA':r.qaTime?`${r.qaBy||''} · ${fmtDT(r.qaTime)}`:'รอตรวจ'],['WH',w,r.startTime?`${r.prepBy||''} · เริ่ม ${fmtDT(r.startTime)}`:r.whPrep?'มอบหมาย '+(r.prepBy||''):'รอเตรียม'],['ปิดงาน',f,cx?'ยกเลิก':r.whTime?`${st} · ${fmtDT(r.whTime)}`:st==='No pass'?'QA ไม่ผ่าน':'']]}
+/* ไทม์ไลน์ในหน้ารายละเอียด: แนวตั้ง · ใคร / เมื่อไร / ใช้เวลาจากขั้นก่อน */
+const TL_IC={d:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M7 12h10"/></svg>',c:'<i></i>'};
+function timeline(r){const S=stages(r),st=r.status,qa=r.qaReq==='YES',cx=st==='SV Cancel',wc=st==='WH Cancel';
+  const info=[
+    {who:[r.creator,r.team].filter(Boolean).join(' · '),at:r.svTime},
+    !qa?{who:'ไม่ต้องผ่าน QA'}:r.qaTime?{who:[esc(r.qaBy||''),r.qaResult?qaResTag(r):''].filter(Boolean).join(' '),at:r.qaTime,raw:1}:{who:cx?'—':'รอ QA คัดสภาพ'},
+    wc?{who:'ยกเลิกโดย '+esc(r.cancelBy||'-')+(r.cancelReason?' · '+esc(r.cancelReason):''),at:r.cancelTime||r.whTime,raw:1}
+      :r.startTime?{who:'👷 '+esc(r.prepBy||'-')+(r.checkBy?' · 🔍 '+esc(r.checkBy):''),at:r.startTime,pre:'เริ่ม',raw:1}
+      :{who:r.whPrep?'มอบหมาย '+(r.prepBy||''):st==='No pass'||cx?'—':'รอจัดเตรียม'},
+    cx?{who:'SV ยกเลิก'+(r.cancelBy?' · '+r.cancelBy:''),at:r.cancelTime}:r.whTime&&!wc?{who:st,at:r.whTime}:wc?{who:'WH Cancel',at:r.cancelTime||r.whTime}:{who:st==='No pass'?'QA ไม่ผ่าน · ไม่ต้องเตรียม':'ยังไม่ปิดงาน'}];
+  let last=r.svTime;
+  return `<ol class="dtl">${S.map(([t,c],i)=>{const x=info[i],nx=S[i+1]&&['d','c','x'].includes(S[i+1][1]);let dur='';
+      if(i&&x.at&&last){const h=hrsBetween(last,x.at);if(h!=null)dur=`<small class="tl-du">+${fmtDur(h)}</small>`}if(x.at)last=x.at;
+      return `<li class="tl-i ${c||'p'} ${nx?'nx':''}" style="--i:${i}"><span class="tl-dot">${TL_IC[c]||`<b>${i+1}</b>`}</span>
+        <div class="tl-b"><div class="tl-h"><b>${t}</b>${x.at?`<time>${x.pre?x.pre+' ':''}${fmtDT(x.at)}</time>`:''}</div>
+        <div class="tl-s"><span>${x.raw?x.who:esc(x.who||'—')}</span>${dur}</div></div></li>`}).join('')}</ol>`}
 const stepHTML=r=>`<span class="stp">${stages(r).map(([t,c,h],i)=>`${i?'<i class="ln '+(c&&c!=='s'?'on':'')+'"></i>':''}<b class="${c}" title="${esc(t+(h?' — '+h:''))}"></b>`).join('')}</span>`;
 const canEdit=r=>has('create')&&canCancel(r);
 const TK_FLOW=[['','ทั้งหมด','n'],['รอ QA','รอ QA','qa'],['รอเตรียม','รอ WH','wh'],['กำลังเตรียม','กำลังเตรียม','prog'],['Complete','Complete','ok'],['!bad','มีปัญหา','bad'],['!cx','ยกเลิก','muted']];
@@ -4471,9 +4517,9 @@ const rec=doc=>R.find(r=>r.docNo===doc);
 function openDetail(doc){const r=rec(doc);if(!r)return;DRDOC=doc;$('#drTitle').textContent='เอกสาร '+r.docNo;
   const S=stages(r),k0=[0];
   $('#drBody').innerHTML=`<div class="dr-top">${stTag(r.status)}${OPEN.includes(r.status)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:''}<span class="sp"></span>${canEdit(r)?`<button class="btn sm" id="drEdit">✎ แก้ไข</button>`:''}</div>
-   <div class="dr-stp">${S.map(([t,c,h],i)=>`<div class="ds ${c}" style="--i:${i}"><b></b><span>${t}</span><small>${esc(h||'—')}</small></div>`).join('')}</div>
+   ${timeline(r)}
    <dl class="kv"><dt>ลูกค้า</dt><dd>${esc(r.custName)} <span class="mut">(${esc(r.custCode)})</span></dd><dt>SO / Item</dt><dd>${esc(r.so)} / ${esc(r.item)}</dd><dt>Material</dt><dd><code>${esc(r.material)}</code><br>${esc(r.desc)}</dd><dt>จำนวน</dt><dd><b>${fmtN(r.qty)}</b> PC.</dd><dt>Sloc / Item Cat.</dt><dd>${esc(r.sloc||'-')}${facOf(r)?' · '+esc(facOf(r)):''} / ${esc(r.itemCat||'-')}</dd><dt>เกรด / Batch</dt><dd>${esc(r.grade||'-')} / ${esc(r.batch||'-')}</dd><dt>กลุ่มสินค้า</dt><dd>${[r.gsale,r.gprod,r.type].filter(Boolean).map(esc).join(' · ')||'-'}</dd><dt>วันที่ขึ้นของ</dt><dd>${r.shipDate?fmtThai(r.shipDate):'-'}</dd><dt>Remark SV</dt><dd>${esc(r.remark||'-')}</dd>
-   ${r.qaResult?`<dt>ผล QA</dt><dd>${qaResTag(r)} <span class="mut">${esc(r.qaBy||'')} · ${fmtDT(r.qaTime)}</span></dd>`:''}${r.qaRemark?`<dt>Remark QA</dt><dd>${esc(r.qaRemark)}</dd>`:''}${r.status==='WH Cancel'?`<dt>WH ยกเลิก</dt><dd>${esc(r.cancelReason||'-')} <span class="mut">${esc(r.cancelBy||'')} · ${fmtDT(r.cancelTime)}</span></dd>`:''}${r.whRemark?`<dt>หมายเหตุ WH</dt><dd>${esc(r.whRemark)}</dd>`:''}${r.whQty!==''&&r.whQty!=null?`<dt>จ่ายจริง</dt><dd><b>${fmtN(r.whQty)}</b> PC.</dd>`:''}${r.whHeat?`<dt>Coil / Heat No.</dt><dd>${esc(r.whHeat)}</dd>`:''}${r.whLoc?`<dt>ตำแหน่งกอง</dt><dd>${esc(r.whLoc)}</dd>`:''}${r.cancelReason?`<dt>เหตุผลยกเลิก</dt><dd>${esc(r.cancelReason)} · ${esc(r.cancelBy||'')}</dd>`:''}
+   ${r.qaResult?`<dt>ผล QA</dt><dd>${qaResTag(r)} <span class="mut">${esc(r.qaBy||'')} · ${fmtDT(r.qaTime)}</span></dd>`:''}${r.qaRemark?`<dt>Remark QA</dt><dd>${esc(r.qaRemark)}</dd>`:''}${r.status==='WH Cancel'?`<dt>WH ยกเลิก</dt><dd>${esc(r.cancelReason||'-')} <span class="mut">${esc(r.cancelBy||'')} · ${fmtDT(r.cancelTime)}</span></dd>`:''}${r.whRemark?`<dt>หมายเหตุ WH</dt><dd>${esc(r.whRemark)}</dd>`:''}${r.whQty!==''&&r.whQty!=null?`<dt>จ่ายจริง</dt><dd><b>${fmtN(r.whQty)}</b> PC.</dd>`:''}${r.whHeat?`<dt>Coil / Heat No.</dt><dd>${esc(r.whHeat)}</dd>`:''}${r.whLoc?`<dt>ตำแหน่งกอง</dt><dd>${esc(r.whLoc)}</dd>`:''}${r.cancelReason&&r.status==='SV Cancel'?`<dt>เหตุผลยกเลิก</dt><dd>${esc(r.cancelReason)} · ${esc(r.cancelBy||'')}</dd>`:''}
    <dt>ผู้จัดทำ</dt><dd>${esc(r.creator)} · ${esc(r.team||'-')} · ${fmtDT(r.svTime)}</dd></dl>
    <div class="row" style="margin-top:22px">${canCancel(r)?`<button class="btn bad" id="drCancel">SV Cancel — ยกเลิกรายการนี้</button>`:''}${canUndo(r)?`<button class="btn" id="drUndo">↺ ย้อนผล QA</button>`:''}</div>`;
   const c=$('#drCancel');if(c)c.onclick=()=>cancelDocs([r.docNo]);
