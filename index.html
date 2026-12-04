@@ -2220,15 +2220,15 @@ function renderView(){if(!ME)return;if(curView==='sv')renderSV();if(curView==='q
 function afterSync(){renderCounts();if(curView==='sv')renderSum();if(curView==='qa')renderQA(true);if(curView==='wh')renderWH(true);if(curView==='tk')renderTK(true);if($('#drawer').classList.contains('on')&&DRDOC)openDetail(DRDOC)}
 function renderCounts(){if(!ME)return;const t=todayISO();
   navDefs().forEach(d=>{const el=$(`[data-n="${d.v}"]`);if(el&&d.n){const v=d.n()||'';if(el.textContent!==String(v)){el.textContent=v;el.animate([{transform:'scale(1.4)'},{transform:'none'}],{duration:400,easing:'ease-out'})}}});
-  const whp=(tab,due)=>()=>{WTAB=tab;$('#whDue').value=due||'';go('wh')};
+  const whp=(tab,due)=>()=>{WTAB=tab;$('#whDue').value=due||'';go('wh')},RB=R.filter(tkOwn);
   const P=ME.group==='WH'?[['late','เลยกำหนด',R.filter(r=>whOpen(r)&&whMine(r)&&r.shipDate&&r.shipDate<t).length,'#FDECEC','#D64545',whp('open','late')],
       ['today','ขึ้นของวันนี้',R.filter(r=>whOpen(r)&&whMine(r)&&r.shipDate===t).length,'#FFF1E6','#F37021',whp('open','today')],
       ['wh','รอเตรียม',whCnt('รอเตรียม'),'#EAF0FA','#1B4180',whp('wait')],
       ['ok','เสร็จวันนี้',R.filter(r=>r.status==='Complete'&&whMine(r)&&(r.whTime||'').startsWith(t)).length,'#E3F6EE','#11A26C',whp('ok')]]:
-[['today','สั่งวันนี้',R.filter(r=>(r.svTime||'').startsWith(t)).length,'#EAF0FA','#1B4180',()=>{tkPreset={scope:'all',date:'sv0'};go('tk')}],
-    ['qa','รอ QA',cnt('รอ QA'),'#F1EBFF','#6D40DF',()=>{if(ME.group==='QA')go('qa');else{tkPreset={status:'รอ QA',scope:'all'};go('tk')}}],
-    ['wh','รอ WH',cnt('รอเตรียม'),'#FFF1E6','#F37021',()=>{tkPreset={status:'รอเตรียม',scope:'all'};go('tk')}],
-    ['ok','ปิดวันนี้',R.filter(r=>(r.whTime||'').startsWith(t)&&r.status==='Complete').length,'#E3F6EE','#11A26C',()=>{tkPreset={status:'Complete',scope:'all',date:'w0'};go('tk')}]];
+[['today','สั่งวันนี้',RB.filter(r=>(r.svTime||'').startsWith(t)).length,'#EAF0FA','#1B4180',()=>{tkPreset={scope:'all',date:'sv0'};go('tk')}],
+    ['qa','รอ QA',RB.filter(r=>r.status==='รอ QA').length,'#F1EBFF','#6D40DF',()=>{if(ME.group==='QA')go('qa');else{tkPreset={status:'รอ QA',scope:'all'};go('tk')}}],
+    ['wh','รอ WH',RB.filter(r=>r.status==='รอเตรียม').length,'#FFF1E6','#F37021',()=>{tkPreset={status:'รอเตรียม',scope:'all'};go('tk')}],
+    ['ok','ปิดวันนี้',RB.filter(r=>(r.whTime||'').startsWith(t)&&r.status==='Complete').length,'#E3F6EE','#11A26C',()=>{tkPreset={status:'Complete',scope:'all',date:'w0'};go('tk')}]];
   const box=$('#pills');if(box.dataset.g!==ME.group+P.length){box.dataset.g=ME.group+P.length;box.innerHTML=''}if(!box.children.length)box.innerHTML=P.map((p,i)=>`<div class="pill" data-p="${i}" title="${p[1]}"><span class="ic" style="background:${p[3]};color:${p[4]}">${ic(p[0])}</span><span><div class="v">0</div><div class="t">${p[1]}</div></span></div>`).join('');
   P.forEach((p,i)=>{const el=$(`.pill[data-p="${i}"]`);el.onclick=p[5];el.classList.toggle('hot',(i===1||i===2)&&p[2]>0);const v=$('.v',el);if(v.textContent!==String(p[2])){countTo(v,p[2])}});
   const np=bellData().notices.length;$('#bellN').textContent=np||'';moveInd()}
@@ -3747,6 +3747,9 @@ let tkPreset=null;
 
 /* ================= Tracking ================= */
 let tkScope=null,TKROWS=[],TKST='',TKMORE=60;
+/** งานที่แต่ละแผนกเห็นในหน้าติดตามงาน */
+const tkOwn=r=>ME.group==='QA'?r.qaReq==='YES':ME.group==='WH'?whMine(r):true;
+const tkOwnLabel=()=>ME.group==='QA'?'🔍 งานที่ต้อง QA':ME.group==='WH'?'🏭 '+((ME.whScope||[]).length?'ส่วนงาน '+ME.whScope.join(' · '):'ทุกส่วนงาน'):'ทั้งหมด';
 /** ขั้นตอนของแต่ละรายการ: สั่งงาน → QA → WH → ปิดงาน (d=เสร็จ c=กำลังทำ x=ไม่ผ่าน s=ข้าม ''=ยังไม่ถึง) */
 function stages(r){const st=r.status,qa=r.qaReq==='YES',cx=st==='SV Cancel';
   const q=!qa?'s':r.qaTime?(st==='No pass'?'x':'d'):cx?'':st==='รอ QA'?'c':'';
@@ -3760,12 +3763,13 @@ const tkStOk=(r,s)=>!s||(s==='!bad'?['No pass','No stock'].includes(r.status):r.
 function tkDateOk(r,d){if(!d)return true;const t=todayISO();
   return d==='sv0'?(r.svTime||'').startsWith(t):d==='sv7'?(r.svTime||'')>=addDays(-6):d==='late'?OPEN.includes(r.status)&&r.shipDate&&r.shipDate<t:d==='d0'?r.shipDate===t:d==='d1'?r.shipDate===addDays(1):d==='w0'?(r.whTime||'').startsWith(t):true}
 function renderTK(fromSync){
-  const scopes=ME.group==='SV'?[['mine','ของฉัน'],['team','ทีม '+ME.dep],['all','ทั้งหมด']]:[['all','ทั้งหมด']];
-  if(!tkScope)tkScope=ME.allTeams||ME.role==='ADMIN'||ME.group!=='SV'?'all':'team';
+  // SV / Admin: ปุ่ม ของฉัน · ทีม · ทั้งหมด — แผนกอื่นเห็นเฉพาะงานของตัวเอง (QA = งานที่ต้องคัดสภาพ · WH = ส่วนงานของตัวเอง)
+  const scopes=ME.group==='SV'?[['mine','ของฉัน'],['team','ทีม '+ME.dep],['all','ทั้งหมด']]:[['all',tkOwnLabel()]];
+  if(!tkScope||(ME.group!=='SV'&&tkScope!=='all'))tkScope=ME.group!=='SV'||ME.allTeams||ME.role==='ADMIN'?'all':ME.role==='SV_SUP'?'team':'mine';
   if(tkPreset){if(tkPreset.scope)tkScope=tkPreset.scope;TKST=tkPreset.status||'';$('#tkDate').value=tkPreset.date||'';tkPreset=null}
   $('#tkScope').innerHTML=scopes.map(([k,l])=>`<button class="${tkScope===k?'on':''}" data-sc="${k}">${esc(l)}</button>`).join('');
   const fs=(id,vals,lab)=>{const el=$(id),cur=el.value;el.innerHTML=`<option value="">${lab}</option>`+vals.map(([v,l])=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`).join('')};
-  const base=R.filter(r=>tkScope==='all'||(tkScope==='mine'?r.creatorEmp===ME.emp:r.team===ME.dep));
+  const base=R.filter(r=>tkScope==='all'?tkOwn(r):(tkScope==='mine'?r.creatorEmp===ME.emp:r.team===ME.dep));
   fs('#tkTeam',[...new Set(base.map(r=>r.team).filter(Boolean))].sort().map(x=>[x,x]),'ทุกทีม');
   fs('#tkCreator',[...new Set(base.map(r=>r.creator).filter(Boolean))].sort().map(x=>[x,x]),'ผู้จัดทำทุกคน');
   $('#tkTeam').hidden=tkScope!=='all';$('#tkCreator').hidden=tkScope==='mine';
@@ -3919,7 +3923,7 @@ $('#btnTSV').onclick=()=>{const c=v=>/[\t\n"]/.test(v)?'"'+v.replace(/"/g,'""')+
 
 /* ================= Users (Admin) ================= */
 let USERS=[];
-const PERM_ROWS=[['สร้างใบสั่งงาน (Service)',{SV:'y',SV_SUP:'y',SV_LEAD:'y',ADMIN:'y'}],['ยกเลิกใบสั่งงาน (SV Cancel)',{SV:'ของตัวเอง',SV_SUP:'ทีมตัวเอง (Dep. Service = ทุกทีม)',SV_LEAD:'ทุกทีม',ADMIN:'ทุกทีม'}],['ตรวจ QA ผ่าน / ไม่ผ่าน',{QA:'y',QA_LEAD:'y'}],['ย้อนผล QA',{QA_LEAD:'y'}],['ดูหน้าติดตามงาน + Export',{SV:'y',SV_SUP:'y',SV_LEAD:'ทุกทีม',ADMIN:'y',QA:'y',QA_LEAD:'y',WH:'y',WH_OP:'y',WH_SUP:'y',WH_LEAD:'y'}],['จัดการผู้ใช้ (เพิ่ม / เปลี่ยนบทบาท / ปิดใช้งาน)',{ADMIN:'y'}],['ดูหน้า Warehouse',{WH:'ส่วนงานตัวเอง',WH_OP:'ส่วนงานตัวเอง · หน้าจอมือถือ',WH_SUP:'ทุกโรงงาน',WH_LEAD:'ทุกโรงงาน',ADMIN:'ทุกโรงงาน'}],['เริ่มเตรียม / บันทึกผล + รูป / No stock (WH)',{WH:'y',WH_OP:'y',WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}],['มอบหมายงาน + ย้อนสถานะ WH',{WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}]];
+const PERM_ROWS=[['สร้างใบสั่งงาน (Service)',{SV:'y',SV_SUP:'y',SV_LEAD:'y',ADMIN:'y'}],['ยกเลิกใบสั่งงาน (SV Cancel)',{SV:'ของตัวเอง',SV_SUP:'ทีมตัวเอง (Dep. Service = ทุกทีม)',SV_LEAD:'ทุกทีม',ADMIN:'ทุกทีม'}],['ตรวจ QA ผ่าน / ไม่ผ่าน',{QA:'y',QA_LEAD:'y'}],['ย้อนผล QA',{QA_LEAD:'y'}],['ดูหน้าติดตามงาน + Export',{SV:'ของฉัน (กดดูทีม / ทั้งหมดได้)',SV_SUP:'ทีม (กดดูทั้งหมดได้)',SV_LEAD:'ทั้งหมด',ADMIN:'ทั้งหมด',QA:'งานที่ต้อง QA',QA_LEAD:'งานที่ต้อง QA',WH:'ส่วนงานตัวเอง',WH_OP:'ส่วนงานตัวเอง',WH_SUP:'ทุกส่วนงาน',WH_LEAD:'ทุกส่วนงาน'}],['จัดการผู้ใช้ (เพิ่ม / เปลี่ยนบทบาท / ปิดใช้งาน)',{ADMIN:'y'}],['ดูหน้า Warehouse',{WH:'ส่วนงานตัวเอง',WH_OP:'ส่วนงานตัวเอง · หน้าจอมือถือ',WH_SUP:'ทุกโรงงาน',WH_LEAD:'ทุกโรงงาน',ADMIN:'ทุกโรงงาน'}],['เริ่มเตรียม / บันทึกผล + รูป / No stock (WH)',{WH:'y',WH_OP:'y',WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}],['มอบหมายงาน + ย้อนสถานะ WH',{WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}]];
 const ROLE_ORDER=['ADMIN','SV_LEAD','SV_SUP','SV','QA_LEAD','QA','WH_LEAD','WH_SUP','WH','WH_OP'];
 function renderRoleTbl(){const rl=k=>(ROLES[k]||{}).label||k;
   $('#roleTbl').innerHTML=`<table class="rt"><thead><tr><th>สิทธิ์</th>${ROLE_ORDER.map(k=>`<th>${esc(rl(k))}<div class="hint" style="font-weight:300">${k}</div></th>`).join('')}</tr></thead><tbody>${PERM_ROWS.map(([t,m])=>`<tr><td>${t}</td>${ROLE_ORDER.map(k=>{const v=m[k];return `<td>${v==='y'?'<span class="y">✓</span>':v?`<span class="p">${v}</span>`:'<span class="n">—</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table>`}
